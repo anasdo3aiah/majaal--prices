@@ -1152,7 +1152,7 @@ const isPackageLine = l => l.type === 'package';
 
 /* ترتيب الكتالوج المعتمد (خانة order) — نفس الترتيب في الشاشة وفي الورق */
 function catOrder(line) {
-  if (isPackageLine(line)) return -1;
+  if (isPackageLine(line)) return 9999;
   const c = byCode(line.code);
   return c && Number.isFinite(Number(c.order)) ? Number(c.order) : 999;
 }
@@ -1369,7 +1369,7 @@ function renderCatalogue() {
   const rows = CATALOGUE.filter(c => (ui.division === 'الكل' || c.division === ui.division) && matches(c, q));
 
   const pkgCard = showPkg ? `
-    <div class="cat cat--pkg" style="background:#fbf7ee;border:1px solid #ecdcbb;border-radius:12px;padding:12px;margin-bottom:6px">
+    <div class="cat cat--pkg" style="background:#fbf7ee;border:1px solid #ecdcbb;border-radius:12px;padding:12px;margin-top:10px;margin-bottom:6px">
       <div class="cat__main">
         <div class="cat__name">${esc(PACKAGE.name)}</div>
         <div class="cat__chips">
@@ -1384,7 +1384,7 @@ function renderCatalogue() {
     </div>` : '';
 
   if (!rows.length) {
-    box.innerHTML = pkgCard + `<div class="empty"><strong>مفيش بنود في القسم ده</strong></div>`;
+    box.innerHTML = `<div class="empty"><strong>مفيش بنود في القسم ده</strong></div>` + pkgCard;
     return;
   }
 
@@ -1402,7 +1402,7 @@ function renderCatalogue() {
     <div class="cat-group">${esc(g)}<span class="cat-group__n">${byGroup.get(g).length}</span></div>
     ${byGroup.get(g).map(catRow).join('')}`).join('');
 
-  box.innerHTML = pkgCard + list;
+  box.innerHTML = list + pkgCard;
 }
 
 /* ============================================================================
