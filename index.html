@@ -754,7 +754,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
     <div class="field">
       <label for="fValidDays">مدة صلاحية العرض (أيام عمل)</label>
       <input type="number" id="fValidDays" inputmode="numeric" min="1" max="365" placeholder="5">
-      <span class="hint">بتتحسب أيام العمل من الأحد للخميس — الجمعة والسبت أجازة. الخصم أقصاه 15% من الأتعاب ومش محتاج إعداد.</span>
+      <span class="hint">بتتحسب أيام العمل من الأحد للخميس — الجمعة والسبت أجازة.</span>
     </div>
     <div class="modal__actions" style="margin-top:16px">
       <button class="btn btn--soft" type="button" id="setCancel">إلغاء</button>
@@ -955,6 +955,37 @@ const CATALOGUE = [
   "priceNote": "3,000 جنيه شهريًا. تقويم المحتوى جزء من الخطة وليس بندًا مستقلًا."
  },
  {
+  "code": "SM-009",
+  "division": "سوشيال ميديا",
+  "name": "الرد على الرسائل ومتابعة الصفحة",
+  "unit": "شهري",
+  "price": 2500,
+  "type": "service",
+  "order": 5.8,
+  "group": "الإدارة",
+  "subgroup": "متابعة الصفحة",
+  "note": "رد على الرسائل والكومنتات، متابعة يومية للصفحة، تحويل الاستفسارات لفرص بيع، وتقرير بالرسائل المهمة.",
+  "what": "الرد على الرسائل والكومنتات؛ متابعة الصفحة يوميًا؛ تحويل الاستفسارات لفرص بيع؛ تقرير بالرسائل المهمة.",
+  "limits": "الردود خلال مواعيد العمل وبتوقيت القاهرة؛ لا تشمل إدارة أزمات أو ردودًا قانونية؛ لا تشمل إنتاج محتوى أو تشغيل إعلانات.",
+  "priceNote": "2,500 جنيه شهريًا. بند مستقل، مش مربوط بأي بند تاني."
+ },
+ {
+  "code": "SM-010",
+  "division": "سوشيال ميديا",
+  "name": "إدارة إعلانات شهرية",
+  "unit": "شهري",
+  "price": 8000,
+  "type": "service",
+  "order": 5.9,
+  "group": "الإدارة",
+  "subgroup": "إدارة الإعلانات",
+  "single": true,
+  "note": "إدارة الحملات على مدار الشهر: متابعة يومية وتحسين مستمر وتقرير الحملة الشهري ببنوده الخمسة. بديل بند الحملة (10 أيام) مش إضافة عليه.",
+  "what": "إدارة الحملات على مدار الشهر؛ متابعة يومية للنتائج؛ تحسين مستمر للاستهداف والإعلانات؛ تقرير الحملة الشهري ببنوده الخمسة: الوصول والتكلفة لكل نتيجة، اللي حصل في الصفحة بسبب الحملة، الجمهور اللي استجاب أكتر، أفضل إعلان وأضعف إعلان وليه، والقرار وتوصية الجولة الجاية.",
+  "limits": "لا تشمل المصروف الإعلاني نفسه؛ ولا إنتاج المحتوى أو التصوير؛ بند واحد في العرض — بديل بند «إدارة حملة إعلانية (10 أيام)» مش إضافة عليه.",
+  "priceNote": "8,000 جنيه شهريًا لإدارة الإعلانات على مدار الشهر. بديل بند الحملة (10 أيام) بـ3,500، ومش بيتضافوا مع بعض."
+ },
+ {
   "code": "CP-001",
   "division": "سوشيال ميديا",
   "name": "Static Post كامل",
@@ -1041,16 +1072,16 @@ const CATALOGUE = [
  {
   "code": "CP-007",
   "division": "سوشيال ميديا",
-  "name": "Story كاملة",
-  "unit": "للقصة",
-  "price": 250,
+  "name": "4 ستوريز",
+  "unit": "لكل 4 ستوريز",
+  "price": 1000,
   "type": "service",
   "order": 8,
   "group": "المحتوى",
-  "note": "فكرة وكتابة وتصميم وتسليم جاهز للنشر.",
-  "what": "الفكرة وكتابة المحتوى والتصميم وتسليم القصة جاهزة للنشر.",
-  "limits": "لا تشمل نشرها أو إدارة الردود أو إنتاج فيديو/تصوير إلا إذا اتفق على ذلك.",
-  "priceNote": "250 جنيه للقصة."
+  "note": "4 ستوريز لكل بلوك، بتتوزع على أسابيع الشهر. بلوكين = 8 ستوريز.",
+  "what": "تصميم 4 ستوريز لكل بلوك: الفكرة وكتابة النص والتصميم وتسليم كل قصة جاهزة للنشر؛ توزيع الستوريز على أسابيع الشهر حسب خطة النشر؛ لو اتضاف بلوك تاني يبقى 8 ستوريز في الشهر بنفس التوزيع.",
+  "limits": "لا تشمل نشرها أو إدارة الردود أو إنتاج فيديو/تصوير إلا إذا اتفق على ذلك. البلوك 4 ستوريز بالظبط، وأي زيادة بلوك تاني.",
+  "priceNote": "1,000 جنيه لكل 4 ستوريز. بلوكين = 8 ستوريز = 2,000 جنيه."
  },
  {
   "code": "MB-001",
@@ -1180,7 +1211,10 @@ const STORE = { draft: 'majaal-prices:draft:v2', saved: 'majaal-prices:saved:v2'
 /* إعدادات بتتظبط مرة واحدة: مدة صلاحية العرض */
 const SETTINGS_STORE = 'majaal-prices:settings:v2';   // v1 كان فيها validDays:14 القديم — مش بنقراه
 const DEFAULT_SETTINGS = { validDays: VALID_DAYS };
-const DISC_MAX_RATE = 0.15;   // أقصى خصم 15% من وعاء الأتعاب
+/* سقف الخصم ثابت 15% ومش إعداد: هو حد عمولة السيلز — بيدي من عمولته لحد السقف، ومش أكتر. */
+const DISC_MAX_PCT = 15;
+const discMaxPct = () => DISC_MAX_PCT;
+const discMaxRate = () => DISC_MAX_PCT / 100;
 let settings = Object.assign({}, DEFAULT_SETTINGS);
 (function loadSettings() {
   try {
@@ -1255,6 +1289,7 @@ function sortedLines(list) {
 /* قواعد بند الإدارة: ميتا أو منصة واحدة — واحدة بس، وإضافة ميتا تحتاج منصة واحدة */
 const MGMT_META = 'SM-001', MGMT_ONE = 'SM-005', MGMT_ADD = 'SM-002', MGMT_ADD_META = 'SM-006';
 const MGMT_OWN_OTHER = 'SM-007', MGMT_OWN_META = 'SM-008';
+const ADS_MONTHLY = 'SM-010', ADS_CAMPAIGN = 'MB-001';
 
 function lineByCode(code) { return state.lines.find(l => l.code === code && !isPackageLine(l)); }
 
@@ -1263,6 +1298,8 @@ function addBlockedReason(code) {
   const hasOne = !!lineByCode(MGMT_ONE);
   if (code === MGMT_META && hasOne) return 'مش مع بعض — واحدة بس';
   if (code === MGMT_ONE && hasMeta) return 'مش مع بعض — واحدة بس';
+  if (code === ADS_MONTHLY && lineByCode(ADS_CAMPAIGN)) return 'مش مع بعض — واحدة بس';
+  if (code === ADS_CAMPAIGN && lineByCode(ADS_MONTHLY)) return 'مش مع بعض — واحدة بس';
   if (code === MGMT_ADD_META || code === MGMT_OWN_META) {
     if (hasMeta) return 'ميتا متدارة بالفعل';
     if (!hasOne) return 'محتاج إدارة منصة واحدة الأول';
@@ -1369,12 +1406,12 @@ function discountBase() {
 
 function discountMath() {
   const base = discountBase();
-  const cap = base * DISC_MAX_RATE;
+  const cap = base * discMaxRate();
   const mode = state.discountMode === 'percent' ? 'percent' : 'amount';
   let value = Math.max(0, Number(state.discountValue) || 0);
   let clamped = false;
   if (mode === 'percent') {
-    if (value > 15) { value = 15; clamped = true; }
+    if (value > discMaxPct()) { value = discMaxPct(); clamped = true; }
   } else if (value > cap) {
     value = cap; clamped = true;
   }
@@ -1480,7 +1517,7 @@ function catCtl(c) {
       ? `<button class="btn-add" type="button" data-addpkg="1">+ ضيف الباقة</button>`
       : `<button class="btn-add" type="button" data-add="${esc(c.code)}">+ إضافة</button>`;
   }
-  if (!isPkg && c.type === 'adspend') {
+  if (!isPkg && (c.type === 'adspend' || c.single)) {
     return `<button class="btn-add is-added" type="button" data-add="${esc(c.code)}">مضاف</button>`;
   }
   return `<div class="cat-stepper" role="group" aria-label="الكمية">
@@ -1815,9 +1852,9 @@ function syncDiscountField(t) {
   });
   if (unit) unit.textContent = mode === 'percent' ? '%' : 'ج.م';
   if (input) {
-    input.max = mode === 'percent' ? '15' : String(Math.round(t.discountCap));
+    input.max = mode === 'percent' ? String(discMaxPct()) : String(Math.round(t.discountCap));
     input.step = mode === 'percent' ? '1' : '100';
-    input.disabled = t.discountBase <= 0;
+    input.disabled = t.discountBase <= 0 || discMaxPct() <= 0;
     if (document.activeElement !== input) {
       const v = Number(t.discountValue) || 0;
       input.value = v > 0 ? String(Math.round(v * 100) / 100) : '';
@@ -1825,8 +1862,9 @@ function syncDiscountField(t) {
   }
   if (hint && !hint.dataset.warn) {
     hint.classList.remove('is-warn');
+    if (discMaxPct() <= 0) { hint.textContent = 'الخصم متوقف: أقصى خصم في الإعدادات 0%.'; return; }
     hint.textContent = t.discountBase > 0
-      ? `الخصم على الأتعاب بس: ${fmtNum(t.discountBase)} ج.م (التصوير والمصروف الإعلاني مش داخلين). أقصى خصم 15% = ${fmtNum(t.discountCap)} ج.م.`
+      ? `الخصم على الأتعاب بس: ${fmtNum(t.discountBase)} ج.م (التصوير والمصروف الإعلاني مش داخلين). أقصى خصم ${DISC_MAX_PCT}% = ${fmtNum(t.discountCap)} ج.م.`
       : 'ضيف بنود أتعاب الأول — التصوير والمصروف الإعلاني مش داخلين في الخصم.';
   }
 }
@@ -2293,12 +2331,19 @@ function addPackage() {
 /* ============================================================================
    الكمية: − و + والكمية الظاهرة، وصفر معناها إن البند يخرج من العرض
    ============================================================================ */
+function maxQty(line) {
+  const c = line && byCode(line.code);
+  return c && c.single ? 1 : 999;
+}
+
 function stepQty(line, delta) {
   if (!line) return;
   const q = Math.max(1, Number(line.qty) || 1);
   const next = q + delta;
   if (next < 1) { removeLineWithUndo(line.id); return; }
-  line.qty = Math.min(999, next);
+  const cap = maxQty(line);
+  if (next > cap) { toast('البند ده مرة واحدة في العرض'); return; }
+  line.qty = Math.min(cap, next);
   rerenderLine(line.id);
   syncCatCtl(line.code);
   updateGroupSums();
@@ -2315,7 +2360,7 @@ function bumpCat(code, delta) {
   if (!c) return;
   const line = state.lines.find(l => l.code === code && !isPackageLine(l));
   if (!line) { if (delta > 0) addLine(code); return; }
-  if (c.type === 'adspend') { if (delta > 0) addLine(code); return; }
+  if (c.type === 'adspend' || c.single) { if (!line && delta > 0) addLine(code); return; }
   stepQty(line, delta);
 }
 
@@ -2467,14 +2512,14 @@ document.addEventListener('input', e => {
   if (t.id === 'fDiscount') {
     const mode = state.discountMode === 'percent' ? 'percent' : 'amount';
     const base = discountBase();
-    const cap = base * DISC_MAX_RATE;
+    const cap = base * discMaxRate();
     let v = Math.max(0, Number(t.value) || 0);
     if (mode === 'percent') {
-      if (v > 15) { v = 15; t.value = '15'; flashDiscLimit('أقصى خصم مسموح 15% — الخصم اتثبت على الحد الأقصى.'); }
+      if (v > discMaxPct()) { v = discMaxPct(); t.value = String(v); flashDiscLimit(`أقصى خصم مسموح ${fmtNum(cap)} ج.م — قلّل الخصم.`); }
     } else if (v > cap) {
       v = Math.round(cap * 100) / 100;
       t.value = String(Math.round(v));
-      flashDiscLimit(`أقصى خصم مسموح ${fmtNum(cap)} ج.م — الخصم اتثبت على الحد الأقصى.`);
+      flashDiscLimit(`أقصى خصم مسموح ${fmtNum(cap)} ج.م — قلّل الخصم.`);
     }
     state.discountValue = v;
     state.discount = mode === 'percent' ? base * (v / 100) : v;
@@ -2491,7 +2536,7 @@ document.addEventListener('input', e => {
 
   if (d.qty) {
     const line = state.lines.find(l => l.id === d.qty);
-    if (line && has && val >= 1) { line.qty = Math.min(999, Math.floor(val)); refreshLineUI(line); }
+    if (line && has && val >= 1) { line.qty = Math.min(maxQty(line), Math.floor(val)); refreshLineUI(line); }
     return;
   }
   if (d.price) {
@@ -2531,7 +2576,7 @@ document.addEventListener('change', e => {
     const raw = String(t.value).trim();
     const v = Math.floor(Number(raw));
     if (raw === '' || !Number.isFinite(v) || v <= 0) { removeLineWithUndo(line.id); return; }
-    line.qty = Math.min(999, v);
+    line.qty = Math.min(maxQty(line), v);
     rerenderLine(line.id);
     return;
   }
@@ -2673,6 +2718,8 @@ function closeSettings(save) {
   const days = Math.min(365, Math.max(1, daysRaw));
   settings.validDays = days;
   saveSettings();
+  const dh = $('#discHint');
+  if (dh) { delete dh.dataset.warn; dh.classList.remove('is-warn'); }
   state.validUntil = addBusinessDays(state.date, days);
   renderAll();
   saveDraft(true);
