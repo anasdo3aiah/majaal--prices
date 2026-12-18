@@ -195,6 +195,7 @@ input[readonly]{background:#f4f1ea;color:var(--ink-2)}
 }
 .btn-add:hover{background:var(--navy);border-color:var(--navy);color:#fff}
 .btn-add.is-added{background:#eef5f0;border-color:#cfe4d9;color:#276b48}
+.btn-add.is-blocked{background:#fdecec;border-color:#e6b6b6;color:#a3352f;opacity:1;cursor:not-allowed;font-weight:700;font-size:11.5px;letter-spacing:0}
 
 /* ===== البنود المختارة ===== */
 .group{margin-bottom:16px}
@@ -824,8 +825,8 @@ const CATALOGUE = [
   "group": "الإدارة",
   "note": "إدارة الحسابين وجدولة ونشر المحتوى المعتمد. السعر ثابت بغض النظر عن عدد قطع المحتوى. لا تشمل الرد على الرسائل والتعليقات أو خدمة العملاء.",
   "what": "إدارة الحسابين؛ جدولة ونشر المحتوى الذي تم اعتماده واستلامه؛ تنظيم خطة النشر؛ متابعة انتظام النشر؛ متابعة الأداء الأساسي؛ ملخص أداء شهري.",
-  "limits": "لا تشمل إنتاج التصميمات أو الفيديوهات؛ لا تشمل الرد على الرسائل والتعليقات أو خدمة العملاء؛ لا تشمل إعداد أو إدارة الحملات المدفوعة.",
-  "priceNote": "3,000 جنيه شهريًا، ثابتة بغض النظر عن عدد قطع المحتوى."
+  "limits": "لا تشمل إنتاج التصميمات أو الفيديوهات؛ لا تشمل الرد على الرسائل والتعليقات أو خدمة العملاء؛ لا تشمل إعداد أو إدارة الحملات المدفوعة. لو المحتوى مختلف، دي إدارة منفصلة بـ 3,000 جنيه مش إضافة بـ 1,500.",
+  "priceNote": "3,000 جنيه شهريًا، ثابتة بغض النظر عن عدد قطع المحتوى. لو المحتوى مختلف، دي إدارة منفصلة بـ 3,000 مش إضافة بـ 1,500."
  },
  {
   "code": "SM-005",
@@ -858,7 +859,7 @@ const CATALOGUE = [
  {
   "code": "SM-006",
   "division": "سوشيال ميديا",
-  "name": "إضافة ميتا",
+  "name": "إضافة ميتا بنفس المحتوى",
   "unit": "شهري",
   "price": 1500,
   "type": "service",
@@ -866,8 +867,8 @@ const CATALOGUE = [
   "group": "الإدارة",
   "note": "إضافة إدارة ميتا (فيسبوك + إنستجرام) لعرض فيه منصة تانية بالفعل، بـ 1,500 جنيه شهريًا، لأن الشبكتين بيتحسبوا منصة واحدة.",
   "what": "إضافة إدارة ميتا (فيسبوك + إنستجرام) لعرض فيه منصة تانية بالفعل؛ جدولة ونشر المحتوى المعتمد على الشبكتين؛ متابعة انتظام النشر؛ ملخص أداء شهري. فيسبوك وإنستجرام منصة واحدة رغم إنهم شبكتين، فمتضيفهمش مرتين.",
-  "limits": "لا تشمل إنتاج التصميمات أو الفيديوهات؛ لا تشمل الرد على الرسائل والتعليقات أو خدمة العملاء؛ لا تشمل إعداد أو إدارة الحملات المدفوعة.",
-  "priceNote": "1,500 جنيه شهريًا — لأن فيسبوك وإنستجرام بيتحسبوا منصة واحدة."
+  "limits": "لا تشمل إنتاج التصميمات أو الفيديوهات؛ لا تشمل الرد على الرسائل والتعليقات أو خدمة العملاء؛ لا تشمل إعداد أو إدارة الحملات المدفوعة. لو المحتوى مختلف، دي إدارة منفصلة بـ 3,000 جنيه مش إضافة بـ 1,500.",
+  "priceNote": "1,500 جنيه شهريًا — لأن فيسبوك وإنستجرام بيتحسبوا منصة واحدة. لو المحتوى مختلف، دي إدارة منفصلة بـ 3,000 مش إضافة بـ 1,500."
  },
  {
   "code": "SM-003",
@@ -1188,6 +1189,23 @@ function sortedLines(list) {
   return list.slice().sort((a, b) => catOrder(a) - catOrder(b));
 }
 
+/* قواعد بند الإدارة: ميتا أو منصة واحدة — واحدة بس، وإضافة ميتا تحتاج منصة واحدة */
+const MGMT_META = 'SM-001', MGMT_ONE = 'SM-005', MGMT_ADD = 'SM-002', MGMT_ADD_META = 'SM-006';
+
+function lineByCode(code) { return state.lines.find(l => l.code === code && !isPackageLine(l)); }
+
+function addBlockedReason(code) {
+  const hasMeta = !!lineByCode(MGMT_META);
+  const hasOne = !!lineByCode(MGMT_ONE);
+  if (code === MGMT_META && hasOne) return 'مش مع بعض — واحدة بس';
+  if (code === MGMT_ONE && hasMeta) return 'مش مع بعض — واحدة بس';
+  if (code === MGMT_ADD_META) {
+    if (hasMeta) return 'ميتا متدارة بالفعل';
+    if (!hasOne) return 'محتاج إدارة منصة واحدة الأول';
+  }
+  return '';
+}
+
 function divisionOf(line) {
   if (isPackageLine(line)) return PACKAGE.division;
   const c = byCode(line.code);
@@ -1345,6 +1363,10 @@ function catCtl(c) {
   const isPkg = c.code === PACKAGE.code;
   const cur = isPkg ? state.lines.find(isPackageLine) : state.lines.find(l => l.code === c.code && !isPackageLine(l));
   const qty = cur ? Math.max(1, Number(cur.qty) || 1) : 0;
+  const blocked = isPkg ? '' : addBlockedReason(c.code);
+  if (!qty && blocked) {
+    return `<button class="btn-add is-blocked" type="button" disabled>${esc(blocked)}</button>`;
+  }
   if (!qty) {
     return isPkg
       ? `<button class="btn-add" type="button" data-addpkg="1">+ ضيف الباقة</button>`
@@ -1358,6 +1380,14 @@ function catCtl(c) {
       <span class="cat-stepper__n">${qty}</span>
       <button type="button" data-catinc="${esc(c.code)}" aria-label="زوّد واحد">+</button>
     </div>`;
+}
+
+function refreshCatCtls() {
+  document.querySelectorAll('[data-catctl]').forEach(h => {
+    const code = h.dataset.catctl;
+    const c = code === PACKAGE.code ? PACKAGE : byCode(code);
+    if (c) h.innerHTML = catCtl(c);
+  });
 }
 
 function syncCatCtl(code) {
@@ -2074,6 +2104,7 @@ function refreshLineUI(line) {
 }
 
 function afterLinesChange() {
+  refreshCatCtls();
   renderLines();
   renderCatalogue();
   renderSummary();
@@ -2084,6 +2115,8 @@ function afterLinesChange() {
 function addLine(code) {
   const c = byCode(code);
   if (!c) return;
+  const blocked = addBlockedReason(code);
+  if (blocked && !lineByCode(code)) { toast(blocked); renderCatalogue(); return; }
   const existing = state.lines.find(l => l.code === code && !isPackageLine(l));
   if (existing) {
     if (c.type === 'service' || c.type === 'media') {
@@ -2149,11 +2182,23 @@ function bumpCat(code, delta) {
 function removeLineWithUndo(id) {
   const idx = state.lines.findIndex(l => l.id === id);
   if (idx < 0) return;
+  const removed = [];
   const line = JSON.parse(JSON.stringify(state.lines.splice(idx, 1)[0]));
   line.qty = Math.max(1, Number(line.qty) || 1);
-  lastRemoved = { line, idx };
+  removed.push({ line, idx });
+  /* إضافة ميتا مبتنفعش لوحدها: لو إدارة منصة واحدة اتشالت، بتتشال معاها */
+  if (line.code === MGMT_ONE) {
+    const extraIdx = state.lines.findIndex(l => l.code === MGMT_ADD_META);
+    if (extraIdx > -1) {
+      const extra = JSON.parse(JSON.stringify(state.lines.splice(extraIdx, 1)[0]));
+      removed.push({ line: extra, idx: extraIdx });
+    }
+  }
+  lastRemoved = { items: removed };
   afterLinesChange();
-  showUndoBar(`اتحذف من العرض: ${line.name}`);
+  showUndoBar(removed.length > 1
+    ? `اتشال من العرض: ${removed.map(r => r.line.name).join(' + ')}`
+    : `اتحذف من العرض: ${line.name}`);
 }
 
 function showUndoBar(text) {
@@ -2172,9 +2217,11 @@ function showUndoBar(text) {
 
 function undoRemove() {
   if (!lastRemoved) return;
-  const { line, idx } = lastRemoved;
+  const items = lastRemoved.items || [];
   lastRemoved = null;
-  state.lines.splice(Math.min(idx, state.lines.length), 0, line);
+  items.slice().sort((a, b) => a.idx - b.idx).forEach(it => {
+    state.lines.splice(Math.min(it.idx, state.lines.length), 0, it.line);
+  });
   clearTimeout(undoTimer);
   $('#undoBar').classList.remove('is-open');
   afterLinesChange();
