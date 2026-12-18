@@ -318,9 +318,6 @@ body.show-preview .preview{display:block}
 .doc-client__cell{border:1px solid var(--line);border-radius:2mm;padding:2.6mm 3.4mm;background:#fbfaf7}
 .doc-client__label{font-size:10.5pt;color:var(--muted);letter-spacing:.02em}
 .doc-client__value{font-size:13pt;font-weight:700;margin-top:.6mm;min-height:5mm;word-break:break-word}
-.doc-needs{margin-top:3.5mm;border:1px solid var(--line);border-inline-start:1.2mm solid var(--gold);border-radius:2mm;padding:3mm 3.6mm;background:#fbfaf7}
-.doc-needs__label{font-size:10.5pt;color:var(--muted)}
-.doc-needs__body{font-size:11pt;line-height:1.65;margin-top:1mm;white-space:pre-wrap;word-break:break-word}
 
 .div-block{margin-top:3.6mm;break-inside:avoid}
 .div-head{display:flex;align-items:center;gap:2.6mm;padding-bottom:1.8mm;border-bottom:1px solid var(--line-2);margin-bottom:1mm}
@@ -792,10 +789,6 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
         <label>صالح حتى</label>
         <div class="valid-note" id="validNote">—</div>
       </div>
-    </div>
-    <div class="field" style="margin-top:10px">
-      <label for="fNeeds">محتاج إيه؟</label>
-      <textarea id="fNeeds" rows="3" placeholder="إدارة صفحتي فيسبوك وإنستجرام لمدة 3 شهور، مع حملة إعلانية للفروع الجديدة."></textarea>
     </div>
     <div class="field" style="margin-top:10px">
       <label for="fNotes">ملاحظات تظهر في العرض</label>
@@ -1340,7 +1333,6 @@ let state = {
   validUntil: addBusinessDays(todayISO(), settings.validDays),
   client: '',
   company: '',
-  needs: '',
   notes: DEFAULT_NOTES,
   vat: false,            // ضريبة القيمة المضافة (مقفولة افتراضيًا)
   discount: 0,           // للتوافق مع العروض القديمة
@@ -1478,6 +1470,7 @@ function loadDraft() {
     const d = JSON.parse(raw);
     if (!d || typeof d !== 'object' || !Array.isArray(d.lines)) return false;
     state = Object.assign(freshState(''), d);
+    delete state.needs;
     if (!state.discountValue && Number(state.discount) > 0) { state.discountMode = 'amount'; state.discountValue = Number(state.discount) || 0; }
   (state.lines || []).forEach(l => { if (l.type === 'package' && Number(l.price) === LEGACY_PKG_PRICE) l.price = null; });
     state.lines = state.lines.filter(l => isPackageLine(l) ? true : byCode(l.code)).map(l => Object.assign({ id: uid() }, l));
@@ -1937,12 +1930,7 @@ function sheetHTML() {
         <div class="doc-client__label">الجهة</div>
         <div class="doc-client__value">${esc(state.company) || '—'}</div>
       </div>
-    </section>
-    ${state.needs.trim() ? `
-    <section class="doc-needs">
-      <div class="doc-needs__label">نطاق العمل المطلوب</div>
-      <div class="doc-needs__body">${esc(state.needs.trim())}</div>
-    </section>` : ''}`;
+    </section>`;
 
   const blocks = DIVISIONS.map((div, i) => {
     const lines = sortedLines(state.lines.filter(l => divisionOf(l) === div));
@@ -2224,7 +2212,6 @@ function renderAll() {
 
   $('#fClient').value = state.client;
   $('#fCompany').value = state.company;
-  $('#fNeeds').value = state.needs;
   $('#fNotes').value = state.notes;
   $('#fDateHint').textContent = fmtDate(state.date);
   const vn = $('#validNote');
@@ -2521,7 +2508,6 @@ document.addEventListener('input', e => {
   if (t.id === 'fSearch') { ui.search = t.value; renderCatalogue(); return; }
   if (t.id === 'fClient') { state.client = t.value; scheduleSheet(); saveDraft(); return; }
   if (t.id === 'fCompany') { state.company = t.value; scheduleSheet(); saveDraft(); return; }
-  if (t.id === 'fNeeds') { state.needs = t.value; scheduleSheet(); saveDraft(); return; }
   if (t.id === 'fNotes') { state.notes = t.value; scheduleSheet(); saveDraft(); return; }
   if (t.id === 'fDiscount') {
     const mode = state.discountMode === 'percent' ? 'percent' : 'amount';
@@ -2927,6 +2913,7 @@ function openSaved(no) {
   if (!s) return;
   const saved = JSON.parse(JSON.stringify(s.state));
   state = Object.assign(freshState(s.no), saved);
+  delete state.needs;
   if (!state.discountValue && Number(state.discount) > 0) { state.discountMode = 'amount'; state.discountValue = Number(state.discount) || 0; }
   (state.lines || []).forEach(l => { if (l.type === 'package' && Number(l.price) === LEGACY_PKG_PRICE) l.price = null; });
   state.no = s.no;
@@ -2945,7 +2932,7 @@ function freshState(no) {
     no: no || nextQuoteNo(),
     date: todayISO(),
     validUntil: addBusinessDays(todayISO(), settings.validDays),
-    client: '', company: '', needs: '', notes: DEFAULT_NOTES,
+    client: '', company: '', notes: DEFAULT_NOTES,
     vat: false, discount: 0, discountMode: 'percent', discountValue: 0, lines: []
   };
 }
