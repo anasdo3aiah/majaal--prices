@@ -425,7 +425,7 @@ body.show-preview .preview{display:block}
   .doc-head{break-after:avoid}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-/* ===== إضافات: باقة، ميديا باينج، ميزانية إعلان، إعدادات الضريبة ===== */
+/* ===== إضافات: باقة، ميديا باينج، مصروف إعلاني، إعدادات الضريبة ===== */
 .line__code{font-family:var(--f-disp);font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
 .line__unit{font-size:11.5px;color:var(--muted);font-weight:600;max-width:190px;line-height:1.35}
 .sub-box{border:1px dashed var(--line-2);border-radius:10px;padding:9px 11px;background:#fff;margin-top:10px}
@@ -570,7 +570,11 @@ body.show-preview .preview{display:block}
 /* ===== خصم + إعدادات + شعار ===== */
 .disc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fdfcfa}
 .disc-row__label{font-family:var(--f-disp);font-size:13.5px;font-weight:700}
-.disc-row input{width:120px;text-align:center;font-weight:700}
+.disc-row input{width:110px;text-align:center;font-weight:700}
+.disc-modes{display:inline-flex;border:1px solid var(--line-2);border-radius:9px;overflow:hidden;flex:none}
+.disc-mode{border:0;background:#fff;color:var(--ink-2);font-family:var(--f-disp);font-weight:700;font-size:12.5px;padding:7px 11px;min-width:38px}
+.disc-mode + .disc-mode{border-inline-start:1px solid var(--line-2)}
+.disc-mode.is-on{background:var(--navy);color:#fff}
 .disc-row input:disabled{background:#f4f2ec;color:#9aa6b5}
 .disc-hint{font-size:11.5px;color:var(--muted);margin:6px 2px 12px;font-family:var(--f-disp);line-height:1.6}
 .disc-hint.is-warn{color:#b3261e;font-weight:700}
@@ -676,9 +680,13 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
       <div class="card__body">
         <div class="disc-row">
           <label class="disc-row__label" for="fDiscount">خصم</label>
+          <div class="disc-modes" role="group" aria-label="نوع الخصم">
+            <button type="button" class="disc-mode" data-discmode="percent">%</button>
+            <button type="button" class="disc-mode" data-discmode="amount">ج.م</button>
+          </div>
           <span class="price-box">
-            <input type="number" id="fDiscount" inputmode="numeric" min="0" step="100" value="" aria-label="خصم">
-            <span class="unit-suffix">ج.م</span>
+            <input type="number" id="fDiscount" inputmode="numeric" min="0" step="1" value="" aria-label="خصم">
+            <span class="unit-suffix" id="discUnit">%</span>
           </span>
         </div>
         <div class="disc-hint" id="discHint"></div>
@@ -744,14 +752,9 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
   <div class="modal__card">
     <h3 class="modal__title" id="setTitle">الإعدادات</h3>
     <div class="field">
-      <label for="fMaxDisc">أقصى خصم مسموح (ج.م)</label>
-      <input type="number" id="fMaxDisc" inputmode="numeric" min="0" step="500" placeholder="0">
-      <span class="hint">مفيش خصم أكبر من الرقم ده.</span>
-    </div>
-    <div class="field" style="margin-top:12px">
-      <label for="fValidDays">مدة صلاحية العرض (أيام)</label>
-      <input type="number" id="fValidDays" inputmode="numeric" min="1" max="365" placeholder="14">
-      <span class="hint">«صالح حتى» بيتحسب تلقائي من تاريخ العرض.</span>
+      <label for="fValidDays">مدة صلاحية العرض (أيام عمل)</label>
+      <input type="number" id="fValidDays" inputmode="numeric" min="1" max="365" placeholder="5">
+      <span class="hint">بتتحسب أيام العمل من الأحد للخميس — الجمعة والسبت أجازة. الخصم أقصاه 15% من الأتعاب ومش محتاج إعداد.</span>
     </div>
     <div class="modal__actions" style="margin-top:16px">
       <button class="btn btn--soft" type="button" id="setCancel">إلغاء</button>
@@ -1058,24 +1061,24 @@ const CATALOGUE = [
   "type": "media",
   "order": 13,
   "group": "الإعلانات",
-  "note": "3,500 جنيه للحملة إذا كانت الميزانية الإعلانية الإجمالية حتى 20,000 جنيه. إذا تجاوزت الميزانية 20,000 جنيه، أتعاب الإدارة 20% من إجمالي الميزانية. ميزانية الإعلان منفصلة.",
+  "note": "3,500 جنيه للحملة إذا كانت الميزانية الإعلانية الإجمالية حتى 20,000 جنيه. إذا تجاوزت الميزانية 20,000 جنيه، أتعاب الإدارة 20% من إجمالي الميزانية. المصروف الإعلاني منفصل.",
   "what": "إعداد الحملة داخل المنصة؛ عند وجود خطة تسويقية يتم تنفيذ الاستهداف الوارد فيها؛ وإذا اشترى العميل Media Buying وحدها، يشمل نطاقها تحديد/ضبط الجمهور والاستهداف؛ توزيع الميزانية؛ جدولة وتشغيل الإعلانات؛ المتابعة والتحسين؛ تقرير أداء أسبوعي.",
-  "limits": "لا تشمل ميزانية الإعلان نفسها أو إنتاج الريل/التصميم أو إدارة الرسائل والمبيعات. لا تشمل إعداد الخطة التسويقية الشهرية كاملة إذا لم تُشترَ.",
-  "priceNote": "3,500 جنيه للحملة حتى 10 أيام إذا كانت الميزانية الإجمالية على المنصة/المنصات حتى 20,000 جنيه. إذا تجاوزت 20,000 جنيه، أتعاب الإدارة 20% من إجمالي الميزانية. ميزانية الإعلان منفصلة. مدة 14 يومًا تحتاج اتفاقًا منفصلًا."
+  "limits": "لا تشمل المصروف الإعلاني نفسه أو إنتاج الريل/التصميم أو إدارة الرسائل والمبيعات. لا تشمل إعداد الخطة التسويقية الشهرية كاملة إذا لم تُشترَ.",
+  "priceNote": "3,500 جنيه للحملة حتى 10 أيام إذا كانت الميزانية الإجمالية على المنصة/المنصات حتى 20,000 جنيه. إذا تجاوزت 20,000 جنيه، أتعاب الإدارة 20% من إجمالي الميزانية. المصروف الإعلاني منفصل. مدة 14 يومًا تحتاج اتفاقًا منفصلًا."
  },
  {
   "code": "AD-001",
   "division": "سوشيال ميديا",
-  "name": "ميزانية الإعلان (Ad Spend)",
-  "unit": "حسب الميزانية والمدة",
+  "name": "المصروف الإعلاني (Ad Spend)",
+  "unit": "حسب المصروف والمدة",
   "price": null,
   "type": "adspend",
   "order": 14,
   "group": "الإعلانات",
-  "note": "ليست أتعاب وكالة. المستويات الإرشادية اليومية: حد أدنى 150 جنيه، متوسط 300 جنيه، جيد 600 جنيه فأكثر. تضاف زيادة 20% على الميزانية الصافية (14% ضريبة + 6% رسوم إدارية).",
-  "what": "ميزانية يحددها العميل حسب مستوى الإنفاق والمدة والمنصات. المستويات الإرشادية اليومية: حد أدنى 150 جنيه؛ متوسط 300 جنيه؛ جيد 600 جنيه فأكثر.",
+  "note": "مش أتعاب وكالة. المستويات الإرشادية اليومية: حد أدنى 150 جنيه، متوسط 300 جنيه، جيد 600 جنيه فأكثر. تضاف زيادة 20% على المصروف الصافي (14% ضريبة + 6% رسوم إدارية).",
+  "what": "مبلغ يحدده العميل حسب مستوى الإنفاق والمدة والمنصات. المستويات الإرشادية اليومية: حد أدنى 150 جنيه؛ متوسط 300 جنيه؛ جيد 600 جنيه فأكثر.",
   "limits": "ليست أتعاب وكالة ولا تدخل ضمن إيراد Media Buying. تضاف زيادة 20% وفق التقسيم المذكور: 14% ضريبة و6% رسوم إدارية.",
-  "priceNote": "تُحسب على أساس الميزانية الصافية × 1.20، وتُعرض منفصلة عن أتعاب إدارة الحملة."
+  "priceNote": "يُحسب على أساس المصروف الصافي × 1.20، ويُعرض منفصلًا عن أتعاب إدارة الحملة.",
  }
 ];
 
@@ -1086,7 +1089,7 @@ const PACKAGE = {
  "unit": "شهري",
  "price": 25000,
  "includes": "تشمل الباقة: إدارة Meta + الخطة التسويقية وتقويم المحتوى + 8 ريلز مونتاج من خامات العميل + 8 Static Posts + 4 Carousel + حملتين إعلانيتين (حتى 10 أيام لكل حملة) مع تقارير أسبوعية.",
- "excludes": "لا تشمل: ميزانية الإعلان وزيادة 20%، التصوير، إعداد الحسابات لأول مرة، الحملات الإضافية، أو أي محتوى يتجاوز الكميات المحددة.",
+ "excludes": "لا تشمل: المصروف الإعلاني وزيادة 20%، التصوير، إعداد الحسابات لأول مرة، الحملات الإضافية، أو أي محتوى يتجاوز الكميات المحددة.",
  "items": [
   {
    "code": "SM-001",
@@ -1128,7 +1131,7 @@ const PACKAGE = {
    "name": "إدارة حملتين إعلانيتين",
    "qty": 2,
    "unitPrice": 3500,
-   "note": "حملتان شهريًا، كل حملة حتى 10 أيام. سعر الحملة المرجعي 3,500 جنيه من الكتالوج؛ ميزانية الإعلان منفصلة. أي ميزانية تتجاوز 20,000 جنيه تخضع لقاعدة التسعير الموضحة في الكتالوج."
+   "note": "حملتان شهريًا، كل حملة حتى 10 أيام. سعر الحملة المرجعي 3,500 جنيه من الكتالوج؛ المصروف الإعلاني منفصل. أي ميزانية تتجاوز 20,000 جنيه تخضع لقاعدة التسعير الموضحة في الكتالوج."
   }
  ]
 };
@@ -1155,27 +1158,27 @@ const BRAND = {
 };
 
 const VAT_RATE = 0.14;        // ضريبة القيمة المضافة
-const AD_TAX_RATE = 0.14;     // الضريبة جوّه زيادة الـ20% بتاعة ميزانية الإعلان
+const AD_TAX_RATE = 0.14;     // الضريبة جوّه زيادة الـ20% بتاعة المصروف الإعلاني
 const AD_ADMIN_RATE = 0.06;   // الرسوم الإدارية جوّه نفس الزيادة
 const AD_UPLIFT_RATE = AD_TAX_RATE + AD_ADMIN_RATE;   // 20%
 const MB_THRESHOLD = 20000;   // حد قاعدة Media Buying
 const MB_FEE_RATE = 0.20;     // نسبة الأتعاب فوق الحد
 
-const VALID_DAYS = 14;
+const VALID_DAYS = 5;   // أيام عمل (الأحد–الخميس)
 
 const DEFAULT_NOTES = 'الأسعار بالجنيه المصري. العرض ساري حتى التاريخ المذكور أعلاه. أي بند خارج نطاق العمل المذكور يُسعّر منفصلًا قبل التنفيذ.';
 
 const STORE = { draft: 'majaal-prices:draft:v2', saved: 'majaal-prices:saved:v2', seq: 'majaal-prices:seq:v1' };
 
-/* إعدادات بتتظبط مرة واحدة: سقف الخصم ومدة صلاحية العرض */
+/* إعدادات بتتظبط مرة واحدة: مدة صلاحية العرض */
 const SETTINGS_STORE = 'majaal-prices:settings:v1';
-const DEFAULT_SETTINGS = { maxDiscount: 0, validDays: VALID_DAYS };
+const DEFAULT_SETTINGS = { validDays: VALID_DAYS };
+const DISC_MAX_RATE = 0.15;   // أقصى خصم 15% من وعاء الأتعاب
 let settings = Object.assign({}, DEFAULT_SETTINGS);
 (function loadSettings() {
   try {
     const raw = JSON.parse(localStorage.getItem(SETTINGS_STORE) || 'null');
     if (raw && typeof raw === 'object') {
-      if (raw.maxDiscount != null && Number.isFinite(Number(raw.maxDiscount))) settings.maxDiscount = Math.max(0, Number(raw.maxDiscount));
       if (raw.validDays != null && Number.isFinite(Number(raw.validDays))) settings.validDays = Math.min(365, Math.max(1, Math.floor(Number(raw.validDays))));
     }
   } catch (e) { /* مفيش إعدادات محفوظة */ }
@@ -1196,6 +1199,20 @@ const todayISO = () => isoOf(new Date());
 const addDays = (iso, days) => {
   const d = new Date(iso + 'T00:00:00');
   d.setDate(d.getDate() + days);
+  return isoOf(d);
+};
+
+/* أيام العمل في مصر: الأحد للخميس، والجمعة والسبت أجازة */
+const isWeekend = d => d.getDay() === 5 || d.getDay() === 6;
+const addBusinessDays = (iso, days) => {
+  const d = new Date(iso + 'T00:00:00');
+  if (Number.isNaN(d.getTime())) return iso;
+  let n = Math.max(0, Math.floor(Number(days) || 0));
+  let added = 0;
+  while (added < n) {
+    d.setDate(d.getDate() + 1);
+    if (!isWeekend(d)) added++;
+  }
   return isoOf(d);
 };
 
@@ -1258,13 +1275,15 @@ function divisionOf(line) {
 let state = {
   no: '',
   date: todayISO(),
-  validUntil: addDays(todayISO(), settings.validDays),
+  validUntil: addBusinessDays(todayISO(), settings.validDays),
   client: '',
   company: '',
   needs: '',
   notes: DEFAULT_NOTES,
   vat: false,            // ضريبة القيمة المضافة (مقفولة افتراضيًا)
-  discount: 0,           // خصم بالجنيه، محدود بسقف الإعدادات
+  discount: 0,           // للتوافق مع العروض القديمة
+  discountMode: 'percent',
+  discountValue: 0,
   lines: []
 };
 
@@ -1318,6 +1337,40 @@ function lineMath(line) {
   return { kind: 'service', qty, unit, total: unit * qty };
 }
 
+/* الخصم على الأتعاب بس: التصوير والمصروف الإعلاني مش داخلين في الوعاء */
+function isDiscountExcluded(line) {
+  if (!line) return false;
+  if (line.code === 'AD-001') return true;
+  if (line.code === 'PH-001' || line.code === 'PH-002' || line.code === 'PH-003') return true;
+  const c = byCode(line.code);
+  return !!(c && c.group === 'التصوير');
+}
+
+function discountBase() {
+  let base = 0;
+  for (const line of state.lines) {
+    if (isDiscountExcluded(line)) continue;
+    base += lineMath(line).total;
+  }
+  return base;
+}
+
+function discountMath() {
+  const base = discountBase();
+  const cap = base * DISC_MAX_RATE;
+  const mode = state.discountMode === 'percent' ? 'percent' : 'amount';
+  let value = Math.max(0, Number(state.discountValue) || 0);
+  let clamped = false;
+  if (mode === 'percent') {
+    if (value > 15) { value = 15; clamped = true; }
+  } else if (value > cap) {
+    value = cap; clamped = true;
+  }
+  let amount = mode === 'percent' ? base * (value / 100) : value;
+  amount = Math.min(Math.max(0, amount), cap);
+  return { base, cap, mode, value, amount, clamped, rate: base > 0 ? amount / base : 0 };
+}
+
 function totals() {
   let services = 0, adTotal = 0, adNet = 0, adUplift = 0;
   const byDiv = new Map();
@@ -1328,16 +1381,17 @@ function totals() {
     if (m.kind === 'adspend') { adTotal += m.total; adNet += m.net; adUplift += m.uplift; }
     else services += m.total;
   }
-  // الخصم بيتشال من الإجمالي قبل الضريبة، ومحدود بسقف الإعدادات.
-  const maxDiscount = Math.max(0, Number(settings.maxDiscount) || 0);
-  const discount = Math.min(Math.max(0, Number(state.discount) || 0), maxDiscount);
+  // الخصم بيتشال من الإجمالي قبل الضريبة، ومحدود بـ15% من وعاء الأتعاب.
+  const dm = discountMath();
+  const discount = dm.amount;
   const subtotal = services + adTotal;
   const net = Math.max(0, subtotal - discount);
   // الضريبة بتتحسب على إجمالي الفاتورة بعد الخصم لما الزرار يبقى مفتوح.
   // زيادة الـ20% جوه بند الإعلان عرض بس، ومش بتغيّر وعاء الضريبة.
   const base = state.vat ? net : 0;
   const vat = base * VAT_RATE;
-  return { byDiv, services, adTotal, adNet, adUplift, subtotal, discount, net, vatBase: base, vat, grand: net + vat };
+  return { byDiv, services, adTotal, adNet, adUplift, subtotal, discount, net, vatBase: base, vat, grand: net + vat,
+           discountBase: dm.base, discountCap: dm.cap, discountRate: dm.rate, discountMode: dm.mode, discountValue: dm.value, discountClamped: dm.clamped };
 }
 
 /* ============================================================================
@@ -1361,6 +1415,7 @@ function loadDraft() {
     const d = JSON.parse(raw);
     if (!d || typeof d !== 'object' || !Array.isArray(d.lines)) return false;
     state = Object.assign(freshState(''), d);
+    if (!state.discountValue && Number(state.discount) > 0) { state.discountMode = 'amount'; state.discountValue = Number(state.discount) || 0; }
     state.lines = state.lines.filter(l => isPackageLine(l) ? true : byCode(l.code)).map(l => Object.assign({ id: uid() }, l));
     state.discount = Math.max(0, Number(state.discount) || 0);
     return true;
@@ -1440,7 +1495,7 @@ function syncCatCtl(code) {
 
 function catRow(c) {
   const typeChip = c.type === 'adspend'
-    ? '<span class="chip chip--ad">ميزانية إعلان — مش أتعاب</span>'
+    ? '<span class="chip chip--ad">مصروف إعلاني — مش أتعاب</span>'
     : (c.type === 'media' ? '<span class="chip chip--ad">أتعاب لها قاعدة ميزانية</span>' : '');
   const priceTxt = c.price == null ? 'حسب الميزانية' : fmtNum(c.price);
   return `
@@ -1625,7 +1680,7 @@ function packageRow(line) {
     ${(() => {
       const ad = state.lines.find(l => l.type === 'adspend' && (Number(l.net) || 0) > MB_THRESHOLD);
       if (!ad) return '';
-      return `<div class="warn">ميزانية الإعلان في العرض (${fmtNum(Number(ad.net) || 0)} ج.م) أكتر من ${fmtNum(MB_THRESHOLD)}. أتعاب الحملتين جوّه الباقة محسوبة على ${fmtNum(3500)} للحملة، وسعر الباقة نفسه ثابت ${fmtNum(PACKAGE.price)}. راجع الأتعاب مع العميل قبل ما تبعت العرض.</div>`;
+      return `<div class="warn">المصروف الإعلاني في العرض (${fmtNum(Number(ad.net) || 0)} ج.م) أكتر من ${fmtNum(MB_THRESHOLD)}. أتعاب الحملتين جوّه الباقة محسوبة على ${fmtNum(3500)} للحملة، وسعر الباقة نفسه ثابت ${fmtNum(PACKAGE.price)}. راجع الأتعاب مع العميل قبل ما تبعت العرض.</div>`;
     })()}
     <button class="pkg-open" type="button" data-pkg="${esc(line.id)}">${open ? 'اقفل تفاصيل الباقة' : 'شوف البنود الستة وحساب الباقة'}</button>
     <div class="pkg-body ${open ? 'is-open' : ''}">
@@ -1661,7 +1716,7 @@ function mediaRow(line) {
         <span class="unit-suffix">للحملة (حتى 10 أيام)</span>
         <input type="number" inputmode="numeric" min="0" step="1000" value="${m.budget || ''}" data-budget="${esc(line.id)}" placeholder="مثال: 13000" aria-label="الميزانية الإعلانية">
         <span class="unit-suffix">ج.م</span>
-        ${adLine ? `<button class="link-btn" type="button" data-usebudget="${esc(line.id)}">استخدم ميزانية الإعلان (${fmtNum(Number(adLine.net) || 0)})</button>` : ''}
+        ${adLine ? `<button class="link-btn" type="button" data-usebudget="${esc(line.id)}">استخدم المصروف الإعلاني (${fmtNum(Number(adLine.net) || 0)})</button>` : ''}
       </div>
       <div class="fee-line">
         <span>الأتعاب: <b>${fmtNum(m.total)} ج.م</b></span>
@@ -1687,11 +1742,11 @@ function adRow(line) {
   const tier = m.days > 0 ? `<div class="tier">${fmtNum(daily)} ج.م / يوم × ${m.days} يوم</div>` : '';
   return `
   <div class="line" data-line="${esc(line.id)}" style="border-color:#cfe4d9;background:#f8fbf9">
-    ${shellTop(line, `<span class="chip line__code">AD-001</span><span class="chip chip--ad">ميزانية إعلان — مش أتعاب وكالة</span>`, m.total, null)}
+    ${shellTop(line, `<span class="chip line__code">AD-001</span><span class="chip chip--ad">مصروف إعلاني — مش أتعاب وكالة</span>`, m.total, null)}
     <div class="sub-box">
-      <div class="sub-box__head"><span>الميزانية الصافية</span><span>الأيام</span></div>
+      <div class="sub-box__head"><span>المصروف الصافي</span><span>الأيام</span></div>
       <div class="sub-box__grid">
-        <input type="number" inputmode="numeric" min="0" step="1000" value="${m.net || ''}" data-net="${esc(line.id)}" placeholder="مثال: 13000" aria-label="الميزانية الصافية">
+        <input type="number" inputmode="numeric" min="0" step="1000" value="${m.net || ''}" data-net="${esc(line.id)}" placeholder="مثال: 13000" aria-label="المصروف الصافي">
         <span class="unit-suffix">ج.م صافي</span>
         <input type="number" inputmode="numeric" min="0" max="366" value="${m.days || ''}" data-days="${esc(line.id)}" placeholder="30" aria-label="عدد الأيام">
         <span class="unit-suffix">يوم</span>
@@ -1700,7 +1755,7 @@ function adRow(line) {
         <span>صافي <b>${fmtNum(m.net)}</b></span><span class="sep">+</span>
         <span>ضريبة 14% <b>${fmtNum(m.tax)}</b></span><span class="sep">+</span>
         <span>رسوم إدارية 6% <b>${fmtNum(m.admin)}</b></span><span class="sep">=</span>
-        <span>إجمالي ميزانية الإعلان <b>${fmtNum(m.total)} ج.م</b></span>
+        <span>إجمالي المصروف الإعلاني <b>${fmtNum(m.total)} ج.م</b></span>
       </div>
       ${tier}
     </div>
@@ -1721,8 +1776,8 @@ function renderSummary() {
   const hasAd = state.lines.some(l => l.type === 'adspend');
   const rows = [];
   rows.push(`<div class="sum-row"><span class="sum-row__label">إجمالي أتعاب الخدمات</span><span class="sum-row__val">${money(t.services)}</span></div>`);
-  if (hasAd) rows.push(`<div class="sum-row"><span class="sum-row__label">إجمالي ميزانية الإعلان <span class="unit-suffix">(صافي ${fmtNum(t.adNet)} + زيادة 20% = ${fmtNum(t.adUplift)})</span></span><span class="sum-row__val">${money(t.adTotal)}</span></div>`);
-  if (t.discount > 0) rows.push(`<div class="sum-row sum-row--disc"><span class="sum-row__label">خصم</span><span class="sum-row__val">− ${money(t.discount)}</span></div>`);
+  if (hasAd) rows.push(`<div class="sum-row"><span class="sum-row__label">إجمالي المصروف الإعلاني <span class="unit-suffix">(صافي ${fmtNum(t.adNet)} + زيادة 20% = ${fmtNum(t.adUplift)})</span></span><span class="sum-row__val">${money(t.adTotal)}</span></div>`);
+  if (t.discount > 0) rows.push(`<div class="sum-row sum-row--disc"><span class="sum-row__label">خصم ${t.discountMode === 'percent' ? fmtNum(t.discountRate * 100) + '%' : ''} <span class="unit-suffix">(على أتعاب ${fmtNum(t.discountBase)})</span></span><span class="sum-row__val">− ${money(t.discount)}</span></div>`);
   if (state.vat) rows.push(`<div class="sum-row sum-row--vat"><span class="sum-row__label">ضريبة القيمة المضافة 14% <span class="unit-suffix">(على إجمالي الفاتورة)</span></span><span class="sum-row__val">${money(t.vat)}</span></div>`);
   rows.push(`<div class="sum-row sum-row--total"><span class="sum-row__label">الإجمالي النهائي</span><span class="sum-row__val">${money(t.grand)}</span></div>`);
   $('#sumRows').innerHTML = rows.join('');
@@ -1739,26 +1794,36 @@ let discWarnTimer = null;
 function syncDiscountField(t) {
   const input = $('#fDiscount');
   const hint = $('#discHint');
-  const maxD = Math.max(0, Number(settings.maxDiscount) || 0);
+  const unit = $('#discUnit');
+  const mode = t.discountMode || 'percent';
+  document.querySelectorAll('.disc-mode').forEach(b => {
+    b.classList.toggle('is-on', b.dataset.discmode === mode);
+    b.setAttribute('aria-pressed', String(b.dataset.discmode === mode));
+  });
+  if (unit) unit.textContent = mode === 'percent' ? '%' : 'ج.م';
   if (input) {
-    input.max = String(maxD);
-    input.disabled = maxD <= 0;
-    if (document.activeElement !== input) input.value = t.discount > 0 ? String(t.discount) : '';
+    input.max = mode === 'percent' ? '15' : String(Math.round(t.discountCap));
+    input.step = mode === 'percent' ? '1' : '100';
+    input.disabled = t.discountBase <= 0;
+    if (document.activeElement !== input) {
+      const v = Number(t.discountValue) || 0;
+      input.value = v > 0 ? String(Math.round(v * 100) / 100) : '';
+    }
   }
   if (hint && !hint.dataset.warn) {
     hint.classList.remove('is-warn');
-    hint.textContent = maxD > 0
-      ? `أقصى خصم مسموح: ${fmtNum(maxD)} ج.م`
-      : 'مفيش سقف خصم متحدد — ظبطه من «الإعدادات»';
+    hint.textContent = t.discountBase > 0
+      ? `الخصم على الأتعاب بس: ${fmtNum(t.discountBase)} ج.م (التصوير والمصروف الإعلاني مش داخلين). أقصى خصم 15% = ${fmtNum(t.discountCap)} ج.م.`
+      : 'ضيف بنود أتعاب الأول — التصوير والمصروف الإعلاني مش داخلين في الخصم.';
   }
 }
 
-function flashDiscLimit(maxD) {
+function flashDiscLimit(msg) {
   const hint = $('#discHint');
   if (!hint) return;
   hint.dataset.warn = '1';
   hint.classList.add('is-warn');
-  hint.textContent = `أقصى خصم مسموح ${fmtNum(maxD)} ج.م — الخصم اتثبت على الحد الأقصى.`;
+  hint.textContent = msg;
   clearTimeout(discWarnTimer);
   discWarnTimer = setTimeout(() => {
     delete hint.dataset.warn;
@@ -1822,7 +1887,7 @@ function sheetHTML() {
     const sSum = services.reduce((s, l) => s + lineMath(l).total, 0);
     const aSum = ads.reduce((s, l) => s + lineMath(l).total, 0);
     const breakdown = ads.length
-      ? `<span class="div-sub__label" style="font-size:10.5pt;color:#5a6b82">(أتعاب ${fmtNum(sSum)} + ميزانية إعلان ${fmtNum(aSum)})</span>`
+      ? `<span class="div-sub__label" style="font-size:10.5pt;color:#5a6b82">(أتعاب ${fmtNum(sSum)} + مصروف إعلاني ${fmtNum(aSum)})</span>`
       : '';
     return `
     <section class="div-block">
@@ -1845,7 +1910,7 @@ function sheetHTML() {
       ${ads.length ? `
       <div class="ad-sec">
         <div class="ad-sec__head">
-          <div class="ad-sec__title">ميزانية الإعلان</div>
+          <div class="ad-sec__title">المصروف الإعلاني</div>
           <div class="ad-sec__tag">منفصلة عن أتعاب الوكالة</div>
         </div>
         ${ads.map(docItem).join('')}
@@ -1867,8 +1932,10 @@ function sheetHTML() {
 
   const discRow = t.discount > 0 ? `
         <div class="tot-row tot-row--disc">
-          <span class="tot-row__label">خصم</span>
-          <span class="tot-row__val">− ${fmtNum(t.discount)}</span>
+          <span class="tot-row__label">خصم ${t.discountMode === 'percent' ? fmtNum(t.discountRate * 100) + '%' : ''}
+            <span class="tot-row__hint">على أتعاب الخدمات ${fmtNum(t.discountBase)} ج.م — التصوير والمصروف الإعلاني مش داخلين في الخصم</span>
+          </span>
+          <span class="tot-row__val">\u2066− ${fmtNum(t.discount)}\u2069</span>
         </div>` : '';
 
   const vatRow = state.vat ? `
@@ -1887,7 +1954,7 @@ function sheetHTML() {
           <span class="tot-row__val">${fmtNum(t.services)}</span>
         </div>
         ${hasAd ? `<div class="tot-row tot-row--sub">
-          <span class="tot-row__label">إجمالي ميزانية الإعلان
+          <span class="tot-row__label">إجمالي المصروف الإعلاني
             <span class="tot-row__hint">صافي ${fmtNum(t.adNet)} + زيادة 20% ${fmtNum(t.adUplift)}</span>
           </span>
           <span class="tot-row__val">${fmtNum(t.adTotal)}</span>
@@ -1978,7 +2045,7 @@ function docMedia(line) {
       </div>
     </div>
     <div class="item__scope"><b>نطاق الخدمة:</b> ${esc(c.what)} <b>حدود التشغيل:</b> ${esc(c.limits)}</div>
-    <div class="item__break"><span>أساس الأتعاب: <b>${esc(rule)}</b></span><span class="sep">|</span><span>ميزانية الإعلان منفصلة</span></div>
+    <div class="item__break"><span>أساس الأتعاب: <b>${esc(rule)}</b></span><span class="sep">|</span><span>المصروف الإعلاني منفصل</span></div>
   </div>`;
 }
 
@@ -1998,10 +2065,10 @@ function docAd(line) {
       </div>
     </div>
     <div class="item__break">
-      <span>الميزانية الصافية <b>${fmtNum(m.net)}</b></span><span class="sep">+</span>
+      <span>المصروف الصافي <b>${fmtNum(m.net)}</b></span><span class="sep">+</span>
       <span>ضريبة 14% <b>${fmtNum(m.tax)}</b></span><span class="sep">+</span>
       <span>رسوم إدارية 6% <b>${fmtNum(m.admin)}</b></span><span class="sep">=</span>
-      <span>إجمالي ميزانية الإعلان <b>${fmtNum(m.total)}</b> ج.م</span>
+      <span>إجمالي المصروف الإعلاني <b>${fmtNum(m.total)}</b> ج.م</span>
     </div>
     <div class="item__scope">${esc(c.what)} ${esc(c.limits)}</div>
   </div>`;
@@ -2184,7 +2251,7 @@ function addLine(code) {
       afterLinesChange();
       toast(`${c.name} — الكمية بقت ${existing.qty}`);
     } else {
-      toast('بند ميزانية الإعلان موجود، عدّل المبلغ تحته');
+      toast('بند المصروف الإعلاني موجود، عدّل المبلغ تحته');
       const el = document.querySelector('[data-net]');
       if (el) el.focus();
     }
@@ -2364,7 +2431,7 @@ document.addEventListener('click', e => {
   if (useB) {
     const line = state.lines.find(l => l.id === useB.dataset.usebudget);
     const ad = state.lines.find(l => l.type === 'adspend' && (Number(l.net) || 0) > 0);
-    if (line && ad) { line.budget = Number(ad.net) || 0; rerenderLine(line.id); toast('اتاخدت ميزانية الإعلان'); }
+    if (line && ad) { line.budget = Number(ad.net) || 0; rerenderLine(line.id); toast('اتاخد المصروف الإعلاني'); }
     return;
   }
 
@@ -2385,10 +2452,19 @@ document.addEventListener('input', e => {
   if (t.id === 'fNeeds') { state.needs = t.value; scheduleSheet(); saveDraft(); return; }
   if (t.id === 'fNotes') { state.notes = t.value; scheduleSheet(); saveDraft(); return; }
   if (t.id === 'fDiscount') {
-    const maxD = Math.max(0, Number(settings.maxDiscount) || 0);
+    const mode = state.discountMode === 'percent' ? 'percent' : 'amount';
+    const base = discountBase();
+    const cap = base * DISC_MAX_RATE;
     let v = Math.max(0, Number(t.value) || 0);
-    if (v > maxD) { v = maxD; t.value = String(maxD); flashDiscLimit(maxD); }
-    state.discount = v;
+    if (mode === 'percent') {
+      if (v > 15) { v = 15; t.value = '15'; flashDiscLimit('أقصى خصم مسموح 15% — الخصم اتثبت على الحد الأقصى.'); }
+    } else if (v > cap) {
+      v = Math.round(cap * 100) / 100;
+      t.value = String(Math.round(v));
+      flashDiscLimit(`أقصى خصم مسموح ${fmtNum(cap)} ج.م — الخصم اتثبت على الحد الأقصى.`);
+    }
+    state.discountValue = v;
+    state.discount = mode === 'percent' ? base * (v / 100) : v;
     renderSummary(); scheduleSheet(); saveDraft();
     return;
   }
@@ -2455,7 +2531,7 @@ document.addEventListener('change', e => {
   if (t.id === 'fDate') {
     state.date = t.value || todayISO();
     if (!t.value) t.value = state.date;
-    state.validUntil = addDays(state.date, settings.validDays);
+    state.validUntil = addBusinessDays(state.date, settings.validDays);
     $('#fDateHint').textContent = fmtDate(state.date);
     const vn = $('#validNote');
     if (vn) vn.textContent = fmtDate(state.validUntil);
@@ -2569,7 +2645,6 @@ function closeDocStep(goPreview) {
    الإعدادات: سقف الخصم ومدة الصلاحية
    ============================================================================ */
 function openSettings() {
-  $('#fMaxDisc').value = settings.maxDiscount > 0 ? String(settings.maxDiscount) : '';
   $('#fValidDays').value = String(settings.validDays);
   const dlg = $('#setDlg');
   dlg.classList.add('is-open');
@@ -2581,18 +2656,30 @@ function closeSettings(save) {
   dlg.classList.remove('is-open');
   dlg.setAttribute('aria-hidden', 'true');
   if (!save) return;
-  const maxD = Math.max(0, Number($('#fMaxDisc').value) || 0);
   const daysRaw = Math.floor(Number($('#fValidDays').value) || DEFAULT_SETTINGS.validDays);
   const days = Math.min(365, Math.max(1, daysRaw));
-  settings.maxDiscount = maxD;
   settings.validDays = days;
   saveSettings();
-  if (Number(state.discount) > maxD) state.discount = maxD;
-  state.validUntil = addDays(state.date, days);
+  state.validUntil = addBusinessDays(state.date, days);
   renderAll();
   saveDraft(true);
   toast('اتحفظت الإعدادات');
 }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-discmode]');
+  if (!b) return;
+  const mode = b.dataset.discmode === 'percent' ? 'percent' : 'amount';
+  if (mode === state.discountMode) return;
+  const t = totals();
+  const amount = t.discount;
+  state.discountMode = mode;
+  state.discountValue = mode === 'percent'
+    ? Math.round((t.discountRate || 0) * 1000) / 10
+    : Math.round(amount * 100) / 100;
+  state.discount = amount;
+  renderSummary(); scheduleSheet(); saveDraft();
+});
 
 $('#btnSettings').addEventListener('click', openSettings);
 $('#setOk').addEventListener('click', () => closeSettings(true));
@@ -2766,6 +2853,7 @@ function openSaved(no) {
   if (!s) return;
   const saved = JSON.parse(JSON.stringify(s.state));
   state = Object.assign(freshState(s.no), saved);
+  if (!state.discountValue && Number(state.discount) > 0) { state.discountMode = 'amount'; state.discountValue = Number(state.discount) || 0; }
   state.no = s.no;
   state.lines = (state.lines || []).filter(l => isPackageLine(l) ? true : byCode(l.code)).map(l => Object.assign({ id: uid() }, l));
   state.discount = Math.max(0, Number(state.discount) || 0);
@@ -2781,9 +2869,9 @@ function freshState(no) {
   return {
     no: no || nextQuoteNo(),
     date: todayISO(),
-    validUntil: addDays(todayISO(), settings.validDays),
+    validUntil: addBusinessDays(todayISO(), settings.validDays),
     client: '', company: '', needs: '', notes: DEFAULT_NOTES,
-    vat: false, discount: 0, lines: []
+    vat: false, discount: 0, discountMode: 'percent', discountValue: 0, lines: []
   };
 }
 
