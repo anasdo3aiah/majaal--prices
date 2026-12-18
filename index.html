@@ -1765,7 +1765,7 @@ function packageRow(line) {
       if (!ad) return '';
       return `<div class="warn">المصروف الإعلاني في العرض (${fmtNum(Number(ad.net) || 0)} ج.م) أكتر من ${fmtNum(MB_THRESHOLD)}. أتعاب الحملتين جوّه الباقة محسوبة على ${fmtNum(3500)} للحملة، وسعر الباقة نفسه ثابت ${fmtNum(PACKAGE.price)}. راجع الأتعاب مع العميل قبل ما تبعت العرض.</div>`;
     })()}
-    <button class="pkg-open" type="button" data-pkg="${esc(line.id)}">${open ? 'اقفل تفاصيل الباقة' : 'شوف البنود الستة وحساب الباقة'}</button>
+    <button class="pkg-open" type="button" data-pkg="${esc(line.id)}">${open ? 'اقفل تفاصيل الباقة' : 'شوف بنود الباقة وحسابها'}</button>
     <div class="pkg-body ${open ? 'is-open' : ''}">
       <table class="pkg-tbl">
         <thead><tr><th>البند</th><th>الكمية × السعر</th><th>القيمة</th></tr></thead>
