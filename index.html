@@ -497,8 +497,13 @@ body.show-preview .preview{display:block}
 }
 
 /* ===== عناوين مجموعات المحدِّد ===== */
-.cat-group{display:flex;align-items:center;gap:8px;margin:16px 0 2px;font-family:var(--f-disp);
-  font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.cat-group{display:flex;align-items:center;gap:8px;margin:20px 0 2px;font-family:var(--f-disp);
+  font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.1px}
+.cat-sub{display:flex;align-items:center;gap:8px;margin:16px 0 4px;padding-top:10px;border-top:1px dashed var(--line-2);
+  font-family:var(--f-disp);font-size:12.5px;font-weight:700;color:var(--gold-ink, #8a6a1e)}
+.cat-sub:first-of-type{margin-top:10px}
+.doc-sub{font-family:var(--f-disp);font-size:11pt;font-weight:700;color:var(--navy);margin:3.4mm 0 1.4mm;
+  padding-bottom:1mm;border-bottom:1px solid var(--line);break-after:avoid}
 .cat-group:first-of-type{margin-top:8px}
 .cat-group::after{content:"";flex:1;height:1px;background:var(--line-2);order:2}
 .cat-group__n{order:1;font-size:10px;font-weight:700;color:var(--muted);background:#eef1f5;
@@ -823,6 +828,7 @@ const CATALOGUE = [
   "type": "service",
   "order": 4.5,
   "group": "الإدارة",
+  "subgroup": "الأساس",
   "note": "إدارة الحسابين وجدولة ونشر المحتوى المعتمد. السعر ثابت بغض النظر عن عدد قطع المحتوى. لا تشمل الرد على الرسائل والتعليقات أو خدمة العملاء.",
   "what": "إدارة الحسابين؛ جدولة ونشر المحتوى الذي تم اعتماده واستلامه؛ تنظيم خطة النشر؛ متابعة انتظام النشر؛ متابعة الأداء الأساسي؛ ملخص أداء شهري.",
   "limits": "لا تشمل إنتاج التصميمات أو الفيديوهات؛ لا تشمل الرد على الرسائل والتعليقات أو خدمة العملاء؛ لا تشمل إعداد أو إدارة الحملات المدفوعة. لو المحتوى مختلف، دي إدارة منفصلة بـ 3,000 جنيه مش إضافة بـ 1,500.",
@@ -837,6 +843,7 @@ const CATALOGUE = [
   "type": "service",
   "order": 4,
   "group": "الإدارة",
+  "subgroup": "الأساس",
   "note": "إدارة منصة واحدة غير ميتا بـ 2,500 جنيه شهريًا. ميتا (فيسبوك + إنستجرام) بتتحسب منصة واحدة رغم إنها شبكتين، وسعرها في بند «إدارة ميتا».",
   "what": "إدارة منصة واحدة (غير ميتا)؛ جدولة ونشر المحتوى المعتمد عليها؛ متابعة انتظام النشر؛ متابعة الأداء الأساسي؛ ملخص أداء شهري. ميتا (فيسبوك + إنستجرام) بتتحسب منصة واحدة رغم إنها شبكتين، فمتحسبهاش مرتين.",
   "limits": "لا تشمل إنتاج التصميمات أو الفيديوهات؛ لا تشمل الرد على الرسائل والتعليقات أو خدمة العملاء؛ لا تشمل إعداد أو إدارة الحملات المدفوعة.",
@@ -851,6 +858,7 @@ const CATALOGUE = [
   "type": "service",
   "order": 5,
   "group": "الإدارة",
+  "subgroup": "إضافة بنفس المحتوى",
   "note": "نشر نفس المحتوى المعتمد على منصة إضافية خارج حزمة Meta.",
   "what": "نشر نفس المحتوى المعتمد على منصة إضافية ومتابعة انتظام النشر.",
   "limits": "لا تشمل إعادة إنتاج المحتوى بصيغة مختلفة أو إدارة تفاعل الجمهور أو الإعلانات المدفوعة.",
@@ -865,10 +873,41 @@ const CATALOGUE = [
   "type": "service",
   "order": 5.5,
   "group": "الإدارة",
+  "subgroup": "إضافة بنفس المحتوى",
   "note": "إضافة إدارة ميتا (فيسبوك + إنستجرام) لعرض فيه منصة تانية بالفعل، بـ 1,500 جنيه شهريًا، لأن الشبكتين بيتحسبوا منصة واحدة.",
   "what": "إضافة إدارة ميتا (فيسبوك + إنستجرام) لعرض فيه منصة تانية بالفعل؛ جدولة ونشر المحتوى المعتمد على الشبكتين؛ متابعة انتظام النشر؛ ملخص أداء شهري. فيسبوك وإنستجرام منصة واحدة رغم إنهم شبكتين، فمتضيفهمش مرتين.",
   "limits": "لا تشمل إنتاج التصميمات أو الفيديوهات؛ لا تشمل الرد على الرسائل والتعليقات أو خدمة العملاء؛ لا تشمل إعداد أو إدارة الحملات المدفوعة. لو المحتوى مختلف، دي إدارة منفصلة بـ 3,000 جنيه مش إضافة بـ 1,500.",
   "priceNote": "1,500 جنيه شهريًا — لأن فيسبوك وإنستجرام بيتحسبوا منصة واحدة. لو المحتوى مختلف، دي إدارة منفصلة بـ 3,000 مش إضافة بـ 1,500."
+ },
+ {
+  "code": "SM-007",
+  "division": "سوشيال ميديا",
+  "name": "إدارة منصة بمحتوى مختلف",
+  "unit": "شهري",
+  "price": 2500,
+  "type": "service",
+  "order": 5.6,
+  "group": "الإدارة",
+  "subgroup": "إدارة بمحتوى مختلف",
+  "note": "تعاقد إدارة كامل لمنصة تانية بمحتوى وخطة مستقلة، بـ 2,500 جنيه شهريًا — مش سعر الإضافة بـ 1,000.",
+  "what": "إدارة منصة تانية بمحتوى وخطة مختلفة؛ إعداد خطة محتوى مستقلة للمنصة؛ جدولة ونشر المحتوى المعتمد عليها؛ متابعة انتظام النشر؛ متابعة الأداء الأساسي؛ ملخص أداء شهري. ميتا (فيسبوك + إنستجرام) بتتحسب منصة واحدة رغم إنها شبكتين.",
+  "limits": "لا تشمل إنتاج التصميمات أو الفيديوهات؛ لا تشمل الرد على الرسائل والتعليقات أو خدمة العملاء؛ لا تشمل إعداد أو إدارة الحملات المدفوعة. دي إدارة كاملة بمحتوى مختلف بـ 2,500، مش إضافة بنفس المحتوى بـ 1,000.",
+  "priceNote": "2,500 جنيه شهريًا — إدارة كاملة بمحتوى مختلف، مش إضافة."
+ },
+ {
+  "code": "SM-008",
+  "division": "سوشيال ميديا",
+  "name": "إدارة ميتا بمحتوى مختلف",
+  "unit": "شهري",
+  "price": 3000,
+  "type": "service",
+  "order": 5.7,
+  "group": "الإدارة",
+  "subgroup": "إدارة بمحتوى مختلف",
+  "note": "تعاقد إدارة كامل لميتا (فيسبوك + إنستجرام) بمحتوى وخطة مستقلة، بـ 3,000 جنيه شهريًا. بيتستخدم لما ميتا تكون مش متدارة أصلًا في العرض.",
+  "what": "إدارة ميتا (فيسبوك + إنستجرام) بمحتوى وخطة مختلفة عن باقي المنصات؛ إعداد خطة محتوى مستقلة للشبكتين؛ جدولة ونشر المحتوى المعتمد؛ متابعة انتظام النشر؛ ملخص أداء شهري. فيسبوك وإنستجرام منصة واحدة رغم إنهم شبكتين.",
+  "limits": "لا تشمل إنتاج التصميمات أو الفيديوهات؛ لا تشمل الرد على الرسائل والتعليقات أو خدمة العملاء؛ لا تشمل إعداد أو إدارة الحملات المدفوعة. لو ميتا متدارة بالفعل في العرض، استخدم «إضافة ميتا بنفس المحتوى» بـ 1,500 مش البند ده.",
+  "priceNote": "3,000 جنيه شهريًا — إدارة كاملة بمحتوى مختلف، مش إضافة."
  },
  {
   "code": "SM-003",
@@ -1191,6 +1230,7 @@ function sortedLines(list) {
 
 /* قواعد بند الإدارة: ميتا أو منصة واحدة — واحدة بس، وإضافة ميتا تحتاج منصة واحدة */
 const MGMT_META = 'SM-001', MGMT_ONE = 'SM-005', MGMT_ADD = 'SM-002', MGMT_ADD_META = 'SM-006';
+const MGMT_OWN_OTHER = 'SM-007', MGMT_OWN_META = 'SM-008';
 
 function lineByCode(code) { return state.lines.find(l => l.code === code && !isPackageLine(l)); }
 
@@ -1199,7 +1239,7 @@ function addBlockedReason(code) {
   const hasOne = !!lineByCode(MGMT_ONE);
   if (code === MGMT_META && hasOne) return 'مش مع بعض — واحدة بس';
   if (code === MGMT_ONE && hasMeta) return 'مش مع بعض — واحدة بس';
-  if (code === MGMT_ADD_META) {
+  if (code === MGMT_ADD_META || code === MGMT_OWN_META) {
     if (hasMeta) return 'ميتا متدارة بالفعل';
     if (!hasOne) return 'محتاج إدارة منصة واحدة الأول';
   }
@@ -1456,9 +1496,20 @@ function renderCatalogue() {
     ...PICKER_GROUPS.filter(g => byGroup.has(g)),
     ...[...byGroup.keys()].filter(g => !PICKER_GROUPS.includes(g))
   ];
+  const rowsWithSubs = arr => {
+    let out = '', lastSub = null;
+    for (const c of arr) {
+      if (c.subgroup && c.subgroup !== lastSub) {
+        out += `<div class="cat-sub">${esc(c.subgroup)}</div>`;
+        lastSub = c.subgroup;
+      }
+      out += catRow(c);
+    }
+    return out;
+  };
   const list = groupOrder.map(g => `
     <div class="cat-group">${esc(g)}<span class="cat-group__n">${byGroup.get(g).length}</span></div>
-    ${byGroup.get(g).map(catRow).join('')}`).join('');
+    ${rowsWithSubs(byGroup.get(g))}`).join('');
 
   box.innerHTML = list + pkgCard;
 }
@@ -1781,7 +1832,16 @@ function sheetHTML() {
         <div class="div-head__rule"></div>
         <div class="div-head__count">${lines.length} ${lines.length === 1 ? 'بند' : 'بنود'}</div>
       </div>
-      ${services.map(docItem).join('')}
+      ${(() => {
+        let lastSub = null;
+        return services.map(l => {
+          const c = byCode(l.code);
+          const sg = c && c.subgroup ? c.subgroup : '';
+          let out = '';
+          if (sg && sg !== lastSub) { out = `<div class="doc-sub">${esc(sg)}</div>`; lastSub = sg; }
+          return out + docItem(l);
+        }).join('');
+      })()}
       ${ads.length ? `
       <div class="ad-sec">
         <div class="ad-sec__head">
@@ -2188,11 +2248,13 @@ function removeLineWithUndo(id) {
   removed.push({ line, idx });
   /* إضافة ميتا مبتنفعش لوحدها: لو إدارة منصة واحدة اتشالت، بتتشال معاها */
   if (line.code === MGMT_ONE) {
-    const extraIdx = state.lines.findIndex(l => l.code === MGMT_ADD_META);
-    if (extraIdx > -1) {
-      const extra = JSON.parse(JSON.stringify(state.lines.splice(extraIdx, 1)[0]));
-      removed.push({ line: extra, idx: extraIdx });
-    }
+    [MGMT_ADD_META, MGMT_OWN_META].forEach(code => {
+      const extraIdx = state.lines.findIndex(l => l.code === code);
+      if (extraIdx > -1) {
+        const extra = JSON.parse(JSON.stringify(state.lines.splice(extraIdx, 1)[0]));
+        removed.push({ line: extra, idx: extraIdx });
+      }
+    });
   }
   lastRemoved = { items: removed };
   afterLinesChange();
