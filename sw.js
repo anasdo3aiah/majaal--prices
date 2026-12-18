@@ -1,6 +1,6 @@
 /* مجال برايس — service worker بسيط: الملفات الأساسية تتخزن أول مرة وتشتغل أوفلاين */
-const CACHE = 'majaal-prices-v1';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'majaal-prices-v2';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './logo-mark.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(

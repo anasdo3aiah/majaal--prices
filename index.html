@@ -502,9 +502,82 @@ body.show-preview .preview{display:block}
 .cat-group__n{order:1;font-size:10px;font-weight:700;color:var(--muted);background:#eef1f5;
   border-radius:999px;padding:1px 7px}
 
+/* ===== إضافات: الكمية ظاهرة على كل بند + الحذف من − + تراجع + عرض جديد ===== */
+.line__nmrow{display:flex;align-items:flex-start;gap:8px}
+.line__nmrow>span.line__nm{flex:1;min-width:0}
+.qty-badge{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:24px;padding:0 9px;margin-inline-start:8px;border-radius:999px;background:var(--navy);color:#fff;font-family:var(--f-disp);font-size:12.5px;font-weight:700;line-height:1;vertical-align:middle;font-variant-numeric:tabular-nums}
+.stepper button{width:38px;height:38px;font-size:18px}
+.stepper input{width:46px;height:38px}
+.cat__ctl{display:inline-flex}
+.cat-stepper{display:inline-flex;align-items:center;border:1px solid #cfdcc9;background:#f4f9f2;border-radius:10px;overflow:hidden}
+.cat-stepper button{width:38px;height:40px;border:0;background:transparent;color:var(--navy);font-size:19px;font-weight:700;line-height:1;display:grid;place-items:center}
+.cat-stepper button:active{background:#e6efe1}
+.cat-stepper__n{min-width:38px;text-align:center;font-family:var(--f-disp);font-size:15px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.btn-add{min-height:40px;padding:8px 14px}
+.btn-remove{flex:none;margin-inline-start:auto;width:auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #f0cfcb;background:#fdeceb;color:#b3261e;border-radius:10px;font-family:var(--f-disp);font-size:12.5px;font-weight:700}
+.btn-remove:active{background:#f8d9d5}
+.card__tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.card__btn{min-height:34px;padding:0 12px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);border-radius:999px;font-family:var(--f-disp);font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.card__btn:active{background:#f4f1e8}
+.card__btn[hidden]{display:none}
+#btnRestore{color:#8a6a1f;border-color:#ecdcbb;background:#fdf7e9}
+.empty--rich{padding:20px 16px;text-align:center;border:1px dashed var(--line-2);border-radius:12px;background:#fdfcfa}
+.empty--rich strong{display:block;color:var(--ink-2);font-size:15px;margin-bottom:6px;font-family:var(--f-disp)}
+.empty--rich p{font-size:12.5px;line-height:1.9;color:var(--muted);margin:0 auto 14px;max-width:36em}
+.empty__actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.empty__actions .btn{min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:6px}
+.undo-bar{position:fixed;inset-inline:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;display:flex;justify-content:center;padding:0 12px;pointer-events:none;opacity:0;transform:translateY(14px);transition:opacity .18s,transform .18s}
+.undo-bar.is-open{opacity:1;transform:none;pointer-events:auto}
+.undo-bar__inner{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:14px;padding:8px 8px 8px 16px;box-shadow:0 12px 34px rgba(11,31,51,.34);max-width:480px;width:100%}
+.undo-bar__txt{flex:1;min-width:0;font-family:var(--f-disp);font-size:13px;font-weight:600;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.undo-bar__btn{flex:none;border:0;border-radius:10px;background:var(--gold-2);color:#231803;font-family:var(--f-disp);font-size:13.5px;font-weight:700;min-height:42px;padding:0 16px;display:inline-flex;align-items:center;gap:6px}
+@media (max-width:1079px){.undo-bar{bottom:calc(76px + env(safe-area-inset-bottom))}}
+.modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(11,31,51,.48)}
+.modal.is-open{display:flex}
+.modal__card{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:400px;box-shadow:0 24px 70px rgba(11,31,51,.35)}
+.modal__title{font-family:var(--f-disp);font-size:16.5px;font-weight:700;margin:0 0 8px;color:var(--ink)}
+.modal__msg{font-size:13px;line-height:1.85;color:var(--ink-2);margin:0 0 18px}
+.modal__actions{display:flex;gap:10px}
+.modal__actions .btn{flex:1;min-height:46px;display:inline-flex;align-items:center;justify-content:center}
+.modal__card--wide{max-width:560px;max-height:calc(100vh - 36px);overflow:auto;-webkit-overflow-scrolling:touch}
+.modal__head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.modal__no{font-family:var(--f-disp);font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;direction:ltr}
+.btn--block{width:100%;min-height:46px;margin-top:14px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.vat-row__title{font-size:13.5px;font-weight:700;font-family:var(--f-disp)}
+@media (min-width:1080px){body.show-preview .builder{display:flex}}
+/* ===== خصم + إعدادات + شعار ===== */
+.disc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fdfcfa}
+.disc-row__label{font-family:var(--f-disp);font-size:13.5px;font-weight:700}
+.disc-row input{width:120px;text-align:center;font-weight:700}
+.disc-row input:disabled{background:#f4f2ec;color:#9aa6b5}
+.disc-hint{font-size:11.5px;color:var(--muted);margin:6px 2px 12px;font-family:var(--f-disp);line-height:1.6}
+.disc-hint.is-warn{color:#b3261e;font-weight:700}
+.sum-row--disc .sum-row__val{color:#b3261e}
+.tot-row--disc .tot-row__val{color:#9a3b32}
+.valid-note{display:flex;align-items:center;min-height:44px;padding:0 12px;border:1px dashed var(--line-2);border-radius:10px;background:#faf8f3;font-family:var(--f-disp);font-size:13px;font-weight:700;color:var(--ink-2)}
+.brand__img{object-fit:contain;display:block;max-width:none}
+.brand__mark.has-logo{background:none;box-shadow:none;width:auto;height:26px;border-radius:0;padding:0;display:flex;align-items:center;justify-content:center}
+.brand__mark.has-logo .brand__img{height:26px;width:auto}
+.doc-brand__square.has-logo{background:none;width:auto;height:10mm;border-radius:0;padding:0;display:flex;align-items:center}
+.doc-brand__square.has-logo .brand__img{height:10mm;width:auto}
+.summarybar{
+  position:fixed;inset-inline:0;bottom:0;z-index:70;margin:0;border-radius:0;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.98);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line-2);box-shadow:0 -8px 26px rgba(16,29,46,.12);
+}
+.summarybar__total{min-width:0}
+.summarybar__cta{flex:none;min-height:44px;padding:0 18px;font-size:13.5px;display:inline-flex;align-items:center}
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+@media (min-width:1080px){.summarybar{display:flex;padding:10px 24px}body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media print{body{padding-bottom:0}.summarybar{display:none!important}}
+@media (min-width:1080px){body.doc-hidden .app{grid-template-columns:minmax(0,1fr)}body.doc-hidden .preview{display:none}body.doc-hidden .builder{max-width:860px;margin:0 auto;width:100%}}
+@media print{.undo-bar,.modal{display:none!important}}
 </style>
 </head>
-<body>
+<body class="doc-hidden">
 
 <header class="appbar">
   <div class="brand">
@@ -536,47 +609,6 @@ body.show-preview .preview{display:block}
 
   <div class="builder" id="builder">
 
-    <!-- بيانات العرض -->
-    <section class="card">
-      <div class="card__head">
-        <h2 class="card__title">بيانات العرض</h2>
-        <span class="card__note" id="quoteNoNote"></span>
-      </div>
-      <div class="card__body">
-        <div class="grid-3">
-          <div class="field">
-            <label for="fNo">رقم العرض</label>
-            <input type="text" id="fNo" readonly>
-          </div>
-          <div class="field">
-            <label for="fDate">تاريخ العرض</label>
-            <input type="date" id="fDate">
-            <span class="hint" id="fDateHint"></span>
-          </div>
-          <div class="field">
-            <label for="fValid">صالح حتى</label>
-            <input type="date" id="fValid">
-            <span class="hint" id="fValidHint"></span>
-          </div>
-        </div>
-        <div class="grid-2" style="margin-top:12px">
-          <div class="field">
-            <label for="fClient">اسم العميل</label>
-            <input type="text" id="fClient" placeholder="مثال: أحمد سامي" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="fCompany">الجهة / الشركة</label>
-            <input type="text" id="fCompany" placeholder="مثال: مدرسة دريم إيدل" autocomplete="off">
-          </div>
-        </div>
-        <div class="field" style="margin-top:12px">
-          <label for="fNeeds">العميل محتاج إيه؟</label>
-          <textarea id="fNeeds" rows="4" placeholder="مثال: إدارة صفحتي فيسبوك وإنستجرام لمدة 3 شهور، مع حملة إعلانية للفروع الجديدة."></textarea>
-          <span class="hint">النص ده بيطبع في العرض تحت عنوان «نطاق العمل المطلوب».</span>
-        </div>
-      </div>
-    </section>
-
     <!-- الكتالوج -->
     <section class="card">
       <div class="card__head">
@@ -597,47 +629,47 @@ body.show-preview .preview{display:block}
     <section class="card">
       <div class="card__head">
         <h2 class="card__title">بنود العرض</h2>
-        <span class="card__note" id="linesNote"></span>
+        <div class="card__tools">
+          <span class="card__note" id="linesNote"></span>
+          <button class="card__btn" type="button" id="btnRestore" hidden>استرجاع آخر بند</button>
+          <button class="card__btn" type="button" id="btnNewQuote">+ عرض جديد</button>
+        </div>
       </div>
       <div class="card__body" id="linesBody"></div>
     </section>
 
-    <!-- الضريبة والإعدادات -->
+    <!-- الإجمالي -->
     <section class="card">
       <div class="card__head">
-        <h2 class="card__title">الضريبة والإعدادات</h2>
-        <span class="card__note">الإعدادات بتتحفظ مع العرض</span>
+        <h2 class="card__title">الإجمالي</h2>
+        <button class="card__btn" type="button" id="btnSettings">الإعدادات</button>
       </div>
       <div class="card__body">
+        <div class="disc-row">
+          <label class="disc-row__label" for="fDiscount">خصم</label>
+          <span class="price-box">
+            <input type="number" id="fDiscount" inputmode="numeric" min="0" step="100" value="" aria-label="خصم">
+            <span class="unit-suffix">ج.م</span>
+          </span>
+        </div>
+        <div class="disc-hint" id="discHint"></div>
         <div class="vat-row">
-          <div class="vat-row__text">
-            <div class="vat-row__title">ضريبة القيمة المضافة 14%</div>
-            <div class="vat-row__desc">مقفولة افتراضيًا: العرض بيطلع من غير أي سطر ضريبة. لو فتحتها، بتتحسب على وعاء الضريبة وتظهر في العرض المطبوع.</div>
-          </div>
+          <div class="vat-row__title">ضريبة القيمة المضافة 14%</div>
           <button class="switch" id="vatSwitch" type="button" role="switch" aria-checked="false" aria-label="ضريبة القيمة المضافة 14%"></button>
         </div>
         <div class="sum-rows" id="sumRows"></div>
       </div>
     </section>
 
-    <!-- الملاحظات -->
-    <section class="card">
-      <div class="card__head">
-        <h2 class="card__title">ملاحظات تظهر في العرض</h2>
-      </div>
-      <div class="card__body">
-        <textarea id="fNotes" rows="3"></textarea>
-        <span class="hint" style="display:block;font-size:11.5px;color:var(--muted);margin-top:6px">بتطبع في آخر العرض بخط صغير. سيبها فاضية لو مش عايزها تظهر.</span>
-      </div>
-    </section>
+  </div>
 
-    <div class="summarybar">
-      <div>
-        <div class="summarybar__label">الإجمالي النهائي</div>
-        <div class="summarybar__val" id="barTotal">0 ج.م</div>
-      </div>
-      <button class="btn btn--primary" type="button" id="btnPrintMobile">معاينة وطباعة</button>
+  <!-- شريط الإجمالي الثابت -->
+  <div class="summarybar" id="summaryBar">
+    <div class="summarybar__total">
+      <div class="summarybar__label">الإجمالي النهائي</div>
+      <div class="summarybar__val" id="barTotal">0 ج.م</div>
     </div>
+    <button class="btn btn--primary summarybar__cta" type="button" id="btnMakeDoc">معاينة / طباعة</button>
   </div>
 
   <!-- المعاينة -->
@@ -670,6 +702,87 @@ body.show-preview .preview{display:block}
 </aside>
 
 <div class="toast" id="toast"><div class="toast__inner" id="toastText"></div></div>
+
+<div class="undo-bar" id="undoBar" role="status" aria-live="polite">
+  <div class="undo-bar__inner">
+    <span class="undo-bar__txt" id="undoTxt"></span>
+    <button class="undo-bar__btn" type="button" id="undoBtn">تراجع</button>
+  </div>
+</div>
+
+<div class="modal" id="setDlg" role="dialog" aria-modal="true" aria-labelledby="setTitle" aria-hidden="true">
+  <div class="modal__card">
+    <h3 class="modal__title" id="setTitle">الإعدادات</h3>
+    <div class="field">
+      <label for="fMaxDisc">أقصى خصم مسموح (ج.م)</label>
+      <input type="number" id="fMaxDisc" inputmode="numeric" min="0" step="500" placeholder="0">
+      <span class="hint">مفيش خصم أكبر من الرقم ده.</span>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label for="fValidDays">مدة صلاحية العرض (أيام)</label>
+      <input type="number" id="fValidDays" inputmode="numeric" min="1" max="365" placeholder="14">
+      <span class="hint">«صالح حتى» بيتحسب تلقائي من تاريخ العرض.</span>
+    </div>
+    <div class="modal__actions" style="margin-top:16px">
+      <button class="btn btn--soft" type="button" id="setCancel">إلغاء</button>
+      <button class="btn btn--primary" type="button" id="setOk">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="docDlg" role="dialog" aria-modal="true" aria-labelledby="docDlgTitle" aria-hidden="true">
+  <div class="modal__card modal__card--wide">
+    <div class="modal__head">
+      <h3 class="modal__title" id="docDlgTitle">بيانات العميل</h3>
+      <span class="modal__no" id="quoteNoNote"></span>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="fClient">اسم العميل</label>
+        <input type="text" id="fClient" autocomplete="off" placeholder="أحمد سامي">
+      </div>
+      <div class="field">
+        <label for="fCompany">الجهة / الشركة</label>
+        <input type="text" id="fCompany" autocomplete="off" placeholder="مدرسة دريم إيدل">
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:10px">
+      <div class="field">
+        <label for="fDate">تاريخ العرض</label>
+        <input type="date" id="fDate">
+        <span class="hint" id="fDateHint"></span>
+      </div>
+      <div class="field">
+        <label>صالح حتى</label>
+        <div class="valid-note" id="validNote">—</div>
+      </div>
+    </div>
+    <div class="field" style="margin-top:10px">
+      <label for="fNeeds">محتاج إيه؟</label>
+      <textarea id="fNeeds" rows="3" placeholder="إدارة صفحتي فيسبوك وإنستجرام لمدة 3 شهور، مع حملة إعلانية للفروع الجديدة."></textarea>
+    </div>
+    <div class="field" style="margin-top:10px">
+      <label for="fNotes">ملاحظات تظهر في العرض</label>
+      <textarea id="fNotes" rows="2"></textarea>
+    </div>
+    <input type="hidden" id="fNo">
+    <div class="modal__actions" style="margin-top:16px">
+      <button class="btn btn--soft" type="button" id="docCancel">رجوع</button>
+      <button class="btn btn--primary" type="button" id="docOk">اعمل العرض</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="confirmDlg" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-hidden="true">
+  <div class="modal__card">
+    <h3 class="modal__title" id="confirmTitle"></h3>
+    <p class="modal__msg" id="confirmMsg"></p>
+    <div class="modal__actions">
+      <button class="btn btn--soft" type="button" id="confirmCancel">إلغاء</button>
+      <button class="btn btn--primary" type="button" id="confirmOk">تأكيد</button>
+    </div>
+  </div>
+</div>
 
 <script>
 /* ===== بيانات مجال — مولّدة حرفيًا من ملف الأسعار المرفق ===== */
@@ -943,6 +1056,8 @@ const BRAND = {
   latin: 'Majaal Agency',
   tagline: 'تسويق رقمي وحلول أعمال',
   site: 'majaalagency.com',
+  // حط مسار ملف الشعار هنا (مثلاً 'logo.png' أو 'logo.svg') وهو هيحل محل الحرف «م» في التطبيق وفي العرض المطبوع
+  logo: 'logo-mark.png',
   phone: '',   // TODO: رقم مجال لو عايزه يطبع في الفوتر
   email: ''    // TODO: إيميل مجال
 };
@@ -959,6 +1074,23 @@ const VALID_DAYS = 14;
 const DEFAULT_NOTES = 'الأسعار بالجنيه المصري. العرض ساري حتى التاريخ المذكور أعلاه. أي بند خارج نطاق العمل المذكور يُسعّر منفصلًا قبل التنفيذ.';
 
 const STORE = { draft: 'majaal-prices:draft:v2', saved: 'majaal-prices:saved:v2', seq: 'majaal-prices:seq:v1' };
+
+/* إعدادات بتتظبط مرة واحدة: سقف الخصم ومدة صلاحية العرض */
+const SETTINGS_STORE = 'majaal-prices:settings:v1';
+const DEFAULT_SETTINGS = { maxDiscount: 0, validDays: VALID_DAYS };
+let settings = Object.assign({}, DEFAULT_SETTINGS);
+(function loadSettings() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SETTINGS_STORE) || 'null');
+    if (raw && typeof raw === 'object') {
+      if (raw.maxDiscount != null && Number.isFinite(Number(raw.maxDiscount))) settings.maxDiscount = Math.max(0, Number(raw.maxDiscount));
+      if (raw.validDays != null && Number.isFinite(Number(raw.validDays))) settings.validDays = Math.min(365, Math.max(1, Math.floor(Number(raw.validDays))));
+    }
+  } catch (e) { /* مفيش إعدادات محفوظة */ }
+})();
+function saveSettings() {
+  try { localStorage.setItem(SETTINGS_STORE, JSON.stringify(settings)); } catch (e) { /* التخزين مش متاح */ }
+}
 
 /* ============================================================================
    أدوات مساعدة
@@ -1006,16 +1138,20 @@ function divisionOf(line) {
 let state = {
   no: '',
   date: todayISO(),
-  validUntil: addDays(todayISO(), VALID_DAYS),
+  validUntil: addDays(todayISO(), settings.validDays),
   client: '',
   company: '',
   needs: '',
   notes: DEFAULT_NOTES,
   vat: false,            // ضريبة القيمة المضافة (مقفولة افتراضيًا)
+  discount: 0,           // خصم بالجنيه، محدود بسقف الإعدادات
   lines: []
 };
 
 let ui = { division: 'الكل', search: '', zoom: null, view: 'build', openPkg: {} };
+
+/* آخر بند اتشال من العرض — عشان زر التراجع */
+let lastRemoved = null, undoTimer = null, confirmResolve = null;
 
 /* ============================================================================
    الحسابات
@@ -1072,11 +1208,16 @@ function totals() {
     if (m.kind === 'adspend') { adTotal += m.total; adNet += m.net; adUplift += m.uplift; }
     else services += m.total;
   }
-  // الضريبة بتتحسب على إجمالي الفاتورة (أتعاب + ميزانية إعلان) لما الزرار يبقى مفتوح.
+  // الخصم بيتشال من الإجمالي قبل الضريبة، ومحدود بسقف الإعدادات.
+  const maxDiscount = Math.max(0, Number(settings.maxDiscount) || 0);
+  const discount = Math.min(Math.max(0, Number(state.discount) || 0), maxDiscount);
+  const subtotal = services + adTotal;
+  const net = Math.max(0, subtotal - discount);
+  // الضريبة بتتحسب على إجمالي الفاتورة بعد الخصم لما الزرار يبقى مفتوح.
   // زيادة الـ20% جوه بند الإعلان عرض بس، ومش بتغيّر وعاء الضريبة.
-  const base = state.vat ? services + adTotal : 0;
+  const base = state.vat ? net : 0;
   const vat = base * VAT_RATE;
-  return { byDiv, services, adTotal, adNet, adUplift, vatBase: base, vat, grand: services + adTotal + vat };
+  return { byDiv, services, adTotal, adNet, adUplift, subtotal, discount, net, vatBase: base, vat, grand: net + vat };
 }
 
 /* ============================================================================
@@ -1088,11 +1229,6 @@ function saveDraft(immediate = false) {
   const run = () => {
     try {
       localStorage.setItem(STORE.draft, JSON.stringify(state));
-      const note = $('#quoteNoNote');
-      if (note) {
-        note.textContent = 'محفوظ تلقائيًا';
-        setTimeout(() => { if (note.textContent === 'محفوظ تلقائيًا') note.textContent = ''; }, 2200);
-      }
     } catch (e) { /* التخزين مش متاح */ }
   };
   if (immediate) run(); else saveTimer = setTimeout(run, 450);
@@ -1106,6 +1242,7 @@ function loadDraft() {
     if (!d || typeof d !== 'object' || !Array.isArray(d.lines)) return false;
     state = Object.assign(state, d);
     state.lines = state.lines.filter(l => isPackageLine(l) ? true : byCode(l.code)).map(l => Object.assign({ id: uid() }, l));
+    state.discount = Math.max(0, Number(state.discount) || 0);
     return true;
   } catch (e) { return false; }
 }
@@ -1141,8 +1278,35 @@ function matches(c, q) {
   return !q || [c.name, c.code, c.unit, c.note, c.what, c.limits].join(' ').toLowerCase().includes(q);
 }
 
+/* عنصر التحكم في الكمية جوه الكتالوج: زرار إضافة، أو ستيبر بالكمية الحالية */
+function catCtl(c) {
+  const isPkg = c.code === PACKAGE.code;
+  const cur = isPkg ? state.lines.find(isPackageLine) : state.lines.find(l => l.code === c.code && !isPackageLine(l));
+  const qty = cur ? Math.max(1, Number(cur.qty) || 1) : 0;
+  if (!qty) {
+    return isPkg
+      ? `<button class="btn-add" type="button" data-addpkg="1">+ ضيف الباقة</button>`
+      : `<button class="btn-add" type="button" data-add="${esc(c.code)}">+ إضافة</button>`;
+  }
+  if (!isPkg && c.type === 'adspend') {
+    return `<button class="btn-add is-added" type="button" data-add="${esc(c.code)}">مضاف</button>`;
+  }
+  return `<div class="cat-stepper" role="group" aria-label="الكمية">
+      <button type="button" data-catdec="${esc(c.code)}" aria-label="أنقص واحد">−</button>
+      <span class="cat-stepper__n">${qty}</span>
+      <button type="button" data-catinc="${esc(c.code)}" aria-label="زوّد واحد">+</button>
+    </div>`;
+}
+
+function syncCatCtl(code) {
+  if (!code) return;
+  const holder = document.querySelector(`[data-catctl="${code}"]`);
+  if (!holder) return;
+  const c = code === PACKAGE.code ? PACKAGE : byCode(code);
+  if (c) holder.innerHTML = catCtl(c);
+}
+
 function catRow(c) {
-  const inQuote = state.lines.some(l => l.code === c.code && !isPackageLine(l));
   const typeChip = c.type === 'adspend'
     ? '<span class="chip chip--ad">ميزانية إعلان — مش أتعاب</span>'
     : (c.type === 'media' ? '<span class="chip chip--ad">أتعاب لها قاعدة ميزانية</span>' : '');
@@ -1156,14 +1320,10 @@ function catRow(c) {
           <span class="chip">${esc(c.unit)}</span>
           ${typeChip}
         </div>
-        <div class="cat__scope clamp" id="scope-${esc(c.code)}">${esc(c.what)} ${esc(c.limits)}</div>
-        <button class="scope-toggle" type="button" data-scope="${esc(c.code)}">اقرأ النطاق كامل</button>
       </div>
       <div class="cat__side">
         <div class="cat__price">${priceTxt}<small>${c.price == null ? '' : 'ج.م / ' + esc(c.unit)}</small></div>
-        <button class="btn-add ${inQuote ? 'is-added' : ''}" type="button" data-add="${esc(c.code)}">
-          ${inQuote ? 'مضاف +' : '+ إضافة'}
-        </button>
+        <span class="cat__ctl" data-catctl="${esc(c.code)}">${catCtl(c)}</span>
       </div>
     </div>`;
 }
@@ -1182,17 +1342,15 @@ function renderCatalogue() {
           <span class="chip chip--module">باقة جاهزة · ${PACKAGE.items.length} بنود</span>
           <span class="chip">${esc(PACKAGE.unit)}</span>
         </div>
-        <div class="cat__scope">${esc(PACKAGE.includes)}</div>
-        <div class="cat__scope" style="color:#9a3b32">${esc(PACKAGE.excludes)}</div>
       </div>
       <div class="cat__side">
         <div class="cat__price">${fmtNum(PACKAGE.price)}<small>ج.م / شهريًا</small></div>
-        <button class="btn-add" type="button" data-addpkg="1">+ ضيف الباقة</button>
+        <span class="cat__ctl" data-catctl="${esc(PACKAGE.code)}">${catCtl(PACKAGE)}</span>
       </div>
     </div>` : '';
 
   if (!rows.length) {
-    box.innerHTML = pkgCard + `<div class="empty"><strong>مفيش بنود في القسم ده لسه</strong>قايمة القسم ده هتتضاف في تحديث بعدين. البنود الحالية كلها من قسم سوشيال ميديا.</div>`;
+    box.innerHTML = pkgCard + `<div class="empty"><strong>مفيش بنود في القسم ده</strong></div>`;
     return;
   }
 
@@ -1219,8 +1377,17 @@ function renderCatalogue() {
 function renderLines() {
   const body = $('#linesBody');
   $('#linesNote').textContent = state.lines.length ? `${state.lines.length} بند` : '';
+  const restoreBtn = $('#btnRestore');
+  if (restoreBtn) restoreBtn.hidden = !lastRemoved;
   if (!state.lines.length) {
-    body.innerHTML = `<div class="empty"><strong>لسه مفيش بنود</strong>اختار خدمة أو الباقة الكاملة من الكتالوج فوق.</div>`;
+    body.innerHTML = `<div class="empty empty--rich">
+      <strong>لسه مفيش بنود في العرض</strong>
+      <p>اختار من الكتالوج فوق: «+ إضافة» جنب أي خدمة، أو الباقة الكاملة.</p>
+      <div class="empty__actions">
+        <button class="btn btn--primary" type="button" data-addpkg="1">+ ضيف الباقة الكاملة</button>
+        <button class="btn btn--soft" type="button" data-gocat="1">افتح الكتالوج</button>
+      </div>
+    </div>`;
     return;
   }
   const groups = DIVISIONS
@@ -1247,10 +1414,12 @@ function lineRow(line) {
   return serviceRow(line);
 }
 
-function shellTop(line, chips, total) {
+function shellTop(line, chips, total, qty) {
+  const badge = qty ? `<span class="qty-badge" aria-label="الكمية">×${qty}</span>` : '';
   return `
     <div class="line__top">
-      <div class="line__name">${esc(line.name)}
+      <div class="line__name">
+        <div class="line__nmrow"><span class="line__nm">${esc(line.name)}</span>${badge}</div>
         <div class="line__meta">${chips}</div>
       </div>
       <div class="line__total">${money(total)}</div>
@@ -1264,8 +1433,7 @@ function serviceRow(line) {
   const override = Math.abs(m.unit - c.price) > 0.004;
   return `
   <div class="line" data-line="${esc(line.id)}">
-    ${shellTop(line, `<span class="chip line__code">${esc(c.code)}</span><span class="chip">${esc(c.unit)}</span>${override ? '<span class="chip chip--special">سعر خاص</span>' : ''}`, m.total)}
-    <div class="line__scope">${esc(c.what)} <span style="color:#9aa6b5">— ${esc(c.limits)}</span></div>
+    ${shellTop(line, `<span class="chip line__code">${esc(c.code)}</span><span class="chip">${esc(c.unit)}</span>${override ? '<span class="chip chip--special">سعر خاص</span>' : ''}`, m.total, m.qty)}
     <div class="line__controls">
       <span class="ctrl-label">الكمية</span>
       <div class="stepper">
@@ -1280,7 +1448,6 @@ function serviceRow(line) {
         <span class="unit-suffix">ج.م</span>
       </span>
       ${override ? `<span class="override-note">الأصلي <s>${fmtNum(c.price)}</s> <button class="link-btn" type="button" data-reset="${esc(line.id)}">رجّع السعر</button></span>` : ''}
-      ${removeBtn(line.id)}
     </div>
   </div>`;
 }
@@ -1296,7 +1463,7 @@ function packageRow(line) {
     </tr>`).join('');
   return `
   <div class="line" data-line="${esc(line.id)}" style="border-color:#ecdcbb;background:#fdfbf6">
-    ${shellTop(line, `<span class="chip chip--module">باقة جاهزة · ${PACKAGE.items.length} بنود</span><span class="chip">${esc(PACKAGE.unit)}</span>${m.overridden ? '<span class="chip chip--special">سعر خاص</span>' : ''}`, m.total)}
+    ${shellTop(line, `<span class="chip chip--module">باقة جاهزة · ${PACKAGE.items.length} بنود</span><span class="chip">${esc(PACKAGE.unit)}</span>${m.overridden ? '<span class="chip chip--special">سعر خاص</span>' : ''}`, m.total, m.qty)}
     <div class="line__controls">
       <span class="ctrl-label">عدد الشهور</span>
       <div class="stepper">
@@ -1311,7 +1478,6 @@ function packageRow(line) {
         <span class="unit-suffix">ج.م</span>
       </span>
       ${m.overridden ? `<span class="override-note">الأصلي <s>${fmtNum(PACKAGE.price)}</s> <button class="link-btn" type="button" data-reset="${esc(line.id)}">رجّع السعر</button></span>` : ''}
-      ${removeBtn(line.id)}
     </div>
     ${(() => {
       const ad = state.lines.find(l => l.type === 'adspend' && (Number(l.net) || 0) > MB_THRESHOLD);
@@ -1327,8 +1493,6 @@ function packageRow(line) {
       <div class="pkg-tot"><span>إجمالي البنود لو اتشريت منفردة</span><b>${fmtNum(m.itemsSum)} ج.م</b></div>
       <div class="pkg-tot"><span>سعر الباقة</span><b>${fmtNum(PACKAGE.price)} ج.م</b></div>
       <div class="pkg-tot"><span>الفرق</span><b>${fmtNum(PACKAGE.price - m.itemsSum)} ج.م</b></div>
-      <div class="pkg-note">${esc(PACKAGE.includes)}</div>
-      <div class="pkg-note" style="color:#9a3b32">${esc(PACKAGE.excludes)}</div>
     </div>
   </div>`;
 }
@@ -1337,17 +1501,14 @@ function mediaRow(line) {
   const c = byCode('MB-001');
   const m = lineMath(line);
   const adLine = state.lines.find(l => l.type === 'adspend' && (Number(l.net) || 0) > 0);
-  const ruleTxt = m.rule === 'pct'
-    ? `الميزانية أكثر من ${fmtNum(MB_THRESHOLD)} ← الأتعاب 20% من إجمالي الميزانية`
-    : `الميزانية حتى ${fmtNum(MB_THRESHOLD)} ← ${fmtNum(m.perCampaign)} ج.م للحملة (حتى 10 أيام)`;
+  const ruleTxt = m.rule === 'pct' ? '20% من الميزانية' : `${fmtNum(m.perCampaign)} ج.م للحملة`;
   const pkgWarn = (m.rule === 'pct' && state.lines.some(isPackageLine))
-    ? `<div class="warn">الباقة سعرها ثابت 25,000 وفيها أتعاب حملتين محسوبة على 3,500 للحملة. الميزانية هنا فوق ${fmtNum(MB_THRESHOLD)}، فاتأكد إن البند الإعلاني جوّه الباقة محسوب صح.</div>` : '';
+    ? `<div class="warn">الباقة فيها أتعاب حملتين على 3,500 — راجعها.</div>` : '';
   return `
   <div class="line" data-line="${esc(line.id)}">
-    ${shellTop(line, `<span class="chip line__code">MB-001</span><span class="chip">${esc(c.unit)}</span><span class="chip chip--ad">قاعدة ميزانية</span>${m.overridden ? '<span class="chip chip--special">أتعاب معدّلة</span>' : ''}`, m.total)}
-    <div class="line__scope">${esc(c.what)}</div>
+    ${shellTop(line, `<span class="chip line__code">MB-001</span><span class="chip">${esc(c.unit)}</span><span class="chip chip--ad">قاعدة ميزانية</span>${m.overridden ? '<span class="chip chip--special">أتعاب معدّلة</span>' : ''}`, m.total, m.qty)}
     <div class="sub-box">
-      <div class="sub-box__head"><span>عدد الحملات</span><span>الميزانية الإعلانية الإجمالية</span></div>
+      <div class="sub-box__head"><span>عدد الحملات</span><span>الميزانية الإعلانية</span></div>
       <div class="sub-box__grid">
         <div class="stepper">
           <button type="button" data-dec="${esc(line.id)}" aria-label="تقليل">−</button>
@@ -1373,9 +1534,6 @@ function mediaRow(line) {
       </div>
       ${pkgWarn}
     </div>
-    <div class="line__controls">
-      ${removeBtn(line.id)}
-    </div>
   </div>`;
 }
 
@@ -1383,17 +1541,12 @@ function adRow(line) {
   const c = byCode('AD-001');
   const m = lineMath(line);
   const daily = m.days > 0 ? m.net / m.days : 0;
-  let tier = '';
-  if (m.days > 0) {
-    const label = daily < 150 ? 'أقل من الحد الأدنى' : (daily < 300 ? 'حد أدنى' : (daily < 600 ? 'متوسط' : 'جيد'));
-    tier = `<div class="tier">المعدل اليومي: <b>${fmtNum(daily)} ج.م</b> × ${m.days} يوم = ${fmtNum(m.net)} ج.م — المستوى الإرشادي: <b>${label}</b> (حد أدنى 150 · متوسط 300 · جيد 600+)</div>`;
-  }
+  const tier = m.days > 0 ? `<div class="tier">${fmtNum(daily)} ج.م / يوم × ${m.days} يوم</div>` : '';
   return `
   <div class="line" data-line="${esc(line.id)}" style="border-color:#cfe4d9;background:#f8fbf9">
-    ${shellTop(line, `<span class="chip line__code">AD-001</span><span class="chip chip--ad">ميزانية إعلان — مش أتعاب وكالة</span>`, m.total)}
-    <div class="line__scope">${esc(c.what)}</div>
+    ${shellTop(line, `<span class="chip line__code">AD-001</span><span class="chip chip--ad">ميزانية إعلان — مش أتعاب وكالة</span>`, m.total, null)}
     <div class="sub-box">
-      <div class="sub-box__head"><span>الميزانية الصافية (اللي بتتصرف على المنصات)</span><span>عدد الأيام (اختياري)</span></div>
+      <div class="sub-box__head"><span>الميزانية الصافية</span><span>الأيام</span></div>
       <div class="sub-box__grid">
         <input type="number" inputmode="numeric" min="0" step="1000" value="${m.net || ''}" data-net="${esc(line.id)}" placeholder="مثال: 13000" aria-label="الميزانية الصافية">
         <span class="unit-suffix">ج.م صافي</span>
@@ -1414,8 +1567,7 @@ function adRow(line) {
 
 function removeBtn(id) {
   return `<button class="btn-remove" type="button" data-remove="${esc(id)}" aria-label="حذف البند">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
-  </button>`;
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>حذف</button>`;
 }
 
 /* ============================================================================
@@ -1427,12 +1579,47 @@ function renderSummary() {
   const rows = [];
   rows.push(`<div class="sum-row"><span class="sum-row__label">إجمالي أتعاب الخدمات</span><span class="sum-row__val">${money(t.services)}</span></div>`);
   if (hasAd) rows.push(`<div class="sum-row"><span class="sum-row__label">إجمالي ميزانية الإعلان <span class="unit-suffix">(صافي ${fmtNum(t.adNet)} + زيادة 20% = ${fmtNum(t.adUplift)})</span></span><span class="sum-row__val">${money(t.adTotal)}</span></div>`);
+  if (t.discount > 0) rows.push(`<div class="sum-row sum-row--disc"><span class="sum-row__label">خصم</span><span class="sum-row__val">− ${money(t.discount)}</span></div>`);
   if (state.vat) rows.push(`<div class="sum-row sum-row--vat"><span class="sum-row__label">ضريبة القيمة المضافة 14% <span class="unit-suffix">(على إجمالي الفاتورة)</span></span><span class="sum-row__val">${money(t.vat)}</span></div>`);
   rows.push(`<div class="sum-row sum-row--total"><span class="sum-row__label">الإجمالي النهائي</span><span class="sum-row__val">${money(t.grand)}</span></div>`);
   $('#sumRows').innerHTML = rows.join('');
 
   $('#barTotal').textContent = money(t.grand);
   $('#vatSwitch').setAttribute('aria-checked', String(state.vat));
+  syncDiscountField(t);
+}
+
+let discWarnTimer = null;
+
+function syncDiscountField(t) {
+  const input = $('#fDiscount');
+  const hint = $('#discHint');
+  const maxD = Math.max(0, Number(settings.maxDiscount) || 0);
+  if (input) {
+    input.max = String(maxD);
+    input.disabled = maxD <= 0;
+    if (document.activeElement !== input) input.value = t.discount > 0 ? String(t.discount) : '';
+  }
+  if (hint && !hint.dataset.warn) {
+    hint.classList.remove('is-warn');
+    hint.textContent = maxD > 0
+      ? `أقصى خصم مسموح: ${fmtNum(maxD)} ج.م`
+      : 'مفيش سقف خصم متحدد — ظبطه من «الإعدادات»';
+  }
+}
+
+function flashDiscLimit(maxD) {
+  const hint = $('#discHint');
+  if (!hint) return;
+  hint.dataset.warn = '1';
+  hint.classList.add('is-warn');
+  hint.textContent = `أقصى خصم مسموح ${fmtNum(maxD)} ج.م — الخصم اتثبت على الحد الأقصى.`;
+  clearTimeout(discWarnTimer);
+  discWarnTimer = setTimeout(() => {
+    delete hint.dataset.warn;
+    hint.classList.remove('is-warn');
+    renderSummary();
+  }, 3500);
 }
 
 
@@ -1448,7 +1635,7 @@ function sheetHTML() {
     <header class="doc-head">
       <div class="doc-brand">
         <div class="doc-brand__mark">
-          <div class="doc-brand__square">م</div>
+          ${BRAND.logo ? `<div class="doc-brand__square has-logo"><img class="brand__img" src="${esc(BRAND.logo)}" alt="${esc(BRAND.name)}"></div>` : `<div class="doc-brand__square">م</div>`}
           <div class="doc-brand__name">${esc(BRAND.name)}</div>
         </div>
         <div class="doc-brand__latin">${esc(BRAND.latin)}</div>
@@ -1524,6 +1711,12 @@ function sheetHTML() {
       </div>
     </section>`;
 
+  const discRow = t.discount > 0 ? `
+        <div class="tot-row tot-row--disc">
+          <span class="tot-row__label">خصم</span>
+          <span class="tot-row__val">− ${fmtNum(t.discount)}</span>
+        </div>` : '';
+
   const vatRow = state.vat ? `
     <div class="tot-row tot-row--vat">
       <span class="tot-row__label">ضريبة القيمة المضافة 14%
@@ -1544,7 +1737,7 @@ function sheetHTML() {
             <span class="tot-row__hint">صافي ${fmtNum(t.adNet)} + زيادة 20% ${fmtNum(t.adUplift)}</span>
           </span>
           <span class="tot-row__val">${fmtNum(t.adTotal)}</span>
-        </div>` : ''}
+        </div>` : ''}${discRow}
         ${vatRow}
         <div class="tot-row tot-row--grand">
           <span class="tot-row__label">الإجمالي النهائي</span>
@@ -1728,13 +1921,14 @@ function fitSheet() {
 function renderAll() {
   $('#fNo').value = state.no;
   $('#fDate').value = state.date;
-  $('#fValid').value = state.validUntil;
+
   $('#fClient').value = state.client;
   $('#fCompany').value = state.company;
   $('#fNeeds').value = state.needs;
   $('#fNotes').value = state.notes;
   $('#fDateHint').textContent = fmtDate(state.date);
-  $('#fValidHint').textContent = fmtDate(state.validUntil);
+  const vn = $('#validNote');
+  if (vn) vn.textContent = fmtDate(state.validUntil);
   const cn = $('#catNote');
   if (cn) cn.textContent = `قائمة مجال المعتمدة · ${CATALOGUE.length} خدمة`;
   renderTabs();
@@ -1778,6 +1972,7 @@ function rerenderLine(id, focusKey) {
     const el = fresh.querySelector(`[${focusKey}]`);
     if (el) { el.focus(); const v = el.value; el.value = ''; el.value = v; }
   }
+  syncCatCtl(line.code);
   updateGroupSums();
   renderSummary();
   scheduleSheet();
@@ -1829,6 +2024,69 @@ function addPackage() {
 }
 
 /* ============================================================================
+   الكمية: − و + والكمية الظاهرة، وصفر معناها إن البند يخرج من العرض
+   ============================================================================ */
+function stepQty(line, delta) {
+  if (!line) return;
+  const q = Math.max(1, Number(line.qty) || 1);
+  const next = q + delta;
+  if (next < 1) { removeLineWithUndo(line.id); return; }
+  line.qty = Math.min(999, next);
+  rerenderLine(line.id);
+  syncCatCtl(line.code);
+  updateGroupSums();
+}
+
+function bumpCat(code, delta) {
+  if (code === PACKAGE.code) {
+    const pkg = state.lines.find(isPackageLine);
+    if (pkg) { stepQty(pkg, delta); return; }
+    if (delta > 0) addPackage();
+    return;
+  }
+  const c = byCode(code);
+  if (!c) return;
+  const line = state.lines.find(l => l.code === code && !isPackageLine(l));
+  if (!line) { if (delta > 0) addLine(code); return; }
+  if (c.type === 'adspend') { if (delta > 0) addLine(code); return; }
+  stepQty(line, delta);
+}
+
+function removeLineWithUndo(id) {
+  const idx = state.lines.findIndex(l => l.id === id);
+  if (idx < 0) return;
+  const line = state.lines.splice(idx, 1)[0];
+  lastRemoved = { line, idx };
+  afterLinesChange();
+  showUndoBar(`اتحذف من العرض: ${line.name}`);
+}
+
+function showUndoBar(text) {
+  const bar = $('#undoBar');
+  if (!bar) return;
+  $('#undoTxt').textContent = text;
+  const sb = document.querySelector('.summarybar');
+  const sbH = sb ? sb.getBoundingClientRect().height : 0;
+  bar.style.bottom = (sbH ? Math.round(sbH) + 8 : 16) + 'px';
+  const tst = $('#toast');
+  if (tst) tst.classList.remove('is-open');
+  bar.classList.add('is-open');
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(() => bar.classList.remove('is-open'), 12000);
+}
+
+function undoRemove() {
+  if (!lastRemoved) return;
+  const { line, idx } = lastRemoved;
+  lastRemoved = null;
+  state.lines.splice(Math.min(idx, state.lines.length), 0, line);
+  clearTimeout(undoTimer);
+  $('#undoBar').classList.remove('is-open');
+  afterLinesChange();
+  toast('رجّع البند للعرض');
+}
+
+/* ============================================================================
    الأحداث
    ============================================================================ */
 document.addEventListener('click', e => {
@@ -1855,18 +2113,30 @@ document.addEventListener('click', e => {
   const inc = hit('[data-inc]');
   if (inc) {
     const line = state.lines.find(l => l.id === inc.dataset.inc);
-    if (line) { line.qty = Math.min(999, (Number(line.qty) || 1) + 1); rerenderLine(line.id); updateGroupSums(); }
+    if (line) stepQty(line, 1);
     return;
   }
   const dec = hit('[data-dec]');
   if (dec) {
     const line = state.lines.find(l => l.id === dec.dataset.dec);
-    if (line) { line.qty = Math.max(1, (Number(line.qty) || 1) - 1); rerenderLine(line.id); updateGroupSums(); }
+    if (line) stepQty(line, -1);
+    return;
+  }
+
+  const catInc = hit('[data-catinc]');
+  if (catInc) { bumpCat(catInc.dataset.catinc, 1); return; }
+  const catDec = hit('[data-catdec]');
+  if (catDec) { bumpCat(catDec.dataset.catdec, -1); return; }
+
+  const goCat = hit('[data-gocat]');
+  if (goCat) {
+    const cat = document.getElementById('catalogue');
+    if (cat) cat.scrollIntoView({ behavior: 'smooth', block: 'start' });
     return;
   }
 
   const rm = hit('[data-remove]');
-  if (rm) { state.lines = state.lines.filter(l => l.id !== rm.dataset.remove); afterLinesChange(); return; }
+  if (rm) { removeLineWithUndo(rm.dataset.remove); return; }
 
   const reset = hit('[data-reset]');
   if (reset) {
@@ -1910,6 +2180,14 @@ document.addEventListener('input', e => {
   if (t.id === 'fCompany') { state.company = t.value; scheduleSheet(); saveDraft(); return; }
   if (t.id === 'fNeeds') { state.needs = t.value; scheduleSheet(); saveDraft(); return; }
   if (t.id === 'fNotes') { state.notes = t.value; scheduleSheet(); saveDraft(); return; }
+  if (t.id === 'fDiscount') {
+    const maxD = Math.max(0, Number(settings.maxDiscount) || 0);
+    let v = Math.max(0, Number(t.value) || 0);
+    if (v > maxD) { v = maxD; t.value = String(maxD); flashDiscLimit(maxD); }
+    state.discount = v;
+    renderSummary(); scheduleSheet(); saveDraft();
+    return;
+  }
 
   const d = t.dataset || {};
   const num = v => Math.max(0, Number(v) || 0);
@@ -1940,8 +2218,16 @@ document.addEventListener('input', e => {
 
 document.addEventListener('change', e => {
   const t = e.target;
-  if (t.id === 'fDate') { state.date = t.value || todayISO(); if (!t.value) t.value = state.date; $('#fDateHint').textContent = fmtDate(state.date); scheduleSheet(); saveDraft(); return; }
-  if (t.id === 'fValid') { state.validUntil = t.value || addDays(state.date, VALID_DAYS); if (!t.value) t.value = state.validUntil; $('#fValidHint').textContent = fmtDate(state.validUntil); scheduleSheet(); saveDraft(); return; }
+  if (t.id === 'fDate') {
+    state.date = t.value || todayISO();
+    if (!t.value) t.value = state.date;
+    state.validUntil = addDays(state.date, settings.validDays);
+    $('#fDateHint').textContent = fmtDate(state.date);
+    const vn = $('#validNote');
+    if (vn) vn.textContent = fmtDate(state.validUntil);
+    scheduleSheet(); saveDraft();
+    return;
+  }
 });
 
 $('#vatSwitch').addEventListener('click', () => {
@@ -1964,7 +2250,74 @@ function doPrint() {
 }
 window.addEventListener('afterprint', () => { document.title = BASE_TITLE; });
 $('#btnPrint').addEventListener('click', doPrint);
-$('#btnPrintMobile').addEventListener('click', () => setView('preview'));
+/* ============================================================================
+   خطوة «طلّع العرض»: بيانات العميل بعد ما الرقم يخلص
+   ============================================================================ */
+function openDocStep() {
+  if (!state.lines.length) { toast('ضيف بند واحد على الأقل'); return; }
+  renderAll();
+  $('#quoteNoNote').textContent = state.no;
+  const dlg = $('#docDlg');
+  dlg.classList.add('is-open');
+  dlg.setAttribute('aria-hidden', 'false');
+  setTimeout(() => { const el = $('#fClient'); if (el) el.focus(); }, 120);
+}
+
+function closeDocStep(goPreview) {
+  const dlg = $('#docDlg');
+  dlg.classList.remove('is-open');
+  dlg.setAttribute('aria-hidden', 'true');
+  if (goPreview) document.body.classList.remove('doc-hidden');
+  scheduleSheet();
+  saveDraft(true);
+  setTimeout(fitSheet, 60);
+  if (goPreview && window.matchMedia('(max-width:1079px)').matches) setView('preview');
+}
+
+/* ============================================================================
+   الإعدادات: سقف الخصم ومدة الصلاحية
+   ============================================================================ */
+function openSettings() {
+  $('#fMaxDisc').value = settings.maxDiscount > 0 ? String(settings.maxDiscount) : '';
+  $('#fValidDays').value = String(settings.validDays);
+  const dlg = $('#setDlg');
+  dlg.classList.add('is-open');
+  dlg.setAttribute('aria-hidden', 'false');
+}
+
+function closeSettings(save) {
+  const dlg = $('#setDlg');
+  dlg.classList.remove('is-open');
+  dlg.setAttribute('aria-hidden', 'true');
+  if (!save) return;
+  const maxD = Math.max(0, Number($('#fMaxDisc').value) || 0);
+  const daysRaw = Math.floor(Number($('#fValidDays').value) || DEFAULT_SETTINGS.validDays);
+  const days = Math.min(365, Math.max(1, daysRaw));
+  settings.maxDiscount = maxD;
+  settings.validDays = days;
+  saveSettings();
+  if (Number(state.discount) > maxD) state.discount = maxD;
+  state.validUntil = addDays(state.date, days);
+  renderAll();
+  saveDraft(true);
+  toast('اتحفظت الإعدادات');
+}
+
+$('#btnSettings').addEventListener('click', openSettings);
+$('#setOk').addEventListener('click', () => closeSettings(true));
+$('#setCancel').addEventListener('click', () => closeSettings(false));
+$('#setDlg').addEventListener('click', e => { if (e.target.id === 'setDlg') closeSettings(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#setDlg').classList.contains('is-open')) closeSettings(false);
+});
+
+$('#btnMakeDoc').addEventListener('click', openDocStep);
+$('#docOk').addEventListener('click', () => closeDocStep(true));
+$('#docCancel').addEventListener('click', () => closeDocStep(false));
+$('#docDlg').addEventListener('click', e => { if (e.target.id === 'docDlg') closeDocStep(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#docDlg').classList.contains('is-open')) closeDocStep(false);
+});
 
 /* ============================================================================
    العرض على الموبايل والتكبير
@@ -1992,8 +2345,8 @@ $('#zoomOut').addEventListener('click', () => {
 /* ============================================================================
    الحفظ والعروض المحفوظة
    ============================================================================ */
-$('#btnSave').addEventListener('click', () => {
-  if (!state.lines.length) { toast('ضيف بند واحد على الأقل قبل الحفظ'); return; }
+function saveSnapshot() {
+  if (!state.lines.length) return false;
   const t = totals();
   const list = savedList();
   const snapshot = {
@@ -2007,8 +2360,59 @@ $('#btnSave').addEventListener('click', () => {
   saveDraft(true);
   updateSavedCount();
   renderSavedList();
-  toast('اتحفظ العرض');
+  return true;
+}
+
+$('#btnSave').addEventListener('click', () => {
+  if (!state.lines.length) { toast('ضيف بند واحد على الأقل قبل الحفظ'); return; }
+  if (saveSnapshot()) toast('اتحفظ العرض');
 });
+
+/* ============================================================================
+   تأكيد قبل مسح العرض + عرض جديد
+   ============================================================================ */
+function askConfirm(title, msg, okLabel) {
+  $('#confirmTitle').textContent = title;
+  $('#confirmMsg').textContent = msg;
+  $('#confirmOk').textContent = okLabel || 'تأكيد';
+  $('#confirmDlg').classList.add('is-open');
+  $('#confirmDlg').setAttribute('aria-hidden', 'false');
+  return new Promise(res => { confirmResolve = res; });
+}
+
+function closeConfirm(val) {
+  const dlg = $('#confirmDlg');
+  if (!dlg) return;
+  dlg.classList.remove('is-open');
+  dlg.setAttribute('aria-hidden', 'true');
+  const r = confirmResolve; confirmResolve = null;
+  if (r) r(val);
+}
+
+$('#confirmOk').addEventListener('click', () => closeConfirm(true));
+$('#confirmCancel').addEventListener('click', () => closeConfirm(false));
+$('#confirmDlg').addEventListener('click', e => { if (e.target.id === 'confirmDlg') closeConfirm(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#confirmDlg').classList.contains('is-open')) closeConfirm(false);
+});
+
+async function startNewQuote() {
+  const n = state.lines.length;
+  const ok = await askConfirm(
+    'تبدأ عرض جديد؟',
+    n
+      ? `هيتشال ${n} ${n === 1 ? 'بند' : 'بنود'} من العرض الحالي. العرض الحالي هيتحفظ في «العروض» قبل المسح، وتقدر ترجعله من هناك.`
+      : 'العرض الحالي فاضي، فهنبدأ عرض جديد على طول.',
+    'ابدأ عرض جديد'
+  );
+  if (!ok) return;
+  if (n) saveSnapshot();
+  newQuote();
+}
+
+$('#btnNewQuote').addEventListener('click', startNewQuote);
+$('#btnRestore').addEventListener('click', undoRemove);
+$('#undoBtn').addEventListener('click', undoRemove);
 
 function openDrawer(open) {
   $('#drawer').classList.toggle('is-open', open);
@@ -2042,7 +2446,7 @@ function renderSavedList() {
       </div>`).join('');
   }
   const nb = document.getElementById('btnNew');
-  if (nb) nb.addEventListener('click', newQuote);
+  if (nb) nb.addEventListener('click', startNewQuote);
   $$('[data-open]', box).forEach(b => b.addEventListener('click', () => openSaved(b.dataset.open)));
   $$('[data-del]', box).forEach(b => b.addEventListener('click', () => {
     writeSaved(savedList().filter(s => s.no !== b.dataset.del));
@@ -2054,6 +2458,7 @@ function openSaved(no) {
   const s = savedList().find(x => x.no === no);
   if (!s) return;
   state = Object.assign({}, state, JSON.parse(JSON.stringify(s.state)));
+  document.body.classList.remove('doc-hidden');
   renderAll();
   saveDraft(true);
   openDrawer(false);
@@ -2063,11 +2468,14 @@ function openSaved(no) {
 
 function newQuote() {
   state = {
-    no: nextQuoteNo(), date: todayISO(), validUntil: addDays(todayISO(), VALID_DAYS),
+    no: nextQuoteNo(), date: todayISO(), validUntil: addDays(todayISO(), settings.validDays),
     client: '', company: '', needs: '', notes: DEFAULT_NOTES,
-    vat: false, vatIncludeAds: true, lines: []
+    vat: false, discount: 0, lines: []
   };
   ui.openPkg = {};
+  lastRemoved = null;
+  clearTimeout(undoTimer);
+  $('#undoBar').classList.remove('is-open');
   renderAll();
   saveDraft(true);
   openDrawer(false);
@@ -2090,6 +2498,14 @@ window.addEventListener('orientationchange', () => setTimeout(fitSheet, 250));
 /* ============================================================================
    التشغيل
    ============================================================================ */
+(function applyBrandLogo() {
+  if (!BRAND.logo) return;
+  const mark = document.querySelector('.brand__mark');
+  if (!mark) return;
+  mark.classList.add('has-logo');
+  mark.innerHTML = `<img class="brand__img" src="${esc(BRAND.logo)}" alt="${esc(BRAND.name)}">`;
+})();
+
 (function init() {
   if (!loadDraft()) state.no = nextQuoteNo();
   if (!state.no) state.no = nextQuoteNo();
