@@ -535,6 +535,18 @@ body.show-preview .preview{display:block}
 .undo-bar__txt{flex:1;min-width:0;font-family:var(--f-disp);font-size:13px;font-weight:600;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .undo-bar__btn{flex:none;border:0;border-radius:10px;background:var(--gold-2);color:#231803;font-family:var(--f-disp);font-size:13.5px;font-weight:700;min-height:42px;padding:0 16px;display:inline-flex;align-items:center;gap:6px}
 @media (max-width:1079px){.undo-bar{bottom:calc(76px + env(safe-area-inset-bottom))}}
+.btn--share{flex:none}
+@media (max-width:460px){
+  .appbar .lbl-full,.appbar .lbl-short{display:none}
+  .appbar__actions{gap:6px}
+  .appbar__actions .btn--sm{padding-left:9px;padding-right:9px}
+}
+.appbar .brand,.appbar__actions{flex:0 0 auto}
+@media (max-width:420px){
+  .appbar__actions{gap:5px}
+  .appbar__actions .btn--sm{padding-left:8px;padding-right:8px}
+}
+@media (max-width:380px){.appbar .brand__name{display:none}}
 .modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(11,31,51,.48)}
 .modal.is-open{display:flex}
 .modal__card{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:400px;box-shadow:0 24px 70px rgba(11,31,51,.35)}
@@ -597,6 +609,10 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
       <span class="count-pill" id="savedCount" hidden>0</span>
     </button>
     <button class="btn btn--ghost btn--sm" id="btnSave" type="button">حفظ</button>
+    <button class="btn btn--ghost btn--sm btn--share" id="btnShare" type="button" aria-label="شير">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      <span class="lbl-share">شير</span>
+    </button>
     <button class="btn btn--primary btn--sm" id="btnPrint" type="button">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
       <span class="lbl-full">طباعة / PDF</span><span class="lbl-short">PDF</span>
@@ -2286,6 +2302,57 @@ $('#vatSwitch').addEventListener('click', () => {
   scheduleSheet();
   saveDraft();
 });
+
+/* ============================================================================
+   شير: ورقة المشاركة بتاعة الجهاز، والرابط بيتحسب من مكان الصفحة
+   ============================================================================ */
+function appUrl() {
+  try { return new URL('.', location.href).href; } catch (e) { return location.href; }
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject) => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      ok ? resolve() : reject(new Error('copy failed'));
+    } catch (e) { reject(e); }
+  });
+}
+
+async function shareApp() {
+  const url = appUrl();
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: 'مجال برايس',
+        text: 'أداة مجال لعروض الأسعار',
+        url
+      });
+      return;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;   // المستخدم قفل ورقة المشاركة
+    }
+  }
+  try {
+    await copyText(url);
+    toast('اتنسخ اللينك — الصقه في واتساب');
+  } catch (e) {
+    toast(url);
+  }
+}
+
+$('#btnShare').addEventListener('click', shareApp);
 
 /* ============================================================================
    الطباعة
