@@ -447,7 +447,7 @@ body.show-preview .preview{display:block}
 .pkg-tbl td{padding:4px;border-bottom:1px dotted var(--line);vertical-align:top}
 .pkg-tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
 .pkg-tbl .nm{font-weight:600;color:var(--ink-2)}
-.pkg-tbl .nt{color:var(--muted);font-size:10.5px;display:block;margin-top:1px}
+.pkg-tbl .nt{color:var(--muted);font-size:10.5px;display:block;margin-top:1px;white-space:pre-line}
 .pkg-tot{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;padding-top:6px;color:var(--ink-2)}
 .pkg-tot b{font-variant-numeric:tabular-nums;font-family:var(--f-disp)}
 .pkg-note{font-size:11px;color:var(--muted);line-height:1.65;margin-top:7px}
@@ -460,7 +460,7 @@ body.show-preview .preview{display:block}
 .pkg-tbl--doc th{text-align:start;font-weight:600;color:var(--muted);font-size:10.5pt;padding:1.2mm 1.8mm;border-bottom:1px solid var(--line-2)}
 .pkg-tbl--doc td{padding:1.3mm 1.8mm;border-bottom:1px dotted var(--line);vertical-align:top;line-height:1.55}
 .pkg-tbl--doc td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-disp);font-weight:600}
-.pkg-tbl--doc .nt{display:block;color:var(--muted);font-size:10.5pt;margin-top:.4mm}
+.pkg-tbl--doc .nt{display:block;color:var(--muted);font-size:10.5pt;margin-top:.4mm;white-space:pre-line}
 .pkg-sum{display:flex;justify-content:space-between;gap:3mm;font-size:11pt;color:var(--ink-2);margin-top:1.4mm;padding-top:1mm;border-top:1px solid var(--line-2)}
 .pkg-sum b{font-family:var(--f-disp);font-variant-numeric:tabular-nums}
 .pkg-note--doc{font-size:10.5pt;color:#42516a;line-height:1.6;margin-top:1.8mm}
@@ -1061,8 +1061,8 @@ const CATALOGUE = [
   "type": "media",
   "order": 13,
   "group": "الإعلانات",
-  "note": "3,500 جنيه للحملة إذا كانت الميزانية الإعلانية الإجمالية حتى 20,000 جنيه. إذا تجاوزت الميزانية 20,000 جنيه، أتعاب الإدارة 20% من إجمالي الميزانية. المصروف الإعلاني منفصل.",
-  "what": "إعداد الحملة داخل المنصة؛ عند وجود خطة تسويقية يتم تنفيذ الاستهداف الوارد فيها؛ وإذا اشترى العميل Media Buying وحدها، يشمل نطاقها تحديد/ضبط الجمهور والاستهداف؛ توزيع الميزانية؛ جدولة وتشغيل الإعلانات؛ المتابعة والتحسين؛ تقرير أداء أسبوعي.",
+  "note": "3,500 جنيه للحملة إذا كانت الميزانية الإعلانية الإجمالية حتى 20,000 جنيه. إذا تجاوزت الميزانية 20,000 جنيه، أتعاب الإدارة 20% من إجمالي الميزانية. المصروف الإعلاني منفصل. تقرير الحملة مربوط بالحملة دي لوحدها، مش بالحساب كله: الوصول والتكلفة لكل نتيجة؛ اللي حصل في الصفحة بسبب الحملة؛ الجمهور اللي استجاب أكتر؛ أفضل إعلان وأضعف إعلان وليه؛ القرار وتوصية الجولة الجاية.",
+  "what": "إعداد الحملة داخل المنصة؛ عند وجود خطة تسويقية يتم تنفيذ الاستهداف الوارد فيها؛ وإذا اشترى العميل Media Buying وحدها، يشمل نطاقها تحديد/ضبط الجمهور والاستهداف؛ توزيع الميزانية؛ جدولة وتشغيل الإعلانات؛ المتابعة والتحسين؛ تقرير أداء أسبوعي. تقرير الحملة مربوط بالحملة دي لوحدها، مش بالحساب كله: الوصول والتكلفة لكل نتيجة؛ اللي حصل في الصفحة بسبب الحملة: نمو المتابعين والتفاعل والرسائل والاستفسارات؛ الجمهور اللي استجاب أكتر؛ أفضل إعلان وأضعف إعلان، وليه؛ القرار: تكمل، توقف، أو تعدل، وتوصية الجولة الجاية.",
   "limits": "لا تشمل المصروف الإعلاني نفسه أو إنتاج الريل/التصميم أو إدارة الرسائل والمبيعات. لا تشمل إعداد الخطة التسويقية الشهرية كاملة إذا لم تُشترَ.",
   "priceNote": "3,500 جنيه للحملة حتى 10 أيام إذا كانت الميزانية الإجمالية على المنصة/المنصات حتى 20,000 جنيه. إذا تجاوزت 20,000 جنيه، أتعاب الإدارة 20% من إجمالي الميزانية. المصروف الإعلاني منفصل. مدة 14 يومًا تحتاج اتفاقًا منفصلًا."
  },
@@ -1087,8 +1087,7 @@ const PACKAGE = {
  "division": "سوشيال ميديا",
  "name": "باقة FULL SOCIAL MEDIA",
  "unit": "شهري",
- "price": 25000,
- "includes": "تشمل الباقة: إدارة Meta + الخطة التسويقية وتقويم المحتوى + 8 ريلز مونتاج من خامات العميل + 8 Static Posts + 4 Carousel + حملتين إعلانيتين (حتى 10 أيام لكل حملة) مع تقارير أسبوعية.",
+ "includes": "تشمل الباقة: إدارة Meta + الخطة التسويقية وتقويم المحتوى + 8 ريلز مونتاج من خامات العميل + 8 Static Posts + 4 Carousel + حملتين إعلانيتين (حتى 10 أيام لكل حملة) مع تقارير أسبوعية + تقرير شهري شامل على مستوى الحساب.",
  "excludes": "لا تشمل: المصروف الإعلاني وزيادة 20%، التصوير، إعداد الحسابات لأول مرة، الحملات الإضافية، أو أي محتوى يتجاوز الكميات المحددة.",
  "items": [
   {
@@ -1131,7 +1130,15 @@ const PACKAGE = {
    "name": "إدارة حملتين إعلانيتين",
    "qty": 2,
    "unitPrice": 3500,
-   "note": "حملتان شهريًا، كل حملة حتى 10 أيام. سعر الحملة المرجعي 3,500 جنيه من الكتالوج؛ المصروف الإعلاني منفصل. أي ميزانية تتجاوز 20,000 جنيه تخضع لقاعدة التسعير الموضحة في الكتالوج."
+   "note": "حملتان شهريًا، كل حملة حتى 10 أيام. سعر الحملة المرجعي 3,500 جنيه من الكتالوج؛ المصروف الإعلاني منفصل. أي ميزانية تتجاوز 20,000 جنيه تخضع لقاعدة التسعير الموضحة في الكتالوج.\nتقرير الحملة مربوط بالحملة دي لوحدها، مش بالحساب كله:\n• الوصول والتكلفة لكل نتيجة\n• اللي حصل في الصفحة بسبب الحملة: نمو المتابعين، التفاعل، الرسائل والاستفسارات\n• الجمهور اللي استجاب أكتر\n• أفضل إعلان وأضعف إعلان، وليه\n• القرار: تكمل، توقف، أو تعدل، وتوصية الجولة الجاية"
+  },
+  {
+   "code": "RPT-001",
+   "name": "تقرير شهري شامل",
+   "qty": 1,
+   "unitPrice": 0,
+   "included": true,
+   "note": "على مستوى الحساب:\n• نمو الحساب: عدد المتابعين والوصول على مدار الشهر\n• التفاعل: الإعجابات والكومنتات والمشاركات ونسبة التفاعل\n• أفضل 3 قطع محتوى أداءً، وسبب نجاحها\n• ملخص أداء الإعلانات خلال الشهر\n• توصيات الشهر الجاي"
   }
  ]
 };
@@ -1268,6 +1275,11 @@ function divisionOf(line) {
   const c = byCode(line.code);
   return c ? c.division : DIVISIONS[0];
 }
+
+/* سعر الباقة بيتحسب من بنودها نفسها، مش رقم مكتوب بالإيد.
+   لو اتغيّر سعر أي بند جواها، سعر الباقة يتبعه — إلا لو اتحدد سعر خاص للباقة في العرض. */
+PACKAGE.price = PACKAGE.items.reduce((s, i) => s + i.qty * i.unitPrice, 0);
+const LEGACY_PKG_PRICE = 25000;   // السعر الثابت القديم — بيتشال من المسودات المحفوظة
 
 /* ============================================================================
    الحالة
@@ -1416,6 +1428,7 @@ function loadDraft() {
     if (!d || typeof d !== 'object' || !Array.isArray(d.lines)) return false;
     state = Object.assign(freshState(''), d);
     if (!state.discountValue && Number(state.discount) > 0) { state.discountMode = 'amount'; state.discountValue = Number(state.discount) || 0; }
+  (state.lines || []).forEach(l => { if (l.type === 'package' && Number(l.price) === LEGACY_PKG_PRICE) l.price = null; });
     state.lines = state.lines.filter(l => isPackageLine(l) ? true : byCode(l.code)).map(l => Object.assign({ id: uid() }, l));
     state.discount = Math.max(0, Number(state.discount) || 0);
     return true;
@@ -1655,7 +1668,7 @@ function packageRow(line) {
   const open = !!ui.openPkg[line.id];
   const rows = PACKAGE.items.map(i => `
     <tr>
-      <td class="nm">${esc(i.name)}<span class="nt">${esc(i.note)}</span></td>
+      <td class="nm">${esc(i.name)}${i.included ? ' <span class="chip chip--module">داخل الباقة</span>' : ''}<span class="nt">${esc(i.note)}</span></td>
       <td class="n">${i.qty} × ${fmtNum(i.unitPrice)}</td>
       <td class="n">${fmtNum(i.qty * i.unitPrice)}</td>
     </tr>`).join('');
@@ -2078,7 +2091,7 @@ function docPackage(line) {
   const m = lineMath(line);
   const rows = PACKAGE.items.map(i => `
     <tr>
-      <td>${esc(i.name)}<span class="nt">${esc(i.note)}</span></td>
+      <td>${esc(i.name)}${i.included ? ' <span class="chip chip--module">داخل الباقة</span>' : ''}<span class="nt">${esc(i.note)}</span></td>
       <td class="n">${i.qty} × ${fmtNum(i.unitPrice)}</td>
       <td class="n">${fmtNum(i.qty * i.unitPrice)}</td>
     </tr>`).join('');
@@ -2272,7 +2285,7 @@ function addPackage() {
     toast(`الباقة — عدد الشهور بقى ${existing.qty}`);
     return;
   }
-  state.lines.push({ id: uid(), type: 'package', code: PACKAGE.code, name: PACKAGE.name, qty: 1, price: PACKAGE.price });
+  state.lines.push({ id: uid(), type: 'package', code: PACKAGE.code, name: PACKAGE.name, qty: 1, price: null });
   afterLinesChange();
   toast('اتضافت باقة FULL SOCIAL MEDIA');
 }
@@ -2413,7 +2426,7 @@ document.addEventListener('click', e => {
   if (reset) {
     const line = state.lines.find(l => l.id === reset.dataset.reset);
     if (line) {
-      if (isPackageLine(line)) line.price = PACKAGE.price;
+      if (isPackageLine(line)) line.price = null;
       else { const c = byCode(line.code); if (c) line.price = c.price; }
       rerenderLine(line.id);
     }
@@ -2854,6 +2867,7 @@ function openSaved(no) {
   const saved = JSON.parse(JSON.stringify(s.state));
   state = Object.assign(freshState(s.no), saved);
   if (!state.discountValue && Number(state.discount) > 0) { state.discountMode = 'amount'; state.discountValue = Number(state.discount) || 0; }
+  (state.lines || []).forEach(l => { if (l.type === 'package' && Number(l.price) === LEGACY_PKG_PRICE) l.price = null; });
   state.no = s.no;
   state.lines = (state.lines || []).filter(l => isPackageLine(l) ? true : byCode(l.code)).map(l => Object.assign({ id: uid() }, l));
   state.discount = Math.max(0, Number(state.discount) || 0);
