@@ -3094,6 +3094,22 @@ async function loadCap() {
   }
 }
 
+/* تحميل بيانات التطبيق مع محاولة تانية — النت على الموبايل بيتلخبط */
+async function loadStateWithRetry() {
+  try {
+    return await api('GET', '/api/state');
+  } catch (e) {
+    await new Promise(r => setTimeout(r, 1500));
+    try {
+      return await api('GET', '/api/state');
+    } catch (e2) {
+      toast('النت مش واضح — بنحاول تاني');
+      setTimeout(() => location.reload(), 6000);
+      throw e2;
+    }
+  }
+}
+
 async function bootSession() {
   sbLoadSession();
   if (!SB_SESSION) { showGate(''); throw new Error('no_session'); }
@@ -3118,7 +3134,9 @@ async function bootSession() {
   }
   ROLE = prof[0].role === 'admin' ? 'admin' : 'sales';
   ME = prof[0].display_name || prof[0].username;
-  const st = await api('GET', '/api/state');
+  /* الدور بقى معروف: نظهر زراير الأدمن فورًا، مش بعد طلب تاني */
+  applyRoleUI();
+  const st = await loadStateWithRetry();
   if (st.catalogue && Array.isArray(st.catalogue.items)) {
     CATALOGUE.length = 0;
     st.catalogue.items.forEach(it => CATALOGUE.push(it));
