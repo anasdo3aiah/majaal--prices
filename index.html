@@ -927,9 +927,9 @@ body.gate-open{overflow:hidden}
     <h1>تسجيل الدخول</h1>
     <p>قائمة الأسعار متاحة لفريق مجال فقط.</p>
     <label for="gateUser">اسم المستخدم</label>
-    <input id="gateUser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <input id="gateUser" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
     <label for="gatePass">كلمة السر</label>
-    <input id="gatePass" type="password" autocomplete="current-password" required>
+    <input id="gatePass" name="password" type="password" autocomplete="current-password" required>
     <div class="gate__err" id="gateErr" hidden></div>
     <button class="gate__btn" id="gateBtn" type="submit">دخول</button>
     <div class="gate__foot">مجال — عرض سعر</div>
@@ -2831,17 +2831,30 @@ async function sbSignIn(username, password) {
   return data;
 }
 
-async function sbEnsureToken() {
-  if (!SB_SESSION || !SB_SESSION.refresh_token) throw Object.assign(new Error('no_session'), { status: 401 });
-  if (SB_SESSION.expires_at - 60000 > Date.now()) return SB_SESSION.access_token;
-  const data = await sbAuthFetch('token?grant_type=refresh_token', { refresh_token: SB_SESSION.refresh_token });
+/* تحديث واحد بس في نفس اللحظة: كذا طلب متوازي بنفس الـ refresh token
+   بيخلّي سوبابيز تلغي الجلسة كلها (reuse detection)، وده اللي كان بيطلّعه برّه. */
+let SB_REFRESH = null;
+
+async function sbRefreshOnce() {
+  const rt = SB_SESSION && SB_SESSION.refresh_token;
+  if (!rt) throw Object.assign(new Error('no_session'), { status: 401 });
+  const data = await sbAuthFetch('token?grant_type=refresh_token', { refresh_token: rt });
   sbSaveSession(Object.assign({}, SB_SESSION, {
     access_token: data.access_token,
-    refresh_token: data.refresh_token,
+    refresh_token: data.refresh_token || rt,
     expires_at: Date.now() + ((data.expires_in || 3600) * 1000),
     user_id: (data.user && data.user.id) || SB_SESSION.user_id
   }));
   return SB_SESSION.access_token;
+}
+
+async function sbEnsureToken() {
+  if (!SB_SESSION || !SB_SESSION.refresh_token) throw Object.assign(new Error('no_session'), { status: 401 });
+  if (SB_SESSION.expires_at - 90000 > Date.now()) return SB_SESSION.access_token;
+  if (!SB_REFRESH) {
+    SB_REFRESH = sbRefreshOnce().finally(() => { SB_REFRESH = null; });
+  }
+  return SB_REFRESH;
 }
 
 async function sbRest(method, path, body, prefer) {
@@ -3048,22 +3061,25 @@ async function api(method, path, body) {
   }
 
   if (path === '/api/password' && method === 'POST') {
-    if (body.u && String(body.u).toLowerCase() !== String(ME).toLowerCase() && String(body.u).toLowerCase() !== (SB_SESSION && SB_SESSION.email || '').split('@')[0]) {
-      throw Object.assign(new Error('forbidden'), { status: 403 });
-    }
+    const u = String(body.u || ME || '').trim().toLowerCase();
     const p = String(body.p || '');
     if (p.length < 6) throw Object.assign(new Error('short_password'), { status: 400 });
+    if (ROLE === 'admin') {
+      /* الأدمن بيغيّر أي كلمة سر من الداتابيز نفسها، والسيرفر بيرفض أي حد تاني */
+      await sbRest('POST', 'rpc/mj_set_password', { p_username: u, p_password: p });
+      return { ok: true, u };
+    }
+    if (u !== String(ME).toLowerCase() && u !== (SB_SESSION && SB_SESSION.email || '').split('@')[0]) {
+      throw Object.assign(new Error('forbidden'), { status: 403 });
+    }
     const token = await sbEnsureToken();
-    await sbAuthFetch('user', { password: p }, token).catch(async () => {
-      const res = await fetch(SB_URL + '/auth/v1/user', {
-        method: 'PUT',
-        headers: { apikey: SB_KEY, Authorization: 'Bearer ' + token, 'content-type': 'application/json' },
-        body: JSON.stringify({ password: p })
-      });
-      if (!res.ok) throw Object.assign(new Error('password_failed'), { status: res.status });
-      return {};
+    const res = await fetch(SB_URL + '/auth/v1/user', {
+      method: 'PUT',
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + token, 'content-type': 'application/json' },
+      body: JSON.stringify({ password: p })
     });
-    return { ok: true };
+    if (!res.ok) throw Object.assign(new Error('password_failed'), { status: res.status });
+    return { ok: true, u };
   }
 
   throw Object.assign(new Error('not_found'), { status: 404 });
@@ -3085,9 +3101,15 @@ async function bootSession() {
   try {
     prof = await sbRest('GET', 'mj_profiles?select=username,display_name,role&user_id=eq.' + SB_SESSION.user_id);
   } catch (e) {
-    sbSaveSession(null);
-    showGate('');
-    throw new Error('no_session');
+    if (e && (e.status === 400 || e.status === 403)) {
+      /* السيرفر رفض التجديد نفسه: الجلسة خلصت فعلًا */
+      sbSaveSession(null);
+      showGate('خلصت الجلسة — سجّل دخول تاني.');
+      throw new Error('session_expired');
+    }
+    /* مشكلة نت مؤقتة: نسيب الجلسة زي ما هي ونحاول تاني */
+    showGate('النت مش واضح — افتح الصفحة تاني بعد شوية.');
+    throw new Error('network');
   }
   if (!prof || !prof.length) {
     sbSaveSession(null);
@@ -3155,7 +3177,17 @@ function applyRoleUI() {
   const ba = document.getElementById('btnAdmin');
   if (ba) ba.hidden = !admin;
   const bs = document.getElementById('btnSettings');
-  if (bs) bs.hidden = !admin;
+  if (bs) {
+    bs.hidden = !admin;
+    if (admin) {
+      /* للأدمن الزرار ده بيفتح لوحة الإدارة نفسها، واسمه بيقول كده */
+      bs.textContent = 'الإدارة';
+      if (!bs.dataset.adminBound) {
+        bs.dataset.adminBound = '1';
+        bs.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); admOpen(); }, true);
+      }
+    }
+  }
   const who = document.getElementById('whoami');
   if (who) who.textContent = ME || '';
 }
@@ -3180,6 +3212,7 @@ function admOpen() {
       discountCapPct: (SERVER.settings && SERVER.settings.discountCapPct != null) ? SERVER.settings.discountCapPct : 0
     },
     search: '',
+    pwFor: null,
     users: null,
     quotes: null
   };
@@ -3324,10 +3357,22 @@ function admUsersHtml() {
   const users = ADM.users || [];
   const rows = users.map(u => {
     const mine = (u.u === ME);
+    const editing = (ADM.pwFor === u.u);
     return `<div class="adm__row" style="grid-template-columns:1fr auto">
       <div><div class="adm__name">${esc(u.name || u.u)}${mine ? ' (أنت)' : ''}</div><div class="adm__sub">${esc(u.u)} · ${u.role === 'admin' ? 'أدمن' : 'سيلز'}</div></div>
-      ${mine ? `<button class="adm__btn" type="button" data-a="pw" data-u="${esc(u.u)}">كلمة سر جديدة</button>` : '<span class="adm__sub">بغيّرها لنفسه</span>'}
-    </div>`;
+      <button class="adm__btn" type="button" data-a="pw" data-u="${esc(u.u)}">كلمة سر جديدة</button>
+    </div>
+    ${editing ? `<div class="adm__form">
+      <label>كلمة السر الجديدة لـ ${esc(u.u)}</label>
+      <input id="pwNew" type="password" autocomplete="new-password" placeholder="6 حروف على الأقل">
+      <label>اكتبها تاني</label>
+      <input id="pwNew2" type="password" autocomplete="new-password">
+      <div class="adm__foot">
+        <button class="adm__btn adm__btn--primary" type="button" data-a="pwSave" data-u="${esc(u.u)}">حفظ كلمة السر</button>
+        <button class="adm__btn" type="button" data-a="pwCancel">إلغاء</button>
+      </div>
+      <div class="adm__note">لو غيّرت كلمة سر حد تاني، هيتقفل حسابه على أي جهاز ويدخل بالجديدة.</div>
+    </div>` : ''}`;
   }).join('');
   return `
     <div class="adm__note">الحسابين: الأدمن (أنت) والسيلز. أي حد بياخد كلمة السر بيشوف الأسعار، فخليها قوية. كل واحد بيغيّر كلمة سره بنفسه من هنا.</div>
@@ -3448,12 +3493,25 @@ document.addEventListener('click', async e => {
     } catch (e) { toast('مقدرتش أحفظ'); }
     return;
   }
-  if (act === 'pw') {
+  if (act === 'pw') { ADM.pwFor = a.dataset.u; admTab('users'); return; }
+  if (act === 'pwCancel') { ADM.pwFor = null; admTab('users'); return; }
+  if (act === 'pwSave') {
     const u = a.dataset.u;
-    const p = prompt('كلمة السر الجديدة لـ ' + u + ' (6 حروف على الأقل):');
-    if (!p) return;
-    try { await api('POST', '/api/password', { u, p }); toast('اتغيرت كلمة السر'); }
-    catch (e) { toast(e.data && e.data.error === 'short_password' ? 'كلمة السر قصيرة' : 'مقدرتش أغيّرها'); }
+    const p1 = (document.getElementById('pwNew') || {}).value || '';
+    const p2 = (document.getElementById('pwNew2') || {}).value || '';
+    if (p1.length < 6) { toast('كلمة السر لازم 6 حروف على الأقل'); return; }
+    if (p1 !== p2) { toast('الكلمتين مش زي بعض'); return; }
+    a.disabled = true;
+    try {
+      await api('POST', '/api/password', { u, p: p1 });
+      toast('اتغيرت كلمة سر ' + u);
+      ADM.pwFor = null;
+      admTab('users');
+    } catch (e) {
+      a.disabled = false;
+      const err = (e.data && (e.data.message || e.data.error)) || e.message || '';
+      toast(/short_password/.test(err) ? 'كلمة السر قصيرة' : 'مقدرتش أغيّرها');
+    }
     return;
   }
   if (act === 'addUser') {
