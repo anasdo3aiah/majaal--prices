@@ -3048,6 +3048,9 @@ async function api(method, path, body) {
   }
 
   if (path === '/api/password' && method === 'POST') {
+    if (body.u && String(body.u).toLowerCase() !== String(ME).toLowerCase() && String(body.u).toLowerCase() !== (SB_SESSION && SB_SESSION.email || '').split('@')[0]) {
+      throw Object.assign(new Error('forbidden'), { status: 403 });
+    }
     const p = String(body.p || '');
     if (p.length < 6) throw Object.assign(new Error('short_password'), { status: 400 });
     const token = await sbEnsureToken();
@@ -3319,12 +3322,15 @@ function admSetHtml() {
 
 function admUsersHtml() {
   const users = ADM.users || [];
-  const rows = users.map(u => `<div class="adm__row" style="grid-template-columns:1fr auto">
-      <div><div class="adm__name">${esc(u.name || u.u)}</div><div class="adm__sub">${esc(u.u)} · ${u.role === 'admin' ? 'أدمن' : 'سيلز'}</div></div>
-      <button class="adm__btn" type="button" data-a="pw" data-u="${esc(u.u)}">كلمة سر جديدة</button>
-    </div>`).join('');
+  const rows = users.map(u => {
+    const mine = (u.u === ME);
+    return `<div class="adm__row" style="grid-template-columns:1fr auto">
+      <div><div class="adm__name">${esc(u.name || u.u)}${mine ? ' (أنت)' : ''}</div><div class="adm__sub">${esc(u.u)} · ${u.role === 'admin' ? 'أدمن' : 'سيلز'}</div></div>
+      ${mine ? `<button class="adm__btn" type="button" data-a="pw" data-u="${esc(u.u)}">كلمة سر جديدة</button>` : '<span class="adm__sub">بغيّرها لنفسه</span>'}
+    </div>`;
+  }).join('');
   return `
-    <div class="adm__note">الحسابين: الأدمن (أنت) والسيلز. أي حد بياخد كلمة السر بيشوف الأسعار، فخليها قوية.</div>
+    <div class="adm__note">الحسابين: الأدمن (أنت) والسيلز. أي حد بياخد كلمة السر بيشوف الأسعار، فخليها قوية. كل واحد بيغيّر كلمة سره بنفسه من هنا.</div>
     ${rows}
     <div class="adm__form">
       <label>إضافة حساب سيلز</label>
