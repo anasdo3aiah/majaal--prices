@@ -330,7 +330,7 @@ body.show-preview .preview{display:block}
 .item:last-of-type{border-bottom:0}
 .item__top{display:flex;align-items:baseline;justify-content:space-between;gap:4mm}
 .item__title{min-width:0}
-.item__name{font-family:var(--f-disp);font-weight:700;font-size:14pt;line-height:1.3}
+.item__name{font-family:var(--f-disp);font-weight:800;font-size:14pt;line-height:1.3}
 .item__chips{display:flex;flex-wrap:wrap;gap:1.4mm;margin-top:1mm}
 .item__chip{font-size:10.5pt;padding:.4mm 2.2mm;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2);background:#fbfaf7;font-family:var(--f-disp);font-weight:600}
 .item__chip--special{color:var(--gold);border-color:var(--gold);background:#fff;font-weight:700}
@@ -463,7 +463,8 @@ body.show-preview .preview{display:block}
 .pkg-tbl--doc{width:100%;border-collapse:collapse;margin-top:2.4mm;font-size:10.5pt}
 .pkg-tbl--doc th{text-align:start;font-weight:600;color:var(--muted);font-size:10.5pt;padding:1.2mm 1.8mm;border-bottom:1px solid var(--line-2)}
 .pkg-tbl--doc td{padding:1.3mm 1.8mm;border-bottom:1px dotted var(--line);vertical-align:top;line-height:1.55}
-.pkg-tbl--doc td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-disp);font-weight:600}
+.pkg-tbl--doc td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-disp);font-weight:700}
+.pkg-tbl--doc .nm{font-weight:700;color:var(--ink-2)}
 .pkg-tbl--doc .nt{display:block;color:var(--muted);font-size:10.5pt;margin-top:.4mm;white-space:pre-line}
 .pkg-sum{display:flex;justify-content:space-between;gap:3mm;font-size:11pt;color:var(--ink-2);margin-top:1.4mm;padding-top:1mm;border-top:1px solid var(--line-2)}
 .pkg-sum b{font-family:var(--f-disp);font-variant-numeric:tabular-nums}
@@ -831,7 +832,7 @@ body.gate-open{overflow:hidden}
   </div>
   <div class="drawer__foot">
     <span class="drawer__who" id="whoami">—</span>
-    <span class="drawer__ver" id="buildVer">v7</span>
+    <span class="drawer__ver" id="buildVer">v8</span>
     <span class="drawer__acts">
       <button class="btn btn--ghost btn--sm" type="button" id="btnAdmin" hidden>الإدارة</button>
       <button class="btn btn--ghost btn--sm" type="button" id="btnLogout">خروج</button>
@@ -937,7 +938,7 @@ body.gate-open{overflow:hidden}
     <div class="gate__brand">
       <div class="gate__mark" aria-hidden="true">م</div>
       <div><b>مجال</b><span>MAJAAL PRICES</span></div>
-      <span class="gate__ver">v7</span>
+      <span class="gate__ver">v8</span>
     </div>
     <h1>تسجيل الدخول</h1>
     <p>قائمة الأسعار متاحة لفريق مجال فقط.</p>
@@ -947,7 +948,7 @@ body.gate-open{overflow:hidden}
     <input id="gatePass" name="password" type="password" autocomplete="current-password" required>
     <div class="gate__err" id="gateErr" hidden></div>
     <button class="gate__btn" id="gateBtn" type="submit">دخول</button>
-    <div class="gate__foot">مجال — عرض سعر · v7</div>
+    <div class="gate__foot">مجال — عرض سعر · v8</div>
   </form>
 </div>
 
@@ -1915,7 +1916,7 @@ function docPackage(line) {
   const m = lineMath(line);
   const rows = PACKAGE.items.map(i => `
     <tr>
-      <td>${esc(i.name)}${i.included ? ' <span class="chip chip--module">داخل الباقة</span>' : ''}<span class="nt">${esc(i.note)}</span></td>
+      <td class="nm">${esc(i.name)}${i.included ? ' <span class="chip chip--module">داخل الباقة</span>' : ''}<span class="nt">${esc(i.note)}</span></td>
       <td class="n">${i.qty} × ${fmtNum(i.unitPrice)}</td>
       <td class="n">${fmtNum(i.qty * i.unitPrice)}</td>
     </tr>`).join('');
