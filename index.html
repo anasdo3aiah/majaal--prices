@@ -608,6 +608,82 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 @media print{body{padding-bottom:0}.summarybar{display:none!important}}
 @media (min-width:1080px){body.doc-hidden .app{grid-template-columns:minmax(0,1fr)}body.doc-hidden .preview{display:none}body.doc-hidden .builder{max-width:860px;margin:0 auto;width:100%}}
 @media print{.undo-bar,.modal{display:none!important}}
+/* ================= لوحة الإدارة ================= */
+#btnAdmin[hidden],#btnLogout[hidden],#btnSettings[hidden]{display:none!important}
+.adm{position:fixed;inset:0;z-index:120;display:none;align-items:flex-start;justify-content:center;padding:16px;
+  background:rgba(11,31,51,.45);overflow:auto;-webkit-overflow-scrolling:touch}
+.adm.is-open{display:flex}
+.adm__card{width:100%;max-width:760px;background:#fff;border-radius:18px;border:1px solid var(--line-2,#e3e0d8);
+  box-shadow:0 18px 50px rgba(11,31,51,.22);padding:16px;margin:auto}
+.adm__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.adm__head h3{margin:0;font-size:17px;font-weight:800;color:var(--ink,#0b1f33)}
+.adm__tabs{display:flex;flex-wrap:wrap;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--line-2,#e3e0d8)}
+.adm__tab{flex:none;min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line-2,#e3e0d8);
+  background:#fff;color:var(--muted,#6b7785);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.adm__tab.is-on{background:var(--ink,#0b1f33);color:#fff;border-color:var(--ink,#0b1f33)}
+.adm__row{display:grid;grid-template-columns:1fr 92px 104px auto;gap:8px;align-items:center;padding:8px 0;
+  border-bottom:1px solid #f0eee8}
+.adm__row--wide{grid-template-columns:1fr 1fr;gap:10px}
+.adm__name{font-size:13.5px;font-weight:700;color:var(--ink,#0b1f33);line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.adm__sub{font-size:11.5px;color:var(--muted,#6b7785);font-weight:600}
+.adm input,.adm select,.adm textarea{width:100%;min-height:40px;padding:6px 10px;border:1px solid var(--line-2,#e3e0d8);
+  border-radius:9px;font-family:inherit;font-size:13.5px;color:var(--ink,#0b1f33);background:#fff}
+.adm textarea{min-height:64px;line-height:1.5;resize:vertical}
+.adm label{display:block;font-size:12px;font-weight:700;color:var(--muted,#6b7785);margin:8px 0 4px}
+.adm__btn{min-height:38px;padding:0 12px;border-radius:9px;border:1px solid var(--line-2,#e3e0d8);background:#fff;
+  font-family:inherit;font-size:12.5px;font-weight:700;color:var(--ink,#0b1f33);cursor:pointer;white-space:nowrap}
+.adm__btn--danger{color:#8a2f2f;border-color:#e2bcbc;background:#fff6f6}
+.adm__btn--primary{background:var(--ink,#0b1f33);color:#fff;border-color:var(--ink,#0b1f33)}
+.adm__foot{display:flex;gap:8px;justify-content:flex-start;margin-top:14px;flex-wrap:wrap}
+.adm__note{font-size:12px;color:var(--muted,#6b7785);line-height:1.6;margin:6px 0 10px}
+.adm__form{border:1px solid var(--line-2,#e3e0d8);border-radius:12px;padding:10px;margin:10px 0;background:#fbfaf7}
+.adm__log{width:100%;border-collapse:collapse;font-size:12.5px}
+.adm__log th,.adm__log td{padding:7px 6px;text-align:right;border-bottom:1px solid #f0eee8;white-space:nowrap}
+.adm__log th{color:var(--muted,#6b7785);font-size:11.5px;font-weight:700}
+.adm__log td.disc{color:#8a2f2f;font-weight:700}
+.adm__empty{padding:16px 4px;color:var(--muted,#6b7785);font-size:13px}
+/* ذيل لوحة العروض */
+.drawer__foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;
+  border-bottom:1px solid var(--line-2,#e3e0d8);background:#fbfaf7}
+.drawer__who{font-size:12.5px;font-weight:700;color:var(--muted,#6b7785);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drawer__acts{display:flex;gap:8px;flex:none}
+
+/* لوحة الإدارة على الموبايل */
+@media (max-width:620px){
+  .adm{padding:8px}
+  .adm__card{padding:12px;border-radius:14px;max-width:100%}
+  .adm__row{grid-template-columns:1fr 1fr;gap:8px}
+  .adm__row > div:first-child{grid-column:1/-1}
+  .adm__row > div:last-child{grid-column:1/-1;justify-content:flex-start;flex-wrap:wrap}
+  .adm__row--wide{grid-template-columns:1fr}
+  .adm__log th,.adm__log td{padding:6px 4px;font-size:11.5px}
+}
+
+/* ================= شاشة الدخول ================= */
+body.gate-open{overflow:hidden}
+.gate{position:fixed;inset:0;z-index:200;background:var(--bg,#f3f1ec);display:flex;align-items:center;
+  justify-content:center;padding:22px;overflow:auto}
+.gate[hidden]{display:none}
+.gate__card{width:100%;max-width:380px;background:#fff;border:1px solid var(--line-2,#e3e0d8);border-radius:20px;
+  padding:26px 22px 22px;box-shadow:0 10px 30px rgba(11,31,51,.08);margin:auto}
+.gate__brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.gate__mark{width:44px;height:44px;border-radius:14px;background:var(--ink,#0b1f33);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-weight:800;font-size:19px;flex:none}
+.gate__brand b{display:block;font-size:16.5px;line-height:1.2}
+.gate__brand span{display:block;font-size:11.5px;letter-spacing:.5px;color:var(--muted,#6b7785)}
+.gate__card h1{font-size:19px;margin:0 0 4px}
+.gate__card p{margin:0 0 16px;color:var(--muted,#6b7785);font-size:13px;line-height:1.6}
+.gate__card label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+.gate__card input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line-2,#e3e0d8);border-radius:12px;
+  font-size:16px;font-family:inherit;background:#fff;color:var(--ink,#0b1f33)}
+.gate__card input:focus{outline:2px solid rgba(11,31,51,.18);border-color:var(--ink,#0b1f33)}
+.gate__btn{width:100%;min-height:50px;margin-top:18px;border:0;border-radius:12px;background:var(--ink,#0b1f33);
+  color:#fff;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.gate__btn:disabled{opacity:.65}
+.gate__err{margin-top:14px;padding:10px 12px;border-radius:10px;background:#fff6f6;border:1px solid #e2bcbc;
+  color:#8a2f2f;font-size:13px;line-height:1.5}
+.gate__foot{margin-top:16px;font-size:11.5px;color:var(--muted,#6b7785);text-align:center}
+
 </style>
 </head>
 <body class="doc-hidden">
@@ -740,6 +816,13 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
   </div>
+  <div class="drawer__foot">
+    <span class="drawer__who" id="whoami">—</span>
+    <span class="drawer__acts">
+      <button class="btn btn--ghost btn--sm" type="button" id="btnAdmin" hidden>الإدارة</button>
+      <button class="btn btn--ghost btn--sm" type="button" id="btnLogout">خروج</button>
+    </span>
+  </div>
   <div class="drawer__body" id="savedList"></div>
 </aside>
 
@@ -817,397 +900,49 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
   </div>
 </div>
 
+<div class="adm" id="admDlg" role="dialog" aria-modal="true" aria-labelledby="admTitle" aria-hidden="true">
+  <div class="adm__card">
+    <div class="adm__head">
+      <h3 id="admTitle">الإدارة</h3>
+      <button class="card__btn" type="button" id="admClose">إغلاق</button>
+    </div>
+    <div class="adm__tabs" role="tablist" aria-label="أقسام الإدارة">
+      <button class="adm__tab is-on" type="button" data-adm="cat">الخدمات</button>
+      <button class="adm__tab" type="button" data-adm="pkg">الباقة</button>
+      <button class="adm__tab" type="button" data-adm="div">الأقسام</button>
+      <button class="adm__tab" type="button" data-adm="set">الإعدادات</button>
+      <button class="adm__tab" type="button" data-adm="users">الحسابات</button>
+      <button class="adm__tab" type="button" data-adm="log">سجل الخصومات</button>
+    </div>
+    <div class="adm__body" id="admBody"></div>
+  </div>
+</div>
+
+<div class="gate" id="gate" hidden>
+  <form class="gate__card" id="gateForm" autocomplete="on">
+    <div class="gate__brand">
+      <div class="gate__mark" aria-hidden="true">م</div>
+      <div><b>مجال</b><span>MAJAAL PRICES</span></div>
+    </div>
+    <h1>تسجيل الدخول</h1>
+    <p>قائمة الأسعار متاحة لفريق مجال فقط.</p>
+    <label for="gateUser">اسم المستخدم</label>
+    <input id="gateUser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="gatePass">كلمة السر</label>
+    <input id="gatePass" type="password" autocomplete="current-password" required>
+    <div class="gate__err" id="gateErr" hidden></div>
+    <button class="gate__btn" id="gateBtn" type="submit">دخول</button>
+    <div class="gate__foot">مجال — عرض سعر</div>
+  </form>
+</div>
+
 <script>
 /* ===== بيانات مجال — مولّدة حرفيًا من ملف الأسعار المرفق ===== */
 const PICKER_GROUPS = ["الخطة والإعداد", "الإدارة", "المحتوى", "التصوير", "الإعلانات"];
 
-const CATALOGUE = [
- {
-  "code": "MP-001",
-  "division": "سوشيال ميديا",
-  "name": "إعداد الخطة التسويقية الشهرية",
-  "unit": "شهري",
-  "price": 3000,
-  "type": "service",
-  "order": 1,
-  "group": "الخطة والإعداد",
-  "note": "تشمل الأهداف والجمهور والمنصات والحملات والعروض وتوزيع الميزانية وجدول المحتوى ومواعيد النشر. خطة شهرية بتتجدد كل شهر — خطة جديدة كل شهر، مش تكرار.",
-  "what": "تحديد أهداف الشهر؛ تحديد الجمهور وشرائحه؛ تحديد المنصات؛ اقتراح الحملات والعروض والرسائل؛ توزيع الميزانية المقترحة؛ وضع جدول المحتوى؛ جدولة النشر؛ مدة الخطة: شهر، وتتجدد كل شهر بخطة جديدة",
-  "limits": "",
-  "priceNote": "3,000 جنيه شهريًا. تقويم المحتوى جزء من الخطة وليس بندًا مستقلًا."
- },
- {
-  "code": "SM-003",
-  "division": "سوشيال ميديا",
-  "name": "إعداد وتهيئة حسابات حزمة Meta",
-  "unit": "مرة واحدة",
-  "price": 500,
-  "type": "service",
-  "order": 2,
-  "group": "الخطة والإعداد",
-  "note": "إعداد Facebook وInstagram معًا بسعر إجمالي واحد.",
-  "what": "تهيئة فيسبوك وإنستجرام معًا؛ ضبط البيانات الأساسية للنشاط؛ صورة الحساب والغلاف والروابط؛ الإعدادات الأساسية المتاحة",
-  "limits": "",
-  "priceNote": "500 جنيه مرة واحدة للحسابين معًا."
- },
- {
-  "code": "SM-004",
-  "division": "سوشيال ميديا",
-  "name": "إعداد وتهيئة حساب منصة أخرى",
-  "unit": "للمنصة / مرة واحدة",
-  "price": 500,
-  "type": "service",
-  "order": 3,
-  "group": "الخطة والإعداد",
-  "note": "500 جنيه لكل منصة إضافية.",
-  "what": "ضبط بيانات الحساب الأساسية؛ تجهيز الحساب للنشر",
-  "limits": "",
-  "priceNote": "500 جنيه لكل منصة إضافية، مرة واحدة."
- },
- {
-  "code": "BR-001",
-  "division": "سوشيال ميديا",
-  "name": "تحديث الهوية البصرية — اللوجو أو ابتكاره",
-  "unit": "مرة واحدة",
-  "price": 1000,
-  "type": "service",
-  "order": 3.5,
-  "group": "الخطة والإعداد",
-  "subgroup": "",
-  "note": "بند مرة واحدة: تحديث اللوجو الحالي أو ابتكار لوجو جديد، والهوية البصرية بتتظبط على اللوجو.",
-  "what": "تحديث اللوجو الحالي؛ أو ابتكار لوجو جديد؛ الهوية البصرية بتتظبط على اللوجو",
-  "limits": "",
-  "priceNote": "1,000 جنيه مرة واحدة."
- },
- {
-  "code": "SM-005",
-  "division": "سوشيال ميديا",
-  "name": "إدارة منصة واحدة",
-  "unit": "شهري",
-  "price": 2500,
-  "type": "service",
-  "order": 4,
-  "group": "الإدارة",
-  "subgroup": "الأساس",
-  "note": "إدارة منصة واحدة غير ميتا بـ 2,500 جنيه شهريًا. ميتا (فيسبوك + إنستجرام) بتتحسب منصة واحدة رغم إنها شبكتين، وسعرها في بند «إدارة ميتا».",
-  "what": "إدارة منصة واحدة غير ميتا؛ جدولة ونشر المحتوى المعتمد؛ متابعة انتظام النشر؛ متابعة الأداء الأساسي؛ ملخص أداء شهري",
-  "limits": "",
-  "priceNote": "2,500 جنيه شهريًا لمنصة واحدة غير ميتا."
- },
- {
-  "code": "SM-001",
-  "division": "سوشيال ميديا",
-  "name": "إدارة Meta (Facebook + Instagram)",
-  "unit": "شهري",
-  "price": 3000,
-  "type": "service",
-  "order": 4.5,
-  "group": "الإدارة",
-  "subgroup": "الأساس",
-  "note": "إدارة الحسابين وجدولة ونشر المحتوى المعتمد. السعر ثابت بغض النظر عن عدد قطع المحتوى. لا تشمل الرد على الرسائل والتعليقات أو خدمة العملاء.",
-  "what": "إدارة فيسبوك وإنستجرام؛ جدولة ونشر المحتوى المعتمد؛ تنظيم خطة النشر؛ متابعة انتظام النشر؛ متابعة الأداء الأساسي؛ ملخص أداء شهري؛ المحتوى المختلف إدارة منفصلة، مش إضافة",
-  "limits": "",
-  "priceNote": "3,000 جنيه شهريًا، ثابتة بغض النظر عن عدد قطع المحتوى. لو المحتوى مختلف، دي إدارة منفصلة بـ 3,000 مش إضافة بـ 1,500."
- },
- {
-  "code": "SM-002",
-  "division": "سوشيال ميديا",
-  "name": "إدارة منصة إضافية بنفس المحتوى",
-  "unit": "للمنصة / شهري",
-  "price": 1000,
-  "type": "service",
-  "order": 5,
-  "group": "الإدارة",
-  "subgroup": "إضافة بنفس المحتوى",
-  "note": "نشر نفس المحتوى المعتمد على منصة إضافية خارج حزمة Meta.",
-  "what": "نشر نفس المحتوى المعتمد على منصة إضافية؛ متابعة انتظام النشر",
-  "limits": "",
-  "priceNote": "1,000 جنيه شهريًا لكل منصة إضافية."
- },
- {
-  "code": "SM-006",
-  "division": "سوشيال ميديا",
-  "name": "إضافة ميتا بنفس المحتوى",
-  "unit": "شهري",
-  "price": 1500,
-  "type": "service",
-  "order": 5.5,
-  "group": "الإدارة",
-  "subgroup": "إضافة بنفس المحتوى",
-  "note": "إضافة إدارة ميتا (فيسبوك + إنستجرام) لعرض فيه منصة تانية بالفعل، بـ 1,500 جنيه شهريًا، لأن الشبكتين بيتحسبوا منصة واحدة.",
-  "what": "إضافة إدارة فيسبوك وإنستجرام؛ جدولة ونشر المحتوى المعتمد؛ متابعة انتظام النشر؛ ملخص أداء شهري؛ المحتوى المختلف إدارة منفصلة، مش إضافة",
-  "limits": "",
-  "priceNote": "1,500 جنيه شهريًا — لأن فيسبوك وإنستجرام بيتحسبوا منصة واحدة. لو المحتوى مختلف، دي إدارة منفصلة بـ 3,000 مش إضافة بـ 1,500."
- },
- {
-  "code": "SM-007",
-  "division": "سوشيال ميديا",
-  "name": "إدارة منصة بمحتوى مختلف",
-  "unit": "شهري",
-  "price": 2500,
-  "type": "service",
-  "order": 5.6,
-  "group": "الإدارة",
-  "subgroup": "إدارة بمحتوى مختلف",
-  "note": "تعاقد إدارة كامل لمنصة تانية بمحتوى وخطة مستقلة، بـ 2,500 جنيه شهريًا — مش سعر الإضافة بـ 1,000.",
-  "what": "إدارة منصة بمحتوى وخطة مستقلة؛ إعداد خطة محتوى للمنصة؛ جدولة ونشر المحتوى المعتمد؛ متابعة انتظام النشر؛ متابعة الأداء الأساسي؛ ملخص أداء شهري",
-  "limits": "",
-  "priceNote": "2,500 جنيه شهريًا — إدارة كاملة بمحتوى مختلف، مش إضافة."
- },
- {
-  "code": "SM-008",
-  "division": "سوشيال ميديا",
-  "name": "إدارة ميتا بمحتوى مختلف",
-  "unit": "شهري",
-  "price": 3000,
-  "type": "service",
-  "order": 5.7,
-  "group": "الإدارة",
-  "subgroup": "إدارة بمحتوى مختلف",
-  "note": "تعاقد إدارة كامل لميتا (فيسبوك + إنستجرام) بمحتوى وخطة مستقلة، بـ 3,000 جنيه شهريًا. بيتستخدم لما ميتا تكون مش متدارة أصلًا في العرض.",
-  "what": "إدارة فيسبوك وإنستجرام بمحتوى وخطة مستقلة؛ إعداد خطة محتوى للشبكتين؛ جدولة ونشر المحتوى المعتمد؛ متابعة انتظام النشر؛ ملخص أداء شهري",
-  "limits": "",
-  "priceNote": "3,000 جنيه شهريًا — إدارة كاملة بمحتوى مختلف، مش إضافة."
- },
- {
-  "code": "SM-009",
-  "division": "سوشيال ميديا",
-  "name": "الرد على الرسائل ومتابعة الصفحة",
-  "unit": "شهري",
-  "price": 2500,
-  "type": "service",
-  "order": 5.8,
-  "group": "الإدارة",
-  "subgroup": "متابعة الصفحة",
-  "note": "رد على الرسائل والكومنتات، متابعة يومية للصفحة، تحويل الاستفسارات لفرص بيع، وتقرير بالرسائل المهمة.",
-  "what": "الرد على الرسائل والكومنتات؛ متابعة الصفحة يوميًا؛ تحويل الاستفسارات لفرص بيع؛ تقرير بالرسائل المهمة",
-  "limits": "",
-  "priceNote": "2,500 جنيه شهريًا. بند مستقل، مش مربوط بأي بند تاني."
- },
- {
-  "code": "CP-001",
-  "division": "سوشيال ميديا",
-  "name": "Static Post كامل",
-  "unit": "للقطعة",
-  "price": 500,
-  "type": "service",
-  "order": 6,
-  "group": "المحتوى",
-  "note": "فكرة وكتابة وتصميم وكابشن وهاشتاجات وتسليم جاهز للنشر.",
-  "what": "الفكرة؛ كتابة النص والكابشن؛ التصميم؛ الهاشتاجات؛ تسليم القطعة جاهزة للنشر",
-  "limits": "",
-  "priceNote": "500 جنيه للقطعة."
- },
- {
-  "code": "CP-002",
-  "division": "سوشيال ميديا",
-  "name": "Carousel Post",
-  "unit": "للمنشور (حتى 5 شرائح)",
-  "price": 750,
-  "type": "service",
-  "order": 7,
-  "group": "المحتوى",
-  "note": "فكرة وكتابة وتوزيع الشرائح وتصميم وكابشن وهاشتاجات. سعر الشرائح الإضافية غير محدد بعد.",
-  "what": "فكرة المنشور؛ كتابة المحتوى؛ تقسيم المحتوى على الشرائح؛ تصميم حتى 5 شرائح؛ كابشن وهاشتاجات؛ تسليم جاهز للنشر",
-  "limits": "",
-  "priceNote": "750 جنيه للمنشور حتى 5 شرائح. تكلفة الشرائح الإضافية لم تُحدد."
- },
- {
-  "code": "CP-007",
-  "division": "سوشيال ميديا",
-  "name": "4 ستوريز",
-  "unit": "لكل 4 ستوريز",
-  "price": 1000,
-  "type": "service",
-  "order": 8,
-  "group": "المحتوى",
-  "note": "4 ستوريز لكل بلوك، بتتوزع على أسابيع الشهر. بلوكين = 8 ستوريز.",
-  "what": "الفكرة وكتابة النص والتصميم؛ تسليم كل قصة جاهزة للنشر؛ توزيع الستوريز على أسابيع الشهر حسب خطة النشر؛ كل بلوك 4 ستوريز",
-  "limits": "",
-  "priceNote": "1,000 جنيه لكل 4 ستوريز. بلوكين = 8 ستوريز = 2,000 جنيه."
- },
- {
-  "code": "CP-003",
-  "division": "سوشيال ميديا",
-  "name": "Reel Editing – مونتاج فقط",
-  "unit": "للريل",
-  "price": 500,
-  "type": "service",
-  "order": 9,
-  "group": "المحتوى",
-  "note": "من خامات يوفرها العميل. يشمل إعداد الهوك والمونتاج وضبط الإيقاع والمقاس/الإخراج المناسب للمنصة وتسليم نسخة جاهزة للنشر. مدة الريل 30–60 ثانية، وبحد أقصى تعديلين.",
-  "what": "استلام خامات العميل؛ اختيار وترتيب اللقطات؛ بناء وضبط الهوك؛ المونتاج والقص؛ ضبط الإيقاع؛ نصوص وموسيقى ومؤثرات أساسية؛ إخراج مناسب للمنصة وتسليم جاهز للنشر؛ مدة الريل 30–60 ثانية، وبحد أقصى تعديلين",
-  "limits": "",
-  "priceNote": "500 جنيه للريل. المدة 30–60 ثانية. بحد أقصى تعديلين."
- },
- {
-  "code": "PH-001",
-  "division": "سوشيال ميديا",
-  "name": "يوم تصوير بالموبايل شامل إنتاج الريلز",
-  "unit": "لليوم – 6 ريلز و10 صور",
-  "price": 6000,
-  "type": "service",
-  "order": 10,
-  "group": "التصوير",
-  "note": "يشمل يوم التصوير بالموبايل، ومونتاج وإخراج حتى 6 ريلز مكتملة، و10 صور نهائية جاهزة للنشر. مدة كل ريل 30–60 ثانية، وبحد أقصى تعديلين لكل ريل.",
-  "what": "يوم تصوير بالموبايل؛ مونتاج وإخراج حتى 6 ريلز مكتملة؛ 10 صور نهائية معالجة جاهزة للنشر؛ مدة كل ريل 30–60 ثانية، وبحد أقصى تعديلين",
-  "limits": "",
-  "priceNote": "6,000 جنيه لليوم، شامل تصوير ومونتاج حتى 6 ريلز و10 صور نهائية. كل ريل 30–60 ثانية وبحد أقصى تعديلين."
- },
- {
-  "code": "PH-002",
-  "division": "سوشيال ميديا",
-  "name": "يوم تصوير بكاميرا احترافية شامل إنتاج الريلز",
-  "unit": "لليوم – 6 ريلز و10 صور",
-  "price": 12000,
-  "type": "service",
-  "order": 11,
-  "group": "التصوير",
-  "note": "يشمل يوم التصوير بكاميرا احترافية، ومونتاج وإخراج حتى 6 ريلز مكتملة، و10 صور نهائية جاهزة للنشر. مدة كل ريل 30–60 ثانية، وبحد أقصى تعديلين لكل ريل.",
-  "what": "يوم تصوير بكاميرا احترافية؛ مونتاج وإخراج حتى 6 ريلز مكتملة؛ 10 صور نهائية معالجة جاهزة للنشر؛ مدة كل ريل 30–60 ثانية، وبحد أقصى تعديلين",
-  "limits": "",
-  "priceNote": "12,000 جنيه لليوم، شامل تصوير ومونتاج حتى 6 ريلز و10 صور نهائية. كل ريل 30–60 ثانية وبحد أقصى تعديلين."
- },
- {
-  "code": "PH-004",
-  "division": "سوشيال ميديا",
-  "name": "إضافة ريل",
-  "unit": "للريل",
-  "price": 500,
-  "type": "service",
-  "order": 11.5,
-  "group": "التصوير",
-  "note": "ريل زيادة على الـ6 المشمولين في يوم التصوير. مونتاج بس — التصوير اتعمل أصلًا في اليوم.",
-  "what": "استلام خامات العميل؛ اختيار أفضل اللقطات؛ مونتاج وتوقيت وموسيقى؛ تعديلات بسيطة؛ تسليم ريل جاهز للنشر",
-  "limits": "",
-  "priceNote": "500 جنيه للريل الإضافي. يوم التصوير شامل 6 ريل، وأي ريل بعده بـ500."
- },
- {
-  "code": "PH-003",
-  "division": "سوشيال ميديا",
-  "name": "Product Photography",
-  "unit": "للصورة النهائية الجاهزة",
-  "price": 100,
-  "type": "service",
-  "order": 12,
-  "group": "التصوير",
-  "note": "100 جنيه للصورة النهائية الجاهزة للنشر. رسوم يوم التصوير 6,000 أو 12,000 تُحسب عند الحاجة بصورة منفصلة وفق نوع التصوير.",
-  "what": "تصوير المنتج؛ اختيار أفضل لقطة؛ معالجة الإضاءة والألوان؛ تعديل وتنظيف بسيط؛ تسليم صورة نهائية جاهزة للنشر",
-  "limits": "",
-  "priceNote": "100 جنيه للصورة النهائية الجاهزة، ورسوم يوم التصوير منفصلة عند الحاجة."
- },
- {
-  "code": "MB-001",
-  "division": "سوشيال ميديا",
-  "name": "Media Buying – إدارة حملة إعلانية",
-  "unit": "للحملة (حتى 10 أيام)",
-  "price": 3500,
-  "type": "media",
-  "order": 13,
-  "group": "الإعلانات",
-  "note": "3,500 جنيه للحملة إذا كانت الميزانية الإعلانية الإجمالية حتى 20,000 جنيه. إذا تجاوزت الميزانية 20,000 جنيه، أتعاب الإدارة 20% من إجمالي الميزانية. المصروف الإعلاني منفصل. تقرير الحملة مربوط بالحملة دي لوحدها، مش بالحساب كله: الوصول والتكلفة لكل نتيجة؛ اللي حصل في الصفحة بسبب الحملة؛ الجمهور اللي استجاب أكتر؛ أفضل إعلان وأضعف إعلان وليه؛ القرار وتوصية الجولة الجاية.",
-  "what": "إعداد الحملة داخل المنصة؛ تحديد وضبط الجمهور والاستهداف (أو تنفيذ الاستهداف الوارد في الخطة التسويقية)؛ توزيع الميزانية؛ جدولة وتشغيل الإعلانات؛ متابعة وتحسين؛ تقرير في نهاية الحملة؛ تقرير الحملة خاص بالحملة لوحدها، مش بالحساب كله؛ تقرير الحملة: الوصول والتكلفة لكل نتيجة؛ تقرير الحملة: ما حدث في الصفحة بسبب الحملة؛ تقرير الحملة: الجمهور الأكثر استجابة؛ تقرير الحملة: أفضل إعلان وأضعف إعلان وسببهما؛ تقرير الحملة: القرار وتوصية الجولة التالية",
-  "limits": "",
-  "priceNote": "3,500 جنيه للحملة حتى 10 أيام إذا كانت الميزانية الإجمالية على المنصة/المنصات حتى 20,000 جنيه. إذا تجاوزت 20,000 جنيه، أتعاب الإدارة 20% من إجمالي الميزانية. المصروف الإعلاني منفصل. مدة 14 يومًا تحتاج اتفاقًا منفصلًا."
- },
- {
-  "code": "SM-010",
-  "division": "سوشيال ميديا",
-  "name": "إدارة إعلانات شهرية",
-  "unit": "شهري",
-  "price": 8000,
-  "type": "service",
-  "order": 13.5,
-  "group": "الإعلانات",
-  "single": true,
-  "note": "إدارة الحملات على مدار الشهر: متابعة يومية وتحسين مستمر وتقرير الحملة الشهري ببنوده الخمسة. بند إضافي ينفع مع بند الحملة (10 أيام).",
-  "what": "إدارة الحملات على مدار الشهر؛ متابعة يومية للنتائج؛ تحسين مستمر للاستهداف والإعلانات؛ تقرير أسبوعي؛ تقرير الحملة الشهري: الوصول والتكلفة لكل نتيجة؛ تقرير الحملة الشهري: ما حدث في الصفحة بسبب الحملة؛ تقرير الحملة الشهري: الجمهور الأكثر استجابة؛ تقرير الحملة الشهري: أفضل إعلان وأضعف إعلان وسببهما؛ تقرير الحملة الشهري: القرار وتوصية الجولة التالية",
-  "limits": "",
-  "priceNote": "8,000 جنيه شهريًا لإدارة الإعلانات على مدار الشهر، جنب بند الحملة (10 أيام) بـ3,500."
- },
- {
-  "code": "AD-001",
-  "division": "سوشيال ميديا",
-  "name": "المصروف الإعلاني (Ad Spend)",
-  "unit": "حسب المصروف والمدة",
-  "price": null,
-  "type": "adspend",
-  "order": 14,
-  "group": "الإعلانات",
-  "note": "مش أتعاب وكالة. المستويات الإرشادية اليومية: حد أدنى 150 جنيه، متوسط 300 جنيه، جيد 600 جنيه فأكثر. تضاف زيادة 20% على المصروف الصافي (14% ضريبة + 6% مصاريف إدارية).",
-  "what": "مبلغ يحدده العميل حسب مستوى الإنفاق والمدة والمنصات؛ المستويات الإرشادية اليومية: حد أدنى 150 · متوسط 300 · جيد 600 فأكثر؛ تُضاف زيادة 20% على المصروف الصافي (14% ضريبة + 6% مصاريف إدارية)",
-  "limits": "",
-  "priceNote": "يُحسب على أساس المصروف الصافي × 1.20، ويُعرض منفصلًا عن أتعاب إدارة الحملة."
- }
-];
+const CATALOGUE = [];;
 
-const PACKAGE = {
- "code": "PKG-FULL-SOCIAL",
- "division": "سوشيال ميديا",
- "name": "باقة FULL SOCIAL MEDIA",
- "unit": "شهري",
- "includes": "تشمل الباقة: إدارة Meta + الخطة التسويقية وتقويم المحتوى + تحديث الهوية البصرية (اللوجو أو ابتكاره) + 8 ريلز مونتاج من خامات العميل + 8 Static Posts + 4 Carousel + حملتين إعلانيتين (حتى 10 أيام لكل حملة) مع تقارير أسبوعية + تقرير شهري شامل على مستوى الحساب.",
- "excludes": "لا تشمل: المصروف الإعلاني وزيادة 20%، التصوير، إعداد الحسابات لأول مرة، الحملات الإضافية، أو أي محتوى يتجاوز الكميات المحددة.",
- "items": [
-  {
-   "code": "SM-001",
-   "name": "إدارة Meta (Facebook + Instagram)",
-   "qty": 1,
-   "unitPrice": 3000,
-   "note": "إدارة شهرية ثابتة."
-  },
-  {
-   "code": "MP-001",
-   "name": "الخطة التسويقية الشهرية (تشمل تقويم المحتوى)",
-   "qty": 1,
-   "unitPrice": 3000,
-   "note": "تشمل تحديد توقيتات وأنواع المحتوى ومواعيد النشر."
-  },
-  {
-   "code": "BR-001",
-   "name": "تحديث الهوية البصرية — اللوجو أو ابتكاره",
-   "qty": 1,
-   "unitPrice": 1000,
-   "note": "مرة واحدة مع بداية التعاقد."
-  },
-  {
-   "code": "CP-003",
-   "name": "Reel Editing – مونتاج من خامات العميل",
-   "qty": 8,
-   "unitPrice": 500,
-   "note": "8 ريلز، مدة 30–60 ثانية، بحد أقصى تعديلين لكل ريل."
-  },
-  {
-   "code": "CP-001",
-   "name": "Static Post كامل",
-   "qty": 8,
-   "unitPrice": 500,
-   "note": "8 قطع جاهزة للنشر."
-  },
-  {
-   "code": "CP-002",
-   "name": "Carousel Post",
-   "qty": 4,
-   "unitPrice": 750,
-   "note": "4 منشورات، حتى 5 شرائح لكل منشور."
-  },
-  {
-   "code": "MB-001",
-   "name": "إدارة حملتين إعلانيتين",
-   "qty": 2,
-   "unitPrice": 3500,
-   "note": "حملتان شهريًا، كل حملة حتى 10 أيام. سعر الحملة المرجعي 3,500 جنيه من الكتالوج؛ المصروف الإعلاني منفصل. أي ميزانية تتجاوز 20,000 جنيه تخضع لقاعدة التسعير الموضحة في الكتالوج.\nتقرير الحملة مربوط بالحملة دي لوحدها، مش بالحساب كله:\n• الوصول والتكلفة لكل نتيجة\n• اللي حصل في الصفحة بسبب الحملة: نمو المتابعين، التفاعل، الرسائل والاستفسارات\n• الجمهور اللي استجاب أكتر\n• أفضل إعلان وأضعف إعلان، وليه\n• القرار: تكمل، توقف، أو تعدل، وتوصية الجولة الجاية"
-  },
-  {
-   "code": "RPT-001",
-   "name": "تقرير شهري شامل",
-   "qty": 1,
-   "unitPrice": 0,
-   "included": true,
-   "note": "على مستوى الحساب:\n• نمو الحساب: عدد المتابعين والوصول على مدار الشهر\n• التفاعل: الإعجابات والكومنتات والمشاركات ونسبة التفاعل\n• أفضل 3 قطع محتوى أداءً، وسبب نجاحها\n• ملخص أداء الإعلانات خلال الشهر\n• توصيات الشهر الجاي"
-  }
- ]
-};
+const PACKAGE = { code: 'PKG-FULL-SOCIAL', division: '', name: '', unit: '', includes: '', excludes: '', items: [] };;
 
 
 /* ============================================================================
@@ -1247,10 +982,13 @@ const STORE = { draft: 'majaal-prices:draft:v2', saved: 'majaal-prices:saved:v2'
 /* إعدادات بتتظبط مرة واحدة: مدة صلاحية العرض */
 const SETTINGS_STORE = 'majaal-prices:settings:v2';   // v1 كان فيها validDays:14 القديم — مش بنقراه
 const DEFAULT_SETTINGS = { validDays: VALID_DAYS };
-/* سقف الخصم ثابت في الكود، مش إعداد. */
-const DISC_MAX_PCT = 15;
-const discMaxPct = () => DISC_MAX_PCT;
-const discMaxRate = () => DISC_MAX_PCT / 100;
+/* سقف الخصم بييجي من السيرفر كمبلغ محسوب — مفيش نسبة مكتوبة في الكود. */
+let ROLE = 'sales';
+let ME = '';
+let SERVER = { catalogue: null, divisions: null, settings: null, users: [] };
+let CAP = { base: 0, amount: 0 };
+const discMaxRate = () => (CAP.base > 0 ? CAP.amount / CAP.base : 0);
+const discMaxPct = () => (CAP.base > 0 ? (CAP.amount / CAP.base) * 100 : 0);
 let settings = Object.assign({}, DEFAULT_SETTINGS);
 (function loadSettings() {
   try {
@@ -1462,7 +1200,7 @@ function totals() {
     if (m.kind === 'adspend') { adTotal += m.total; adNet += m.net; adUplift += m.uplift; }
     else services += m.total;
   }
-  // الخصم بيتشال من الإجمالي قبل الضريبة، ومحدود بـ15% من وعاء الأتعاب.
+  // الخصم بيتشال من الإجمالي قبل الضريبة، ومحدود بسقف الخصم المعتمد من الإدارة.
   const dm = discountMath();
   const discount = dm.amount;
   const subtotal = services + adTotal;
@@ -1885,7 +1623,8 @@ function syncDiscountField(t) {
   });
   if (unit) unit.textContent = mode === 'percent' ? '%' : 'ج.م';
   if (input) {
-    input.max = mode === 'percent' ? String(discMaxPct()) : String(Math.round(t.discountCap));
+    if (mode === 'percent') input.removeAttribute('max');
+    else input.max = String(Math.round(t.discountCap));
     input.step = mode === 'percent' ? '1' : '100';
     input.disabled = t.discountBase <= 0 || discMaxPct() <= 0;
     if (document.activeElement !== input) {
@@ -1895,9 +1634,9 @@ function syncDiscountField(t) {
   }
   if (hint && !hint.dataset.warn) {
     hint.classList.remove('is-warn');
-    if (discMaxPct() <= 0) { hint.textContent = 'الخصم متوقف: أقصى خصم في الإعدادات 0%.'; return; }
+    if (discMaxPct() <= 0) { hint.textContent = 'الخصم متوقف دلوقتي — راجع إعدادات الخصم.'; return; }
     hint.textContent = t.discountBase > 0
-      ? `الخصم على الأتعاب بس: ${fmtNum(t.discountBase)} ج.م (التصوير ومصروف الإعلان مش داخلين في الخصم؛ مونتاج الريل الإضافي داخل). أقصى خصم ${DISC_MAX_PCT}% = ${fmtNum(t.discountCap)} ج.م.`
+      ? `الخصم على الأتعاب بس: ${fmtNum(t.discountBase)} ج.م (التصوير ومصروف الإعلان مش داخلين في الخصم؛ مونتاج الريل الإضافي داخل). أقصى خصم ${fmtNum(t.discountCap)} ج.م.`
       : 'ضيف بنود أتعاب الأول — التصوير ومصروف الإعلان مش داخلين في الخصم؛ مونتاج الريل الإضافي داخل.';
   }
 }
@@ -2729,6 +2468,7 @@ function closeDocStep(goPreview) {
    الإعدادات: سقف الخصم ومدة الصلاحية
    ============================================================================ */
 function openSettings() {
+  if (ROLE !== 'admin') { toast('الإعدادات للأدمن بس'); return; }
   $('#fValidDays').value = String(settings.validDays);
   const dlg = $('#setDlg');
   dlg.classList.add('is-open');
@@ -2744,6 +2484,7 @@ function closeSettings(save) {
   const days = Math.min(365, Math.max(1, daysRaw));
   settings.validDays = days;
   saveSettings();
+  saveSettingsToServer({ validDays: days });
   const dh = $('#discHint');
   if (dh) { delete dh.dataset.warn; dh.classList.remove('is-warn'); }
   state.validUntil = addBusinessDays(state.date, days);
@@ -2829,7 +2570,7 @@ function saveSnapshot() {
 
 $('#btnSave').addEventListener('click', () => {
   if (!state.lines.length) { toast('ضيف بند واحد على الأقل قبل الحفظ'); return; }
-  if (saveSnapshot()) toast('اتحفظ العرض');
+  if (saveSnapshot()) { toast('اتحفظ العرض'); logQuote(); }
 });
 
 /* ============================================================================
@@ -2999,7 +2740,12 @@ function applyBrandLogo() {
   mark.innerHTML = `<img class="brand__img" src="${esc(BRAND.logo)}" alt="${esc(BRAND.name)}">`;
 }
 
-function boot() {
+async function boot() {
+  try {
+    await bootSession();
+  } catch (e) {
+    return;   // مفيش جلسة: bootSession حوّلت لصفحة الدخول
+  }
   applyBrandLogo();
   init();
 }
@@ -3033,6 +2779,741 @@ function init() {
   }
   if (document.fonts) document.fonts.ready.then(() => fitSheet());
 }
+/* ============================================================================
+   بوابة الدخول والبيانات على Supabase
+   الصفحة نفسها عامة، والأسعار مش موجودة فيها: بتيجي من الداتابيز بعد الدخول.
+   ============================================================================ */
+const SB_URL = 'https://aildfsdxbsyopoyanzwt.supabase.co';
+const SB_KEY = 'sb_publishable_ZieAtSTxVefSDSuT0J4Zag_qFsem5t3';
+const SB_MAIL = '@majaal.app';
+const SESS_KEY = 'majaal-prices:sess:v2';
+
+let SB_SESSION = null;
+
+function sbLoadSession() {
+  try { SB_SESSION = JSON.parse(localStorage.getItem(SESS_KEY) || 'null'); } catch (e) { SB_SESSION = null; }
+  return SB_SESSION;
+}
+function sbSaveSession(s) {
+  SB_SESSION = s;
+  try {
+    if (s) localStorage.setItem(SESS_KEY, JSON.stringify(s));
+    else localStorage.removeItem(SESS_KEY);
+  } catch (e) { /* التخزين مش متاح */ }
+}
+
+async function sbAuthFetch(path, body, token) {
+  const headers = { apikey: SB_KEY, 'content-type': 'application/json' };
+  if (token) headers.Authorization = 'Bearer ' + token;
+  const res = await fetch(SB_URL + '/auth/v1/' + path, { method: 'POST', headers, body: JSON.stringify(body || {}) });
+  let data = {};
+  try { data = await res.json(); } catch (e) { data = {}; }
+  if (!res.ok) {
+    const err = new Error(data.error_description || data.msg || data.error_code || data.error || 'auth_error');
+    err.status = res.status;
+    err.data = data;
+    throw err;
+  }
+  return data;
+}
+
+async function sbSignIn(username, password) {
+  const raw = String(username || '').trim().toLowerCase();
+  const email = raw.indexOf('@') > 0 ? raw : raw + SB_MAIL;
+  const data = await sbAuthFetch('token?grant_type=password', { email, password });
+  sbSaveSession({
+    access_token: data.access_token,
+    refresh_token: data.refresh_token,
+    expires_at: Date.now() + ((data.expires_in || 3600) * 1000),
+    user_id: data.user && data.user.id,
+    email
+  });
+  return data;
+}
+
+async function sbEnsureToken() {
+  if (!SB_SESSION || !SB_SESSION.refresh_token) throw Object.assign(new Error('no_session'), { status: 401 });
+  if (SB_SESSION.expires_at - 60000 > Date.now()) return SB_SESSION.access_token;
+  const data = await sbAuthFetch('token?grant_type=refresh_token', { refresh_token: SB_SESSION.refresh_token });
+  sbSaveSession(Object.assign({}, SB_SESSION, {
+    access_token: data.access_token,
+    refresh_token: data.refresh_token,
+    expires_at: Date.now() + ((data.expires_in || 3600) * 1000),
+    user_id: (data.user && data.user.id) || SB_SESSION.user_id
+  }));
+  return SB_SESSION.access_token;
+}
+
+async function sbRest(method, path, body, prefer) {
+  const token = await sbEnsureToken();
+  const headers = { apikey: SB_KEY, Authorization: 'Bearer ' + token, 'content-type': 'application/json' };
+  if (prefer) headers.Prefer = prefer;
+  const res = await fetch(SB_URL + '/rest/v1/' + path, {
+    method, headers, body: body === undefined ? undefined : JSON.stringify(body)
+  });
+  if (res.status === 401) { sbSaveSession(null); location.reload(); throw Object.assign(new Error('unauth'), { status: 401 }); }
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+  if (!res.ok) {
+    const err = new Error((data && (data.message || data.hint || data.error)) || ('http_' + res.status));
+    err.status = res.status;
+    err.data = data;
+    throw err;
+  }
+  return data;
+}
+
+/* ------------------------------ شاشة الدخول ------------------------------ */
+function gateEl() { return document.getElementById('gate'); }
+
+function showGate(msg) {
+  const g = gateEl();
+  if (!g) return;
+  g.hidden = false;
+  document.body.classList.add('gate-open');
+  const err = document.getElementById('gateErr');
+  if (err) { err.textContent = msg || ''; err.hidden = !msg; }
+  const u = document.getElementById('gateUser');
+  if (u && !u.value && document.activeElement === document.body) u.focus();
+}
+
+function hideGate() {
+  const g = gateEl();
+  if (g) g.hidden = true;
+  document.body.classList.remove('gate-open');
+}
+
+function gateBusy(on) {
+  const b = document.getElementById('gateBtn');
+  if (!b) return;
+  b.disabled = !!on;
+  b.textContent = on ? 'بيدخل…' : 'دخول';
+}
+
+function bindGate() {
+  const form = document.getElementById('gateForm');
+  if (!form) return;
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const u = (document.getElementById('gateUser').value || '').trim();
+    const p = document.getElementById('gatePass').value || '';
+    if (!u || !p) { showGate('اكتب اسم المستخدم وكلمة السر.'); return; }
+    gateBusy(true);
+    try {
+      await sbSignIn(u, p);
+      location.reload();
+    } catch (err) {
+      gateBusy(false);
+      const bad = err.status === 400 || err.status === 401;
+      showGate(bad ? 'اسم المستخدم أو كلمة السر مش مظبوطين.' : 'مش قادر أدخّلك دلوقتي — جرّب تاني.');
+    }
+  });
+}
+bindGate();
+
+/* ------------------------------ الـ API الداخلي ------------------------------ */
+const SB_FIELDS = 'code,division,name,unit,price,type,ord,grp,subgroup,note,what,limits,price_note,single';
+
+function sbItemToApp(r) {
+  return {
+    code: r.code, division: r.division, name: r.name, unit: r.unit || '',
+    price: Number(r.price) || 0, type: r.type || 'service', order: Number(r.ord) || 999,
+    group: r.grp || '', subgroup: r.subgroup || '', note: r.note || '',
+    what: r.what || '', limits: r.limits || '', priceNote: r.price_note || '',
+    single: !!r.single
+  };
+}
+
+function sbItemToRow(it) {
+  return {
+    code: it.code, division: it.division, name: it.name, unit: it.unit || '',
+    price: Number(it.price) || 0, type: it.type || 'service', ord: Number(it.order) || 999,
+    grp: it.group || '', subgroup: it.subgroup || '', note: it.note || '',
+    what: it.what || '', limits: it.limits || '', price_note: it.priceNote || '',
+    single: !!it.single
+  };
+}
+
+async function api(method, path, body) {
+  if (path === '/api/state' && method === 'GET') {
+    const [items, pkg, cfg, divs, profs] = await Promise.all([
+      sbRest('GET', 'mj_catalogue?select=' + SB_FIELDS + '&order=ord.asc'),
+      sbRest('GET', 'mj_package?select=code,division,name,unit,includes,excludes,items&id=eq.1'),
+      sbRest('GET', 'mj_settings?select=valid_days,discount_cap_pct&id=eq.1'),
+      sbRest('GET', 'mj_divisions?select=name,ord&order=ord.asc'),
+      sbRest('GET', 'mj_profiles?select=username,display_name,role')
+    ]);
+    const p = (pkg && pkg[0]) || {};
+    const s = (cfg && cfg[0]) || {};
+    const out = {
+      catalogue: {
+        items: (items || []).map(sbItemToApp),
+        package: {
+          code: p.code || 'PKG-FULL-SOCIAL', division: p.division || '', name: p.name || '',
+          unit: p.unit || '', includes: p.includes || '', excludes: p.excludes || '',
+          items: p.items || []
+        }
+      },
+      divisions: (divs || []).map(d => d.name),
+      settings: { validDays: Number(s.valid_days) || 5 },
+      role: ROLE
+    };
+    if (ROLE === 'admin') {
+      out.settings.discountCapPct = Number(s.discount_cap_pct) || 0;
+      out.users = (profs || []).map(x => ({ u: x.username, role: x.role, name: x.display_name || '' }));
+    }
+    return out;
+  }
+
+  if (path === '/api/cap' && method === 'POST') {
+    const base = Math.max(0, Number((body && body.base) || 0));
+    const cap = await sbRest('POST', 'rpc/mj_cap', { base });
+    return { cap: Number(cap) || 0 };
+  }
+
+  if (path === '/api/catalogue' && method === 'PUT') {
+    const items = (body.items || []).map(sbItemToRow);
+    const keep = items.map(i => i.code);
+    await sbRest('POST', 'mj_catalogue?on_conflict=code', items, 'resolution=merge-duplicates,return=minimal');
+    const all = await sbRest('GET', 'mj_catalogue?select=code');
+    const drop = (all || []).map(r => r.code).filter(c => keep.indexOf(c) < 0);
+    if (drop.length) await sbRest('DELETE', 'mj_catalogue?code=in.(' + drop.map(encodeURIComponent).join(',') + ')');
+    if (body.package) {
+      const p = body.package;
+      await sbRest('POST', 'mj_package?on_conflict=id', {
+        id: 1, code: p.code, division: p.division, name: p.name, unit: p.unit || '',
+        includes: p.includes || '', excludes: p.excludes || '', items: p.items || []
+      }, 'resolution=merge-duplicates,return=minimal');
+    }
+    if (Array.isArray(body.divisions)) {
+      const cur = await sbRest('GET', 'mj_divisions?select=name');
+      const keepD = body.divisions.map(String);
+      const dropD = (cur || []).map(r => r.name).filter(n => keepD.indexOf(n) < 0);
+      if (dropD.length) await sbRest('DELETE', 'mj_divisions?name=in.(' + dropD.map(encodeURIComponent).join(',') + ')');
+      const rows = keepD.map((n, i) => ({ name: n, ord: (i + 1) * 10 }));
+      await sbRest('POST', 'mj_divisions?on_conflict=name', rows, 'resolution=merge-duplicates,return=minimal');
+    }
+    return { ok: true, items: items.length };
+  }
+
+  if (path === '/api/settings' && method === 'PUT') {
+    const patch = {};
+    if (body.validDays != null) patch.valid_days = Math.min(365, Math.max(1, Math.floor(Number(body.validDays) || 5)));
+    if (body.discountCapPct != null) patch.discount_cap_pct = Math.min(100, Math.max(0, Number(body.discountCapPct) || 0));
+    await sbRest('PATCH', 'mj_settings?id=eq.1', patch, 'return=minimal');
+    return { ok: true, settings: { validDays: patch.valid_days, discountCapPct: patch.discount_cap_pct } };
+  }
+
+  if (path === '/api/quote' && method === 'POST') {
+    await sbRest('POST', 'mj_quotes?on_conflict=user_id,quote_no', {
+      username: ME || '',
+      quote_no: String(body.no || ''),
+      client: String(body.client || ''),
+      company: String(body.company || ''),
+      total: Number(body.total) || 0,
+      discount: Number(body.discount) || 0,
+      discount_pct: Number(body.discountPct) || 0,
+      discount_base: Number(body.discountBase) || 0
+    }, 'resolution=merge-duplicates,return=minimal');
+    return { ok: true };
+  }
+
+  if (path === '/api/quotes' && method === 'GET') {
+    const rows = await sbRest('GET', 'mj_quotes?select=created_at,username,quote_no,client,company,total,discount,discount_pct&order=created_at.desc&limit=200');
+    return {
+      quotes: (rows || []).map(r => ({
+        at: Date.parse(r.created_at), by: r.username, no: r.quote_no, client: r.client,
+        company: r.company, total: Number(r.total), discount: Number(r.discount), discountPct: Number(r.discount_pct)
+      }))
+    };
+  }
+
+  if (path === '/api/users' && method === 'GET') {
+    const rows = await sbRest('GET', 'mj_profiles?select=username,display_name,role&order=username.asc');
+    return { users: (rows || []).map(x => ({ u: x.username, role: x.role, name: x.display_name || '' })) };
+  }
+
+  if (path === '/api/users' && method === 'POST') {
+    const u = String(body.u || '').trim().toLowerCase();
+    const p = String(body.p || '');
+    if (!/^[a-z0-9._-]{3,24}$/.test(u)) throw Object.assign(new Error('bad_username'), { status: 400 });
+    if (p.length < 6) throw Object.assign(new Error('short_password'), { status: 400 });
+    const email = u + SB_MAIL;
+    const created = await sbAuthFetch('signup', { email, password: p });
+    const uid = (created.user && created.user.id) || (created.id);
+    if (!uid) throw Object.assign(new Error('signup_failed'), { status: 400 });
+    await sbRest('POST', 'mj_profiles', { user_id: uid, username: u, display_name: String(body.name || ''), role: 'sales' }, 'return=minimal');
+    return { ok: true, u, role: 'sales' };
+  }
+
+  if (path === '/api/password' && method === 'POST') {
+    const p = String(body.p || '');
+    if (p.length < 6) throw Object.assign(new Error('short_password'), { status: 400 });
+    const token = await sbEnsureToken();
+    await sbAuthFetch('user', { password: p }, token).catch(async () => {
+      const res = await fetch(SB_URL + '/auth/v1/user', {
+        method: 'PUT',
+        headers: { apikey: SB_KEY, Authorization: 'Bearer ' + token, 'content-type': 'application/json' },
+        body: JSON.stringify({ password: p })
+      });
+      if (!res.ok) throw Object.assign(new Error('password_failed'), { status: res.status });
+      return {};
+    });
+    return { ok: true };
+  }
+
+  throw Object.assign(new Error('not_found'), { status: 404 });
+}
+
+async function loadCap() {
+  try {
+    const r = await api('POST', '/api/cap', { base: 1000 });
+    CAP = { base: 1000, amount: Math.max(0, Number(r.cap) || 0) };
+  } catch (e) {
+    CAP = { base: 1, amount: 0 };
+  }
+}
+
+async function bootSession() {
+  sbLoadSession();
+  if (!SB_SESSION) { showGate(''); throw new Error('no_session'); }
+  let prof;
+  try {
+    prof = await sbRest('GET', 'mj_profiles?select=username,display_name,role&user_id=eq.' + SB_SESSION.user_id);
+  } catch (e) {
+    sbSaveSession(null);
+    showGate('');
+    throw new Error('no_session');
+  }
+  if (!prof || !prof.length) {
+    sbSaveSession(null);
+    showGate('الحساب ده مش مفعّل. كلّم الأدمن.');
+    throw new Error('no_profile');
+  }
+  ROLE = prof[0].role === 'admin' ? 'admin' : 'sales';
+  ME = prof[0].display_name || prof[0].username;
+  const st = await api('GET', '/api/state');
+  if (st.catalogue && Array.isArray(st.catalogue.items)) {
+    CATALOGUE.length = 0;
+    st.catalogue.items.forEach(it => CATALOGUE.push(it));
+    CATALOGUE.sort((x, y) => (x.order || 999) - (y.order || 999));
+    if (st.catalogue.package) {
+      Object.assign(PACKAGE, JSON.parse(JSON.stringify(st.catalogue.package)));
+      PACKAGE.price = (PACKAGE.items || []).reduce((s, i) => s + (Number(i.qty) || 0) * (Number(i.unitPrice) || 0), 0);
+    }
+  }
+  if (Array.isArray(st.divisions) && st.divisions.length) {
+    DIVISIONS.length = 0;
+    st.divisions.forEach(d => DIVISIONS.push(d));
+  }
+  if (st.settings && st.settings.validDays) settings.validDays = Number(st.settings.validDays) || settings.validDays;
+  SERVER = st;
+  await loadCap();
+  applyRoleUI();
+  hideGate();
+}
+
+function logQuote() {
+  try {
+    const t = totals();
+    api('POST', '/api/quote', {
+      no: state.no, client: state.client, company: state.company,
+      total: Math.round(t.grand * 100) / 100, discount: Math.round(t.discount * 100) / 100,
+      discountPct: Math.round((t.discountRate || 0) * 1000) / 10, discountBase: t.discountBase
+    }).catch(() => {});
+  } catch (e) { /* التسجيل مش هيمنع الحفظ */ }
+}
+
+async function saveSettingsToServer(patch) {
+  if (ROLE !== 'admin') return;
+  try {
+    const r = await api('PUT', '/api/settings', patch);
+    if (r && r.settings) SERVER.settings = Object.assign({}, SERVER.settings, r.settings);
+    await loadCap();
+    renderAll();
+  } catch (e) { toast('مقرتش أحفظ الإعدادات'); }
+}
+
+/* أزرار الحساب جوه لوحة العروض: مستمع مباشر عشان مفيش حاجة تبلع الضغطة */
+(function bindAccountButtons() {
+  const ba = document.getElementById('btnAdmin');
+  if (ba) ba.addEventListener('click', e => { e.stopPropagation(); admOpen(); });
+  const bl = document.getElementById('btnLogout');
+  if (bl) bl.addEventListener('click', e => { e.stopPropagation(); location.href = '/logout'; });
+})();
+
+/* ============================================================================
+   بوابة الدخول، الأدوار، ولوحة الإدارة
+   التطبيق مش بيتحمّل أصلاً من غير جلسة، والدور جاي من السيرفر.
+   ============================================================================ */
+function applyRoleUI() {
+  const admin = ROLE === 'admin';
+  const ba = document.getElementById('btnAdmin');
+  if (ba) ba.hidden = !admin;
+  const bs = document.getElementById('btnSettings');
+  if (bs) bs.hidden = !admin;
+  const who = document.getElementById('whoami');
+  if (who) who.textContent = ME || '';
+}
+
+/* ------------------------------- لوحة الإدارة ------------------------------ */
+let ADM = null;
+let ADM_TAB = 'cat';
+let ADM_EDIT = -1;
+let ADM_ADD = false;
+
+function admClone(v) { return JSON.parse(JSON.stringify(v)); }
+
+function admOpen() {
+  if (ROLE !== 'admin') { toast('الإدارة للأدمن بس'); return; }
+  const cat = (SERVER.catalogue && SERVER.catalogue.items && SERVER.catalogue.items.length) ? SERVER.catalogue.items : CATALOGUE;
+  ADM = {
+    items: admClone(cat),
+    package: admClone((SERVER.catalogue && SERVER.catalogue.package) || PACKAGE),
+    divisions: (SERVER.divisions || DIVISIONS).slice(),
+    settings: {
+      validDays: settings.validDays,
+      discountCapPct: (SERVER.settings && SERVER.settings.discountCapPct != null) ? SERVER.settings.discountCapPct : 0
+    },
+    search: '',
+    users: null,
+    quotes: null
+  };
+  ADM_EDIT = -1; ADM_ADD = false;
+  admTab('cat');
+  const dlg = document.getElementById('admDlg');
+  dlg.classList.add('is-open');
+  dlg.setAttribute('aria-hidden', 'false');
+}
+
+function admClose() {
+  const dlg = document.getElementById('admDlg');
+  dlg.classList.remove('is-open');
+  dlg.setAttribute('aria-hidden', 'true');
+}
+
+function admTab(tab) {
+  ADM_TAB = tab;
+  document.querySelectorAll('#admDlg .adm__tab').forEach(b => b.classList.toggle('is-on', b.dataset.adm === tab));
+  const body = document.getElementById('admBody');
+  if (tab === 'cat') body.innerHTML = admCatHtml();
+  else if (tab === 'pkg') body.innerHTML = admPkgHtml();
+  else if (tab === 'div') body.innerHTML = admDivHtml();
+  else if (tab === 'set') body.innerHTML = admSetHtml();
+  else if (tab === 'users') { body.innerHTML = '<div class="adm__empty">بتحمّل…</div>'; admLoadUsers(); }
+  else if (tab === 'log') { body.innerHTML = '<div class="adm__empty">بتحمّل…</div>'; admLoadLog(); }
+}
+
+function admCatHtml() {
+  const q = (ADM.search || '').toLowerCase();
+  const rows = ADM.items.map((it, i) => ({ it, i })).filter(({ it }) =>
+    !q || [it.name, it.code, it.division, it.group].join(' ').toLowerCase().includes(q));
+  const list = rows.map(({ it, i }) => {
+    if (ADM_EDIT === i) return admItemForm(it, i);
+    return `<div class="adm__row">
+      <div>
+        <div class="adm__name">${esc(it.name)}</div>
+        <div class="adm__sub">${esc(it.code)} · ${esc(it.division)}${it.unit ? ' · ' + esc(it.unit) : ''}${it.type === 'adspend' ? ' · مصروف إعلاني' : ''}</div>
+      </div>
+      <input class="adm__price" data-f="price" data-i="${i}" type="number" min="0" step="50" value="${Number(it.price) || 0}" inputmode="numeric" aria-label="السعر">
+      <input class="adm__unit" data-f="unit" data-i="${i}" type="text" value="${esc(it.unit || '')}" aria-label="الوحدة">
+      <div style="display:flex;gap:6px">
+        <button class="adm__btn" type="button" data-a="edit" data-i="${i}">تعديل</button>
+        <button class="adm__btn adm__btn--danger" type="button" data-a="del" data-i="${i}">حذف</button>
+      </div>
+    </div>`;
+  }).join('') || '<div class="adm__empty">مفيش نتائج</div>';
+  return `
+    <div class="adm__note">السعر اللي بتعدّله هنا هو اللي بيظهر لكل السيلز على طول بعد الحفظ. السيلز مش قادر يعدّل حاجة من ده.</div>
+    <input data-adm-search="1" type="text" placeholder="دوّر على خدمة…" value="${esc(ADM.search || '')}" aria-label="بحث">
+    <div style="margin:10px 0">${list}</div>
+    ${ADM_ADD ? admItemForm(null, -1) : ''}
+    <div class="adm__foot">
+      <button class="adm__btn adm__btn--primary" type="button" data-a="saveCat">حفظ الخدمات والأسعار</button>
+      <button class="adm__btn" type="button" data-a="add">+ خدمة جديدة</button>
+      <button class="adm__btn" type="button" data-a="reload">إلغاء التعديلات</button>
+    </div>`;
+}
+
+function admItemForm(it, i) {
+  const v = it || { code: '', division: (ADM.divisions[0] || 'سوشيال ميديا'), name: '', unit: 'شهري', price: 0, type: 'service', order: 999, group: '', note: '', what: '', limits: '', priceNote: '' };
+  const divs = ADM.divisions.map(d => `<option value="${esc(d)}"${d === v.division ? ' selected' : ''}>${esc(d)}</option>`).join('');
+  return `<div class="adm__form" data-form="${i}">
+    <label>اسم الخدمة</label>
+    <input data-f="name" data-i="${i}" type="text" value="${esc(v.name || '')}">
+    <div class="adm__row adm__row--wide" style="padding:0">
+      <div><label>الكود</label><input data-f="code" data-i="${i}" type="text" value="${esc(v.code || '')}"></div>
+      <div><label>القسم</label><select data-f="division" data-i="${i}">${divs}</select></div>
+    </div>
+    <div class="adm__row adm__row--wide" style="padding:0">
+      <div><label>السعر (ج.م)</label><input data-f="price" data-i="${i}" type="number" min="0" step="50" value="${Number(v.price) || 0}" inputmode="numeric"></div>
+      <div><label>الوحدة</label><input data-f="unit" data-i="${i}" type="text" value="${esc(v.unit || '')}"></div>
+    </div>
+    <div class="adm__row adm__row--wide" style="padding:0">
+      <div><label>المجموعة</label><input data-f="group" data-i="${i}" type="text" value="${esc(v.group || '')}"></div>
+      <div><label>الترتيب</label><input data-f="order" data-i="${i}" type="number" step="1" value="${Number(v.order) || 999}" inputmode="numeric"></div>
+    </div>
+    <label>وصف مختصر</label>
+    <textarea data-f="note" data-i="${i}">${esc(v.note || '')}</textarea>
+    <label>اللي بتشملها</label>
+    <textarea data-f="what" data-i="${i}">${esc(v.what || '')}</textarea>
+    <label>ملاحظة السعر</label>
+    <input data-f="priceNote" data-i="${i}" type="text" value="${esc(v.priceNote || '')}">
+    <div class="adm__foot">
+      <button class="adm__btn adm__btn--primary" type="button" data-a="done" data-i="${i}">خلصت</button>
+      ${i >= 0 ? `<button class="adm__btn adm__btn--danger" type="button" data-a="del" data-i="${i}">حذف الخدمة</button>` : ''}
+    </div>
+  </div>`;
+}
+
+function admPkgHtml() {
+  const p = ADM.package || {};
+  const items = (p.items || []).map((it, i) => `<div class="adm__row">
+      <div><div class="adm__name">${esc(it.name || it.code)}</div><div class="adm__sub">${esc(it.code || '')}</div></div>
+      <input data-pf="qty" data-i="${i}" type="number" min="0" step="1" value="${Number(it.qty) || 0}" inputmode="numeric" aria-label="الكمية">
+      <input data-pf="unitPrice" data-i="${i}" type="number" min="0" step="50" value="${Number(it.unitPrice) || 0}" inputmode="numeric" aria-label="سعر الوحدة">
+      <div class="adm__sub">${it.included ? 'مشمول' : ''}</div>
+    </div>`).join('');
+  return `
+    <div class="adm__note">بنود الباقة وسعرها. أي تعديل هنا بيوصل للسيلز بعد الحفظ.</div>
+    <label>اسم الباقة</label><input data-pk="name" type="text" value="${esc(p.name || '')}">
+    <div class="adm__row adm__row--wide" style="padding:0">
+      <div><label>السعر</label><input data-pk="price" type="number" min="0" step="500" value="${Number(p.price) || 0}" inputmode="numeric"></div>
+      <div><label>الوحدة</label><input data-pk="unit" type="text" value="${esc(p.unit || '')}"></div>
+    </div>
+    <label>جملة «تشمل الباقة»</label><textarea data-pk="includes">${esc(p.includes || '')}</textarea>
+    <div style="margin:12px 0">${items}</div>
+    <div class="adm__foot">
+      <button class="adm__btn adm__btn--primary" type="button" data-a="savePkg">حفظ الباقة</button>
+    </div>`;
+}
+
+function admDivHtml() {
+  const rows = ADM.divisions.map((d, i) => `<div class="adm__row" style="grid-template-columns:1fr auto">
+      <input data-dv="${i}" type="text" value="${esc(d)}">
+      <button class="adm__btn adm__btn--danger" type="button" data-a="delDiv" data-i="${i}">حذف</button>
+    </div>`).join('') || '<div class="adm__empty">مفيش أقسام</div>';
+  return `
+    <div class="adm__note">الأقسام هي التابات اللي فوق الكتالوج. حذف قسم فيه خدمات مش هيمسح الخدمات، بس هيفضلوا في قسم مش ظاهر — رتّبهم الأول.</div>
+    ${rows}
+    <div class="adm__foot">
+      <button class="adm__btn adm__btn--primary" type="button" data-a="saveDiv">حفظ الأقسام</button>
+      <button class="adm__btn" type="button" data-a="addDiv">+ قسم جديد</button>
+    </div>`;
+}
+
+function admSetHtml() {
+  const s = ADM.settings;
+  return `
+    <div class="adm__note">الإعدادات دي بتتطبق على كل المستخدمين.</div>
+    <label>مدة صلاحية العرض (أيام عمل)</label>
+    <input data-st="validDays" type="number" min="1" max="365" value="${Number(s.validDays) || 5}" inputmode="numeric">
+    <label>سقف الخصم (%)</label>
+    <input data-st="discountCapPct" type="number" min="0" max="100" step="1" value="${Number(s.discountCapPct) || 0}" inputmode="numeric">
+    <div class="adm__note">ده السقف اللي السيلز بيخصم في حدوده. السيلز بيشوف المبلغ المسموح بس، مش النسبة.</div>
+    <div class="adm__foot">
+      <button class="adm__btn adm__btn--primary" type="button" data-a="saveSet">حفظ الإعدادات</button>
+    </div>`;
+}
+
+function admUsersHtml() {
+  const users = ADM.users || [];
+  const rows = users.map(u => `<div class="adm__row" style="grid-template-columns:1fr auto">
+      <div><div class="adm__name">${esc(u.name || u.u)}</div><div class="adm__sub">${esc(u.u)} · ${u.role === 'admin' ? 'أدمن' : 'سيلز'}</div></div>
+      <button class="adm__btn" type="button" data-a="pw" data-u="${esc(u.u)}">كلمة سر جديدة</button>
+    </div>`).join('');
+  return `
+    <div class="adm__note">الحسابين: الأدمن (أنت) والسيلز. أي حد بياخد كلمة السر بيشوف الأسعار، فخليها قوية.</div>
+    ${rows}
+    <div class="adm__form">
+      <label>إضافة حساب سيلز</label>
+      <div class="adm__row adm__row--wide" style="padding:0">
+        <div><label>اسم المستخدم</label><input data-nu="u" type="text" autocapitalize="none" spellcheck="false"></div>
+        <div><label>الاسم الظاهر</label><input data-nu="name" type="text"></div>
+      </div>
+      <label>كلمة السر</label><input data-nu="p" type="text">
+      <div class="adm__foot"><button class="adm__btn adm__btn--primary" type="button" data-a="addUser">إضافة</button></div>
+    </div>`;
+}
+
+function admLogHtml() {
+  const q = ADM.quotes || [];
+  if (!q.length) return '<div class="adm__empty">مفيش عروض متسجلة لسه.</div>';
+  const rows = q.map(r => `<tr>
+      <td>${new Date(r.at).toLocaleDateString('ar-EG', { day: '2-digit', month: '2-digit' })}</td>
+      <td>${esc(r.by)}</td>
+      <td>${esc(r.no || '')}</td>
+      <td>${esc(r.client || r.company || '')}</td>
+      <td class="${r.discount > 0 ? 'disc' : ''}">${r.discount > 0 ? fmtNum(r.discount) : '—'}</td>
+      <td>${r.discountPct > 0 ? r.discountPct + '%' : '—'}</td>
+      <td>${fmtNum(r.total)}</td>
+    </tr>`).join('');
+  return `<div class="adm__note">كل عرض اتحفظ، مين عمله، والخصم اللي فيه.</div>
+    <div style="overflow:auto"><table class="adm__log">
+      <thead><tr><th>التاريخ</th><th>المستخدم</th><th>رقم العرض</th><th>العميل</th><th>الخصم</th><th>النسبة</th><th>الإجمالي</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>`;
+}
+
+async function admLoadUsers() {
+  try {
+    const r = await api('GET', '/api/users');
+    ADM.users = r.users || [];
+  } catch (e) { ADM.users = []; }
+  if (ADM_TAB === 'users') document.getElementById('admBody').innerHTML = admUsersHtml();
+}
+
+async function admLoadLog() {
+  try {
+    const r = await api('GET', '/api/quotes');
+    ADM.quotes = r.quotes || [];
+  } catch (e) { ADM.quotes = []; }
+  if (ADM_TAB === 'log') document.getElementById('admBody').innerHTML = admLogHtml();
+}
+
+function admApplyCatalogue() {
+  CATALOGUE.length = 0;
+  ADM.items.forEach(it => CATALOGUE.push(it));
+  CATALOGUE.sort((x, y) => (x.order || 999) - (y.order || 999));
+  Object.assign(PACKAGE, admClone(ADM.package));
+  if (PACKAGE.price == null) PACKAGE.price = (PACKAGE.items || []).reduce((s, i) => s + (Number(i.qty) || 0) * (Number(i.unitPrice) || 0), 0);
+  DIVISIONS.length = 0;
+  ADM.divisions.forEach(d => DIVISIONS.push(d));
+  SERVER.catalogue = { items: admClone(ADM.items), package: admClone(ADM.package) };
+  SERVER.divisions = ADM.divisions.slice();
+}
+
+async function admSaveCatalogue(msg) {
+  try {
+    await api('PUT', '/api/catalogue', { items: ADM.items, package: ADM.package, divisions: ADM.divisions });
+    admApplyCatalogue();
+    if (typeof ui !== 'undefined' && ui.division && !DIVISIONS.includes(ui.division)) ui.division = 'الكل';
+    renderAll();
+    toast(msg || 'اتحفظت التغييرات');
+  } catch (e) {
+    toast(e.status === 403 ? 'مش مسموح' : 'مقدرتش أحفظ');
+  }
+}
+
+document.addEventListener('click', async e => {
+  const t = e.target;
+  if (!t || !t.closest) return;
+
+  if (t.closest('#btnAdmin')) { admOpen(); return; }
+  if (t.closest('#admClose') || t.id === 'admDlg') { admClose(); return; }
+  const tabBtn = t.closest('[data-adm]');
+  if (tabBtn) { admTab(tabBtn.dataset.adm); return; }
+
+  const a = t.closest('[data-a]');
+  if (!a || !ADM) return;
+  const i = Number(a.dataset.i);
+  const act = a.dataset.a;
+
+  if (act === 'edit') { ADM_EDIT = i; ADM_ADD = false; admTab('cat'); return; }
+  if (act === 'done') { ADM_EDIT = -1; admTab('cat'); return; }
+  if (act === 'add') { ADM_ADD = true; ADM_EDIT = -1; admTab('cat'); return; }
+  if (act === 'del') {
+    if (!confirm('تحذف البند ده من الكتالوج؟')) return;
+    ADM.items.splice(i, 1); ADM_EDIT = -1; admTab('cat'); return;
+  }
+  if (act === 'saveCat') {
+    if (ADM_ADD && ADM_EDIT === -1) { /* الخدمة الجديدة بتتضاف من الفورم */ }
+    await admSaveCatalogue('اتحفظت الخدمات والأسعار'); ADM_ADD = false; admTab('cat'); return;
+  }
+  if (act === 'reload') {
+    const cat = (SERVER.catalogue && SERVER.catalogue.items) || CATALOGUE;
+    ADM.items = admClone(cat); ADM_EDIT = -1; ADM_ADD = false; admTab('cat'); return;
+  }
+  if (act === 'savePkg') { await admSaveCatalogue('اتحفظت الباقة'); return; }
+  if (act === 'addDiv') { ADM.divisions.push('قسم جديد'); admTab('div'); return; }
+  if (act === 'delDiv') { ADM.divisions.splice(i, 1); admTab('div'); return; }
+  if (act === 'saveDiv') { await admSaveCatalogue('اتحفظت الأقسام'); admTab('div'); return; }
+  if (act === 'saveSet') {
+    const patch = { validDays: ADM.settings.validDays, discountCapPct: ADM.settings.discountCapPct };
+    try {
+      const r = await api('PUT', '/api/settings', patch);
+      SERVER.settings = Object.assign({}, SERVER.settings, r.settings);
+      settings.validDays = r.settings.validDays;
+      saveSettings();
+      await loadCap();
+      state.validUntil = addBusinessDays(state.date, settings.validDays);
+      renderAll();
+      toast('اتحفظت الإعدادات');
+    } catch (e) { toast('مقدرتش أحفظ'); }
+    return;
+  }
+  if (act === 'pw') {
+    const u = a.dataset.u;
+    const p = prompt('كلمة السر الجديدة لـ ' + u + ' (6 حروف على الأقل):');
+    if (!p) return;
+    try { await api('POST', '/api/password', { u, p }); toast('اتغيرت كلمة السر'); }
+    catch (e) { toast(e.data && e.data.error === 'short_password' ? 'كلمة السر قصيرة' : 'مقدرتش أغيّرها'); }
+    return;
+  }
+  if (act === 'addUser') {
+    const u = (document.querySelector('[data-nu="u"]') || {}).value || '';
+    const name = (document.querySelector('[data-nu="name"]') || {}).value || '';
+    const p = (document.querySelector('[data-nu="p"]') || {}).value || '';
+    try {
+      await api('POST', '/api/users', { u, p, name, role: 'sales' });
+      toast('اتضاف الحساب');
+      admLoadUsers();
+    } catch (e) {
+      const err = e.data && e.data.error;
+      toast(err === 'exists' ? 'الاسم مستخدم' : err === 'bad_username' ? 'اسم المستخدم لازم حروف إنجليزي وأرقام' : err === 'short_password' ? 'كلمة السر قصيرة' : 'مقدرتش أضيف');
+    }
+    return;
+  }
+});
+
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (!t || !ADM) return;
+  const d = t.dataset || {};
+  if (d.admSearch !== undefined) { ADM.search = t.value; admTab('cat'); const el = document.querySelector('[data-adm-search]'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } return; }
+  if (d.f) {
+    const i = Number(d.i);
+    if (i < 0) {
+      if (!ADM.draft) ADM.draft = { code: '', division: ADM.divisions[0] || 'سوشيال ميديا', name: '', unit: 'شهري', price: 0, type: 'service', order: 999, group: '', note: '', what: '', limits: '', priceNote: '' };
+      ADM.draft[d.f] = d.f === 'price' || d.f === 'order' ? Number(t.value) : t.value;
+      return;
+    }
+    if (!ADM.items[i]) return;
+    ADM.items[i][d.f] = (d.f === 'price' || d.f === 'order') ? Number(t.value) : t.value;
+    return;
+  }
+  if (d.pf) {
+    const it = (ADM.package.items || [])[Number(d.i)];
+    if (it) it[d.pf] = Number(t.value) || 0;
+    ADM.package.price = (ADM.package.items || []).reduce((s, i) => s + (Number(i.qty) || 0) * (Number(i.unitPrice) || 0), 0);
+    return;
+  }
+  if (d.pk) { ADM.package[d.pk] = d.pk === 'price' ? Number(t.value) : t.value; return; }
+  if (d.dv !== undefined) { ADM.divisions[Number(d.dv)] = t.value; return; }
+  if (d.st) { ADM.settings[d.st] = Number(t.value) || 0; return; }
+  if (d.nu) { ADM['nu_' + d.nu] = t.value; return; }
+});
+
+/* حفظ الخدمة الجديدة */
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('[data-a="done"]');
+  if (!a || !ADM) return;
+  const i = Number(a.dataset.i);
+  if (i < 0 && ADM.draft) {
+    const dft = ADM.draft;
+    if (!dft.code || !dft.name) { toast('الكود والاسم مطلوبين'); return; }
+    ADM.items.push(Object.assign({}, dft));
+    ADM.draft = null; ADM_ADD = false;
+    admTab('cat');
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    const dlg = document.getElementById('admDlg');
+    if (dlg && dlg.classList.contains('is-open')) admClose();
+  }
+});
 
 </script>
 </body>
