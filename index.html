@@ -726,7 +726,10 @@ body.gate-open{overflow:hidden}
     <section class="card">
       <div class="card__head">
         <h2 class="card__title">كتالوج الخدمات</h2>
-        <span class="card__note" id="catNote">قائمة مجال المعتمدة</span>
+        <div class="card__tools">
+          <span class="card__note" id="catNote">قائمة مجال المعتمدة</span>
+          <button class="card__btn" type="button" id="btnAdminTop" hidden>الإدارة</button>
+        </div>
       </div>
       <div class="card__body">
         <div class="tabs" id="tabs" role="tablist" aria-label="الأقسام"></div>
@@ -818,6 +821,7 @@ body.gate-open{overflow:hidden}
   </div>
   <div class="drawer__foot">
     <span class="drawer__who" id="whoami">—</span>
+    <span class="drawer__ver" id="buildVer">v5</span>
     <span class="drawer__acts">
       <button class="btn btn--ghost btn--sm" type="button" id="btnAdmin" hidden>الإدارة</button>
       <button class="btn btn--ghost btn--sm" type="button" id="btnLogout">خروج</button>
@@ -3194,6 +3198,18 @@ function applyRoleUI() {
   const admin = ROLE === 'admin';
   const ba = document.getElementById('btnAdmin');
   if (ba) ba.hidden = !admin;
+  const bt = document.getElementById('btnAdminTop');
+  if (bt) {
+    bt.hidden = !admin;
+    if (admin && !bt.dataset.bound) {
+      bt.dataset.bound = '1';
+      bt.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); admOpen(); });
+    }
+  }
+  const note = document.getElementById('catNote');
+  if (note && admin) note.style.display = 'none';
+  const bv = document.getElementById('buildVer');
+  if (bv) bv.textContent = 'v5 · ' + ME;
   const bs = document.getElementById('btnSettings');
   if (bs) {
     bs.hidden = !admin;
