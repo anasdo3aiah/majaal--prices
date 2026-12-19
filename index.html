@@ -831,7 +831,7 @@ body.gate-open{overflow:hidden}
   </div>
   <div class="drawer__foot">
     <span class="drawer__who" id="whoami">—</span>
-    <span class="drawer__ver" id="buildVer">v6</span>
+    <span class="drawer__ver" id="buildVer">v7</span>
     <span class="drawer__acts">
       <button class="btn btn--ghost btn--sm" type="button" id="btnAdmin" hidden>الإدارة</button>
       <button class="btn btn--ghost btn--sm" type="button" id="btnLogout">خروج</button>
@@ -937,7 +937,7 @@ body.gate-open{overflow:hidden}
     <div class="gate__brand">
       <div class="gate__mark" aria-hidden="true">م</div>
       <div><b>مجال</b><span>MAJAAL PRICES</span></div>
-      <span class="gate__ver">v6</span>
+      <span class="gate__ver">v7</span>
     </div>
     <h1>تسجيل الدخول</h1>
     <p>قائمة الأسعار متاحة لفريق مجال فقط.</p>
@@ -947,7 +947,7 @@ body.gate-open{overflow:hidden}
     <input id="gatePass" name="password" type="password" autocomplete="current-password" required>
     <div class="gate__err" id="gateErr" hidden></div>
     <button class="gate__btn" id="gateBtn" type="submit">دخول</button>
-    <div class="gate__foot">مجال — عرض سعر · v6</div>
+    <div class="gate__foot">مجال — عرض سعر · v7</div>
   </form>
 </div>
 
@@ -3065,14 +3065,37 @@ async function api(method, path, body) {
   if (path === '/api/users' && method === 'POST') {
     const u = String(body.u || '').trim().toLowerCase();
     const p = String(body.p || '');
+    const role = body.role === 'admin' ? 'admin' : 'sales';
+    const name = String(body.name || '').trim();
     if (!/^[a-z0-9._-]{3,24}$/.test(u)) throw Object.assign(new Error('bad_username'), { status: 400 });
     if (p.length < 6) throw Object.assign(new Error('short_password'), { status: 400 });
     const email = u + SB_MAIL;
-    const created = await sbAuthFetch('signup', { email, password: p });
-    const uid = (created.user && created.user.id) || (created.id);
+    const res = await fetch(SB_URL + '/auth/v1/signup', {
+      method: 'POST',
+      headers: { apikey: SB_KEY, 'content-type': 'application/json' },
+      body: JSON.stringify({ email, password: p })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const msg = String(data.msg || data.error_description || data.message || '');
+      const err = /already|exists|registered/i.test(msg) ? 'username_taken' : 'signup_failed';
+      throw Object.assign(new Error(err), { status: res.status === 422 ? 409 : 400, data });
+    }
+    const uid = (data.user && data.user.id) || data.id;
     if (!uid) throw Object.assign(new Error('signup_failed'), { status: 400 });
-    await sbRest('POST', 'mj_profiles', { user_id: uid, username: u, display_name: String(body.name || ''), role: 'sales' }, 'return=minimal');
-    return { ok: true, u, role: 'sales' };
+    await sbRest('POST', 'mj_profiles', { user_id: uid, username: u, display_name: name || u, role }, 'return=minimal');
+    if (data.access_token) {
+      fetch(SB_URL + '/auth/v1/logout', { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + data.access_token } }).catch(() => {});
+    }
+    return { ok: true, u, role };
+  }
+
+  if (path === '/api/rename' && method === 'POST') {
+    const u = String(body.u || '').trim().toLowerCase();
+    const next = String(body.newU || '').trim().toLowerCase();
+    if (!/^[a-z0-9._-]{3,24}$/.test(next)) throw Object.assign(new Error('bad_username'), { status: 400 });
+    const out = await sbRest('POST', 'rpc/mj_rename_user', { p_username: u, p_new_username: next });
+    return { ok: true, u: String(out || next) };
   }
 
   if (path === '/api/password' && method === 'POST') {
@@ -3220,7 +3243,7 @@ function applyRoleUI() {
   const note = document.getElementById('catNote');
   if (note && admin) note.style.display = 'none';
   const bv = document.getElementById('buildVer');
-  if (bv) bv.textContent = 'v6 · ' + ME;
+  if (bv) bv.textContent = 'v7 · ' + ME;
   const bs = document.getElementById('btnSettings');
   if (bs) {
     bs.hidden = !admin;
@@ -3258,6 +3281,7 @@ function admOpen() {
     },
     search: '',
     pwFor: null,
+    rnFor: null,
     users: null,
     quotes: null
   };
@@ -3402,12 +3426,25 @@ function admUsersHtml() {
   const users = ADM.users || [];
   const rows = users.map(u => {
     const mine = (u.u === ME);
-    const editing = (ADM.pwFor === u.u);
+    const pwOpen = (ADM.pwFor === u.u);
+    const rnOpen = (ADM.rnFor === u.u);
     return `<div class="adm__row" style="grid-template-columns:1fr auto">
       <div><div class="adm__name">${esc(u.name || u.u)}${mine ? ' (أنت)' : ''}</div><div class="adm__sub">${esc(u.u)} · ${u.role === 'admin' ? 'أدمن' : 'سيلز'}</div></div>
-      <button class="adm__btn" type="button" data-a="pw" data-u="${esc(u.u)}">كلمة سر جديدة</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+        <button class="adm__btn" type="button" data-a="pw" data-u="${esc(u.u)}">كلمة سر</button>
+        <button class="adm__btn" type="button" data-a="rn" data-u="${esc(u.u)}">تغيير الاسم</button>
+      </div>
     </div>
-    ${editing ? `<div class="adm__form">
+    ${rnOpen ? `<div class="adm__form">
+      <label>اسم المستخدم الجديد بدل ${esc(u.u)}</label>
+      <input id="rnNew" type="text" autocapitalize="none" spellcheck="false" placeholder="حروف إنجليزي وأرقام">
+      <div class="adm__foot">
+        <button class="adm__btn adm__btn--primary" type="button" data-a="rnSave" data-u="${esc(u.u)}">حفظ الاسم</button>
+        <button class="adm__btn" type="button" data-a="rnCancel">إلغاء</button>
+      </div>
+      <div class="adm__note">الاسم بيتغير فورًا. لو صاحب الحساب فاتح الأبلكيشن دلوقتي، هيكمّل عادي، وبعد أول ريفريش هيدخل بالاسم الجديد.</div>
+    </div>` : ''}
+    ${pwOpen ? `<div class="adm__form">
       <label>كلمة السر الجديدة لـ ${esc(u.u)}</label>
       <input id="pwNew" type="password" autocomplete="new-password" placeholder="6 حروف على الأقل">
       <label>اكتبها تاني</label>
@@ -3419,17 +3456,25 @@ function admUsersHtml() {
       <div class="adm__note">لو غيّرت كلمة سر حد تاني، هيتقفل حسابه على أي جهاز ويدخل بالجديدة.</div>
     </div>` : ''}`;
   }).join('');
+
+  const roleOpts = '<option value="sales">سيلز</option><option value="admin">أدمن</option>';
   return `
-    <div class="adm__note">الحسابين: الأدمن (أنت) والسيلز. أي حد بياخد كلمة السر بيشوف الأسعار، فخليها قوية. كل واحد بيغيّر كلمة سره بنفسه من هنا.</div>
+    <div class="adm__note">الحسابات اللي بتشوف الأسعار. كل حساب له اسم مستخدم قصير (من غير إيميل) وكلمة سر. السيلز بيبني عروض بس، والأدمن بيشوف لوحة الإدارة.</div>
     ${rows}
     <div class="adm__form">
-      <label>إضافة حساب سيلز</label>
+      <label>حساب جديد</label>
       <div class="adm__row adm__row--wide" style="padding:0">
-        <div><label>اسم المستخدم</label><input data-nu="u" type="text" autocapitalize="none" spellcheck="false"></div>
-        <div><label>الاسم الظاهر</label><input data-nu="name" type="text"></div>
+        <div><label>اسم المستخدم</label><input id="nuUser" type="text" autocapitalize="none" spellcheck="false" placeholder="مثال: sales2"></div>
+        <div><label>الاسم الظاهر</label><input id="nuName" type="text" placeholder="مثال: محمود"></div>
       </div>
-      <label>كلمة السر</label><input data-nu="p" type="text">
-      <div class="adm__foot"><button class="adm__btn adm__btn--primary" type="button" data-a="addUser">إضافة</button></div>
+      <div class="adm__row adm__row--wide" style="padding:0">
+        <div><label>النوع</label><select id="nuRole">${roleOpts}</select></div>
+        <div><label>كلمة السر</label><input id="nuPass" type="password" autocomplete="new-password"></div>
+      </div>
+      <label>اكتب كلمة السر تاني</label>
+      <input id="nuPass2" type="password" autocomplete="new-password">
+      <div class="adm__foot"><button class="adm__btn adm__btn--primary" type="button" data-a="addUser">إضافة الحساب</button></div>
+      <div class="adm__note">الحساب بيشتغل على طول من غير أي تأكيد إيميل.</div>
     </div>`;
 }
 
@@ -3538,7 +3583,26 @@ document.addEventListener('click', async e => {
     } catch (e) { toast('مقدرتش أحفظ'); }
     return;
   }
-  if (act === 'pw') { ADM.pwFor = a.dataset.u; admTab('users'); return; }
+  if (act === 'pw') { ADM.pwFor = a.dataset.u; ADM.rnFor = null; admTab('users'); return; }
+  if (act === 'rn') { ADM.rnFor = a.dataset.u; ADM.pwFor = null; admTab('users'); return; }
+  if (act === 'rnCancel') { ADM.rnFor = null; admTab('users'); return; }
+  if (act === 'rnSave') {
+    const u = a.dataset.u;
+    const next = (document.getElementById('rnNew') || {}).value || '';
+    if (!/^[a-z0-9._-]{3,24}$/i.test(next.trim())) { toast('الاسم لازم حروف إنجليزي أو أرقام، 3 حروف على الأقل'); return; }
+    a.disabled = true;
+    try {
+      await api('POST', '/api/rename', { u, newU: next.trim().toLowerCase() });
+      toast('بقى اسمه ' + next.trim().toLowerCase());
+      ADM.rnFor = null;
+      await admLoadUsers();
+    } catch (e) {
+      a.disabled = false;
+      const msg = (e.data && (e.data.message || e.data.error)) || e.message || '';
+      toast(/username_taken|duplicate|23505/i.test(msg) ? 'الاسم ده مستخدم بالفعل' : /bad_username/.test(msg) ? 'الاسم مش مقبول' : 'مقدرتش أغيّر الاسم');
+    }
+    return;
+  }
   if (act === 'pwCancel') { ADM.pwFor = null; admTab('users'); return; }
   if (act === 'pwSave') {
     const u = a.dataset.u;
@@ -3560,16 +3624,23 @@ document.addEventListener('click', async e => {
     return;
   }
   if (act === 'addUser') {
-    const u = (document.querySelector('[data-nu="u"]') || {}).value || '';
-    const name = (document.querySelector('[data-nu="name"]') || {}).value || '';
-    const p = (document.querySelector('[data-nu="p"]') || {}).value || '';
+    const u = ((document.getElementById('nuUser') || {}).value || '').trim().toLowerCase();
+    const name = ((document.getElementById('nuName') || {}).value || '').trim();
+    const role = ((document.getElementById('nuRole') || {}).value) || 'sales';
+    const p1 = ((document.getElementById('nuPass') || {}).value) || '';
+    const p2 = ((document.getElementById('nuPass2') || {}).value) || '';
+    if (!/^[a-z0-9._-]{3,24}$/.test(u)) { toast('اسم المستخدم لازم حروف إنجليزي أو أرقام، 3 حروف على الأقل'); return; }
+    if (p1.length < 6) { toast('كلمة السر لازم 6 حروف على الأقل'); return; }
+    if (p1 !== p2) { toast('الكلمتين مش زي بعض'); return; }
+    a.disabled = true;
     try {
-      await api('POST', '/api/users', { u, p, name, role: 'sales' });
-      toast('اتضاف الحساب');
-      admLoadUsers();
+      await api('POST', '/api/users', { u, p: p1, role, name });
+      toast('اتضاف الحساب: ' + u);
+      await admLoadUsers();
     } catch (e) {
-      const err = e.data && e.data.error;
-      toast(err === 'exists' ? 'الاسم مستخدم' : err === 'bad_username' ? 'اسم المستخدم لازم حروف إنجليزي وأرقام' : err === 'short_password' ? 'كلمة السر قصيرة' : 'مقدرتش أضيف');
+      a.disabled = false;
+      const err = (e.data && (e.data.msg || e.data.message || e.data.error)) || e.message || '';
+      toast(/username_taken|already|registered/i.test(err) ? 'الاسم ده مستخدم بالفعل' : /short_password/.test(err) ? 'كلمة السر قصيرة' : /bad_username/.test(err) ? 'اسم المستخدم مش مقبول' : 'مقدرتش أضيف الحساب');
     }
     return;
   }
