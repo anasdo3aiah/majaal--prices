@@ -609,6 +609,18 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 @media (min-width:1080px){body.doc-hidden .app{grid-template-columns:minmax(0,1fr)}body.doc-hidden .preview{display:none}body.doc-hidden .builder{max-width:860px;margin:0 auto;width:100%}}
 @media print{.undo-bar,.modal{display:none!important}}
 /* ================= لوحة الإدارة ================= */
+.btn--admin{background:#f4d58d!important;border-color:#e8c56a!important;color:#0b1f33!important;font-weight:800!important}
+@media (max-width:470px){
+  #btnShare .lbl-share{display:none}
+  #btnShare{padding:0 10px}
+  .btn--admin{padding:0 8px!important;font-size:12.5px!important}
+  .appbar{padding-inline:10px!important}
+  .appbar__actions{gap:6px!important}
+  .brand{gap:8px!important}
+  .brand__text{display:none!important}
+}
+.gate__ver{margin-inline-start:auto;font-size:11.5px;font-weight:800;color:var(--muted,#6b7785);
+  border:1px solid var(--line-2,#e3e0d8);border-radius:999px;padding:2px 8px;background:#fbfaf7}
 #btnAdmin[hidden],#btnLogout[hidden],#btnSettings[hidden]{display:none!important}
 .adm{position:fixed;inset:0;z-index:120;display:none;align-items:flex-start;justify-content:center;padding:16px;
   background:rgba(11,31,51,.45);overflow:auto;-webkit-overflow-scrolling:touch}
@@ -697,6 +709,7 @@ body.gate-open{overflow:hidden}
     </div>
   </div>
   <div class="appbar__actions">
+    <button class="btn btn--admin btn--sm" id="btnAdminTop" type="button" hidden>إدارة</button>
     <button class="btn btn--ghost btn--sm" id="btnSaved" type="button">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
       <span>العروض</span>
@@ -726,10 +739,7 @@ body.gate-open{overflow:hidden}
     <section class="card">
       <div class="card__head">
         <h2 class="card__title">كتالوج الخدمات</h2>
-        <div class="card__tools">
-          <span class="card__note" id="catNote">قائمة مجال المعتمدة</span>
-          <button class="card__btn" type="button" id="btnAdminTop" hidden>الإدارة</button>
-        </div>
+        <span class="card__note" id="catNote">قائمة مجال المعتمدة</span>
       </div>
       <div class="card__body">
         <div class="tabs" id="tabs" role="tablist" aria-label="الأقسام"></div>
@@ -821,7 +831,7 @@ body.gate-open{overflow:hidden}
   </div>
   <div class="drawer__foot">
     <span class="drawer__who" id="whoami">—</span>
-    <span class="drawer__ver" id="buildVer">v5</span>
+    <span class="drawer__ver" id="buildVer">v6</span>
     <span class="drawer__acts">
       <button class="btn btn--ghost btn--sm" type="button" id="btnAdmin" hidden>الإدارة</button>
       <button class="btn btn--ghost btn--sm" type="button" id="btnLogout">خروج</button>
@@ -927,6 +937,7 @@ body.gate-open{overflow:hidden}
     <div class="gate__brand">
       <div class="gate__mark" aria-hidden="true">م</div>
       <div><b>مجال</b><span>MAJAAL PRICES</span></div>
+      <span class="gate__ver">v6</span>
     </div>
     <h1>تسجيل الدخول</h1>
     <p>قائمة الأسعار متاحة لفريق مجال فقط.</p>
@@ -936,7 +947,7 @@ body.gate-open{overflow:hidden}
     <input id="gatePass" name="password" type="password" autocomplete="current-password" required>
     <div class="gate__err" id="gateErr" hidden></div>
     <button class="gate__btn" id="gateBtn" type="submit">دخول</button>
-    <div class="gate__foot">مجال — عرض سعر · v5</div>
+    <div class="gate__foot">مجال — عرض سعر · v6</div>
   </form>
 </div>
 
@@ -3209,7 +3220,7 @@ function applyRoleUI() {
   const note = document.getElementById('catNote');
   if (note && admin) note.style.display = 'none';
   const bv = document.getElementById('buildVer');
-  if (bv) bv.textContent = 'v5 · ' + ME;
+  if (bv) bv.textContent = 'v6 · ' + ME;
   const bs = document.getElementById('btnSettings');
   if (bs) {
     bs.hidden = !admin;
