@@ -222,6 +222,10 @@ input[readonly]{background:#f4f1ea;color:var(--ink-2)}
 .stepper button:hover{background:#f2eee4}
 .stepper input{width:42px;height:32px;border:0;border-radius:0;background:#fff;text-align:center;font-size:14px;font-weight:700;padding:0;font-variant-numeric:tabular-nums}
 .stepper input:focus{box-shadow:none;background:#fff8e9}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:9px;background:#fff;overflow:hidden}
+.seg__btn{border:0;background:#fff;color:var(--ink-2);font-family:var(--f-disp);font-size:12.5px;font-weight:700;height:32px;padding:0 12px}
+.seg__btn + .seg__btn{border-inline-start:1px solid var(--line-2)}
+.seg__btn.is-on{background:var(--navy);color:#fff}
 .ctrl-label{font-size:11.5px;color:var(--muted);font-weight:600;font-family:var(--f-disp)}
 .price-box{display:inline-flex;align-items:center;gap:6px}
 .price-box input{width:104px;padding:7px 9px;font-size:14px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
@@ -832,7 +836,7 @@ body.gate-open{overflow:hidden}
   </div>
   <div class="drawer__foot">
     <span class="drawer__who" id="whoami">—</span>
-    <span class="drawer__ver" id="buildVer">v8</span>
+    <span class="drawer__ver" id="buildVer">v9</span>
     <span class="drawer__acts">
       <button class="btn btn--ghost btn--sm" type="button" id="btnAdmin" hidden>الإدارة</button>
       <button class="btn btn--ghost btn--sm" type="button" id="btnLogout">خروج</button>
@@ -938,7 +942,7 @@ body.gate-open{overflow:hidden}
     <div class="gate__brand">
       <div class="gate__mark" aria-hidden="true">م</div>
       <div><b>مجال</b><span>MAJAAL PRICES</span></div>
-      <span class="gate__ver">v8</span>
+      <span class="gate__ver">v9</span>
     </div>
     <h1>تسجيل الدخول</h1>
     <p>قائمة الأسعار متاحة لفريق مجال فقط.</p>
@@ -948,7 +952,7 @@ body.gate-open{overflow:hidden}
     <input id="gatePass" name="password" type="password" autocomplete="current-password" required>
     <div class="gate__err" id="gateErr" hidden></div>
     <button class="gate__btn" id="gateBtn" type="submit">دخول</button>
-    <div class="gate__foot">مجال — عرض سعر · v8</div>
+    <div class="gate__foot">مجال — عرض سعر · v9</div>
   </form>
 </div>
 
@@ -1158,12 +1162,17 @@ function lineMath(line) {
     };
   }
   if (line.type === 'package') {
-    const qty = Math.max(1, Number(line.qty) || 1);
-    const unit = line.price != null && line.price !== '' ? Math.max(0, Number(line.price) || 0) : PACKAGE.price;
+    const months = Math.max(1, Number(line.qty) || 1);
+    const onceSum = PACKAGE.items.reduce((s, i) => s + (i.once ? i.qty * i.unitPrice : 0), 0);
+    const monthlySum = PACKAGE.items.reduce((s, i) => s + (i.once ? 0 : i.qty * i.unitPrice), 0);
+    const firstMonth = onceSum + monthlySum;
+    const hasPrice = line.price != null && line.price !== '';
+    const unit = hasPrice ? Math.max(0, Number(line.price) || 0) : firstMonth;
+    const total = months === 1 ? unit : unit + monthlySum * (months - 1);
     return {
-      kind: 'package', qty, unit, listUnit: PACKAGE.price, total: unit * qty,
-      overridden: Math.abs(unit - PACKAGE.price) > 0.004,
-      itemsSum: PACKAGE.items.reduce((s, i) => s + i.qty * i.unitPrice, 0)
+      kind: 'package', qty: months, months, unit, listUnit: firstMonth, total,
+      overridden: hasPrice && Math.abs(unit - firstMonth) > 0.004,
+      itemsSum: firstMonth, onceSum, monthlySum
     };
   }
   const qty = Math.max(1, Number(line.qty) || 1);
@@ -1492,42 +1501,36 @@ function packageRow(line) {
   const open = !!ui.openPkg[line.id];
   const rows = PACKAGE.items.map(i => `
     <tr>
-      <td class="nm">${esc(i.name)}${i.included ? ' <span class="chip chip--module">داخل الباقة</span>' : ''}<span class="nt">${esc(i.note)}</span></td>
+      <td class="nm">${esc(i.name)}<span class="nt">${esc(i.note)}</span></td>
       <td class="n">${i.qty} × ${fmtNum(i.unitPrice)}</td>
-      <td class="n">${fmtNum(i.qty * i.unitPrice)}</td>
+      <td class="n">${i.once ? 'مرة واحدة' : 'شهري'}</td>
+      <td class="n">${fmtNum(i.once ? i.qty * i.unitPrice : i.qty * i.unitPrice * m.months)}</td>
     </tr>`).join('');
   return `
   <div class="line" data-line="${esc(line.id)}" style="border-color:#ecdcbb;background:#fdfbf6">
-    ${shellTop(line, `<span class="chip chip--module">باقة جاهزة · ${PACKAGE.items.length} بنود</span><span class="chip">${esc(PACKAGE.unit)}</span>${m.overridden ? '<span class="chip chip--special">سعر خاص</span>' : ''}`, m.total, m.qty)}
+    ${shellTop(line, `<span class="chip chip--module">باقة جاهزة · ${PACKAGE.items.length} بنود</span><span class="chip">مدة: ${m.months === 1 ? 'شهر' : (m.months === 3 ? '٣ شهور' : m.months + ' شهور')}</span>${m.overridden ? '<span class="chip chip--special">سعر خاص</span>' : ''}`, m.total, null)}
     <div class="line__controls">
-      <span class="ctrl-label">عدد الشهور</span>
-      <div class="stepper">
-        <button type="button" data-dec="${esc(line.id)}" aria-label="تقليل">−</button>
-        <input type="number" inputmode="numeric" min="1" max="99" value="${m.qty}" data-qty="${esc(line.id)}" aria-label="عدد الشهور">
-        <button type="button" data-inc="${esc(line.id)}" aria-label="زيادة">+</button>
+      <span class="ctrl-label">مدة الباقة</span>
+      <div class="seg">
+        <button type="button" class="seg__btn${m.months === 1 ? ' is-on' : ''}" data-months="1" data-for="${esc(line.id)}">شهر</button>
+        <button type="button" class="seg__btn${m.months === 3 ? ' is-on' : ''}" data-months="3" data-for="${esc(line.id)}">٣ شهور</button>
       </div>
-      <span class="line__unit">شهري</span>
-      <span class="ctrl-label" style="margin-inline-start:6px">سعر الباقة</span>
+      <span class="ctrl-label" style="margin-inline-start:6px">سعر أول شهر</span>
       <span class="price-box">
         <input type="number" inputmode="numeric" min="0" step="500" value="${m.unit}" data-price="${esc(line.id)}" aria-label="سعر الباقة">
         <span class="unit-suffix">ج.م</span>
       </span>
       ${m.overridden ? `<span class="override-note">الأصلي <s>${fmtNum(PACKAGE.price)}</s> <button class="link-btn" type="button" data-reset="${esc(line.id)}">رجّع السعر</button></span>` : ''}
     </div>
-    ${(() => {
-      const ad = state.lines.find(l => l.type === 'adspend' && (Number(l.net) || 0) > MB_THRESHOLD);
-      if (!ad) return '';
-      return `<div class="warn">المصروف الإعلاني في العرض (${fmtNum(Number(ad.net) || 0)} ج.م) أكتر من ${fmtNum(MB_THRESHOLD)}. أتعاب الحملتين جوّه الباقة محسوبة على ${fmtNum(3500)} للحملة، وسعر الباقة نفسه ثابت ${fmtNum(PACKAGE.price)}. راجع الأتعاب مع العميل قبل ما تبعت العرض.</div>`;
-    })()}
     <button class="pkg-open" type="button" data-pkg="${esc(line.id)}">${open ? 'اقفل تفاصيل الباقة' : 'شوف بنود الباقة وحسابها'}</button>
     <div class="pkg-body ${open ? 'is-open' : ''}">
       <table class="pkg-tbl">
-        <thead><tr><th>البند</th><th>الكمية × السعر</th><th>القيمة</th></tr></thead>
+        <thead><tr><th>البند</th><th>الكمية × السعر</th><th>النوع</th><th>القيمة</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
-      <div class="pkg-tot"><span>إجمالي البنود لو اتشريت منفردة</span><b>${fmtNum(m.itemsSum)} ج.م</b></div>
-      <div class="pkg-tot"><span>سعر الباقة</span><b>${fmtNum(PACKAGE.price)} ج.م</b></div>
-      <div class="pkg-tot"><span>الفرق</span><b>${fmtNum(PACKAGE.price - m.itemsSum)} ج.م</b></div>
+      <div class="pkg-tot"><span>بنود مرة واحدة</span><b>${fmtNum(m.onceSum)} ج.م</b></div>
+      <div class="pkg-tot"><span>بنود شهرية × ${m.months} ${m.months === 1 ? 'شهر' : 'شهور'}</span><b>${fmtNum(m.monthlySum * m.months)} ج.م</b></div>
+      <div class="pkg-tot"><span>إجمالي الباقة</span><b>${fmtNum(m.total)} ج.م</b></div>
     </div>
   </div>`;
 }
@@ -1914,28 +1917,32 @@ function docAd(line) {
 
 function docPackage(line) {
   const m = lineMath(line);
+  const durTxt = m.months === 1 ? 'شهر واحد' : (m.months === 3 ? '٣ شهور' : m.months + ' شهور');
   const rows = PACKAGE.items.map(i => `
     <tr>
-      <td class="nm">${esc(i.name)}${i.included ? ' <span class="chip chip--module">داخل الباقة</span>' : ''}<span class="nt">${esc(i.note)}</span></td>
+      <td class="nm">${esc(i.name)}<span class="nt">${esc(i.note)}</span></td>
       <td class="n">${i.qty} × ${fmtNum(i.unitPrice)}</td>
-      <td class="n">${fmtNum(i.qty * i.unitPrice)}</td>
+      <td class="n">${i.once ? 'مرة واحدة' : 'شهري'}</td>
+      <td class="n">${fmtNum(i.once ? i.qty * i.unitPrice : i.qty * i.unitPrice * m.months)}</td>
     </tr>`).join('');
   return `
   <div class="item pkg-block">
     <div class="item__top">
       <div class="item__title">
         <div class="item__name">${esc(PACKAGE.name)}</div>
-        ${docChips('PKG', PACKAGE.unit, m.overridden ? '<span class="item__chip item__chip--special">سعر خاص</span>' : '')}
+        ${docChips('PKG', 'مدة الباقة: ' + durTxt, m.overridden ? '<span class="item__chip item__chip--special">سعر خاص</span>' : '')}
       </div>
       <div class="item__amount">
-        ${m.qty > 1 ? `<div class="item__qty">${m.qty} × ${fmtNum(m.unit)} ج.م</div>` : ''}
         <div class="item__total">${fmtNum(m.total)} ج.م</div>
       </div>
     </div>
     <table class="pkg-tbl--doc">
-      <thead><tr><th>البند داخل الباقة</th><th>الكمية × السعر</th><th>القيمة</th></tr></thead>
+      <thead><tr><th>البند داخل الباقة</th><th>الكمية × السعر</th><th>النوع</th><th>القيمة</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>
+    <div class="pkg-sum"><span>بنود مرة واحدة</span><b>${fmtNum(m.onceSum)} ج.م</b></div>
+    <div class="pkg-sum"><span>بنود شهرية × ${m.months} ${m.months === 1 ? 'شهر' : 'شهور'}</span><b>${fmtNum(m.monthlySum * m.months)} ج.م</b></div>
+    <div class="pkg-sum"><span>إجمالي الباقة — ${durTxt}</span><b>${fmtNum(m.total)} ج.م</b></div>
     <div class="pkg-note--doc">${esc(PACKAGE.includes)}</div>
   </div>`;
 }
@@ -2231,6 +2238,18 @@ document.addEventListener('click', e => {
   if (dec) {
     const line = state.lines.find(l => l.id === dec.dataset.dec);
     if (line) stepQty(line, -1);
+    return;
+  }
+
+  const mon = hit('[data-months]');
+  if (mon) {
+    const line = state.lines.find(l => l.id === mon.dataset.for);
+    if (line) {
+      line.qty = Math.max(1, Number(mon.dataset.months) || 1);
+      rerenderLine(line.id);
+      updateGroupSums();
+      scheduleSheet();
+    }
     return;
   }
 
